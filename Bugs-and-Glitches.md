@@ -49,6 +49,7 @@ FastBallMultiplier:
 ;          the first FleeMons table.
 ```
 
+###Wild Encounter Errors
 **[main.asm (ChooseWildEncounter, 32844-32855)](../blob/master/main.asm#L32844-32855)**
 ```asm
 ; Store the level

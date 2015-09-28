@@ -4,7 +4,7 @@ http://bulbapedia.bulbagarden.net/wiki/List_of_glitches_in_Generation_II
 
 ###Present damage miscalculation
 Fixed in Crystal, but still occurs during Link battles to preserve backwards compatibility. Not completely sure if the code here shows the fix, but looks like it.
-**[battle/effect_commands.asm (BattleCommand95, 9491-9508)](../blob/master/battle/effect_commands.asm#L9491-9508)**
+**[battle/effect_commands.asm (BattleCommand61, 9491-9508)](../blob/master/battle/effect_commands.asm#L9491-9508)**
 ```asm
 BattleCommand61: ; 37874
 ; present

@@ -49,8 +49,12 @@ FastBallMultiplier:
 ;          the first FleeMons table.
 ```
 
-**[main.asm (ChooseWildEncounter, 32848-32855)](../blob/master/main.asm#L32848-32855)**
+**[main.asm (ChooseWildEncounter, 32844-32855)](../blob/master/main.asm#L32844-32855)**
 ```asm
+; Store the level
+.ok
+	ld a, b
+	ld [CurPartyLevel], a
 	ld b, [hl]
 	; ld a, b
 	call ValidateTempWildMonSpecies
@@ -59,4 +63,20 @@ FastBallMultiplier:
 	ld a, b ; This is in the wrong place.
 	cp UNOWN
 	jr nz, .done
+```
+
+**[main.asm (ValidateTempMonSpecies, 33343-33354)](../blob/master/main.asm#L33343-33354)**
+```
+ValidateTempWildMonSpecies: ; 2a4a0
+; Due to a development oversight, this function is called with the wild Pokemon's level, not its species, in a.
+	and a
+	jr z, .nowildmon ; = 0
+	cp NUM_POKEMON + 1 ; 252
+	jr nc, .nowildmon ; >= 252
+	and a ; 1 <= Species <= 251
+	ret
+
+.nowildmon
+	scf
+	ret
 ```

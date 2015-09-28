@@ -2,6 +2,30 @@
 http://bulbapedia.bulbagarden.net/wiki/List_of_glitches_in_Generation_II  
 
 
+###Present damage miscalculation
+Fixed in Crystal, but still occurs during Link battles to preserve backwards compatibility. Not completely sure if the code here shows the fix, but looks like it.
+**[battle/effect_commands.asm (BattleCommand95, 9493-9510)](../blob/master/battle/effect_commands.asm#L9493-9510)**
+```asm
+BattleCommand61: ; 37874
+; present
+
+	ld a, [InLinkBattle]
+	cp $3
+	jr z, .asm_3787d
+	push bc
+	push de
+.asm_3787d
+
+	call BattleCommand07_CalcDamageTypeMultiplier
+
+	ld a, [InLinkBattle]
+	cp $3
+	jr z, .asm_37889
+	pop de
+	pop bc
+.asm_37889
+```
+
 ###Belly Drum effect error
 **[battle/effect_commands.asm (BattleCommand95, 10158-10163)](../blob/master/battle/effect_commands.asm#L10158-10163)**
 ```asm

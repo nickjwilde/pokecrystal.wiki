@@ -48,3 +48,15 @@ FastBallMultiplier:
 ; Reality: multiply catch rate by 4 if enemy mon is one of the first three in
 ;          the first FleeMons table.
 ```
+
+**[main.asm (ChooseWildEncounter, 32848-32855)](../blob/master/main.asm#L32848-32855)**
+```asm
+	ld b, [hl]
+	; ld a, b
+	call ValidateTempWildMonSpecies
+	jr c, .nowildbattle
+
+	ld a, b ; This is in the wrong place.
+	cp UNOWN
+	jr nz, .done
+```

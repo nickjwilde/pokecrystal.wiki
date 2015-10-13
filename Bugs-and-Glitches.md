@@ -27,6 +27,7 @@ BattleCommand61: ; 37874
 ```
 
 ###Belly Drum effect error
+The function to raise the Attack 2 stages is called a bit too early.
 **[battle/effect_commands.asm (BattleCommand95, 10158-10163)](../blob/master/battle/effect_commands.asm#L10158-10163)**
 ```asm
 BattleCommand95: ; 37c1a

@@ -1,14 +1,31 @@
 This site should/will describe all commands that are used by the Sound Engine of Pokemon Crystal (and in the future Pokemon Red). This is the result of revising the Code for the Sound Engine. While I'm working on it the name of the commands and their number of parametes may not match with the macros currently used in Pokecrystal.  
 It should also be a place to suggest some good names for the commands (which stand in the headline of the commands).
-
-# $dc: intensity (or volenvelope)  
+  
+# $d0 - $d7: octave byte  
+\1: number of the chosen octave (1-8)  
+* usage:  
+  * octave 2  
+  
+Sets the octave for the folloing notes  
+  
+# $da: tempo word  
+\1: number (0 - (2^16-1))  
+* usage:  
+  * tempo 140  
+  
+Sets the tempo of all channels to the chosen value  
+  
+# $dc: intensity byte (or volenvelope)  
 \1: Initial Volume of envelope (0-0Fh) (0=No Sound)  
 \2: Envelope Direction (0=Decrease, 1=Increase)  
 \3: Number of envelope sweep (n: 0-7) (If zero, stop envelope operation.)  
 * usage:  
-  * volume $a, $0, $7 ; following notes start with volume=$a and slowly fade out  
-  * volume $2, $1, $4 ; following notes start with volume=$2 and get louder a bit faster than in the previous example  
-  * volume $a, $0, $0 ; following notes have volume=$a without fading  
+  * volenvelope $a, $0, $7
+    * following notes start with volume=$a and slowly fade out  
+  * volenvelope $2, $1, $4
+    * following notes start with volume=$2 and get louder a bit faster than in the previous example  
+  * volenvelope $a, $0, $0
+    * following notes have volume=$a without fading  
   
 parameter is directly written in hardware register NRX2 of the corresponding channel  
   
@@ -17,8 +34,62 @@ parameter is directly written in hardware register NRX2 of the corresponding cha
     * Bit 3   - Envelope Direction (0=Decrease, 1=Increase)  
     * Bit 2-0 - Number of envelope sweep (n: 0-7) (If zero, stop envelope operation.)  
     Length of 1 step = n*(1/64) seconds  
-
-# $e5: volume  
+  
+# $dd: soundinput byte (or sweep)  
+\1: Sweep Time (0-7)  
+\2: Sweep Direction (0=Increase, 1=Decrease)  
+\3: Number of sweep shift (n: 0-7)
+* usage:  
+  
+Loads Parameter into 'SoundInput'  
+Sets 3rd Bit in ChannelXNoteFlags  
+which later loads 'SoundInput' into NR10  
+  
+    FF10 - NR10 - Channel 1 Sweep register (R/W)
+    * Bit 6-4 - Sweep Time
+    * Bit 3   - Sweep Increase/Decrease
+      * 0: Addition    (frequency increases)
+      * 1: Subtraction (frequency decreases)
+    * Bit 2-0 - Number of sweep shift (n: 0-7)
+    Sweep Time:
+    * 000: sweep off - no freq change
+    * 001: 7.8 ms  (1/128Hz)
+    * 010: 15.6 ms (2/128Hz)
+    * 011: 23.4 ms (3/128Hz)
+    * 100: 31.3 ms (4/128Hz)
+    * 101: 39.1 ms (5/128Hz)
+    * 110: 46.9 ms (6/128Hz)
+    * 111: 54.7 ms (7/128Hz)
+    The change of frequency (NR13,NR14) at each shift is calculated by 
+    the following formula where X(0) is initial freq & X(t-1) is last freq:  
+    X(t) = X(t-1) +/- X(t-1)/2^n  
+  
+# $de: unknownmusic0xde byte (or dutycycle)  
+\1: Wave pattern duty setting 1 (0-3)  
+\2: Wave pattern duty setting 2 (0-3)  
+\3: Wave pattern duty setting 3 (0-3)  
+\4: Wave pattern duty setting 4 (0-3)  
+* usage:  
+  * dutycycle 0, 1, 2, 3  
+  
+Rotates through 4 Settings of Wave Duty every frame.  
+Begins with Bits 0-1, then 2-3, 4-5, 6-7.
+Only used for cries and sound effects.
+  
+    FF11 - NR11 - Channel 1 Sound length/Wave pattern duty (R/W)
+    * Bit 7-6 - Wave Pattern Duty (Read/Write)
+    Wave Duty:
+    00: 12.5% ( _-------_-------_------- )
+    01: 25%   ( __------__------__------ )
+    10: 50%   ( ____----____----____---- ) (normal)
+    11: 75%   ( ______--______--______-- )
+  
+# $e2: unknownmusic0xe2 byte  
+  
+Parameter is saved into the channel structure, but never used again.  
+The command is also never used by any song or sound effect.  
+  
+# $e5: volume byte  
 \1: SO2 output level (volume)  (0-7)  
 \2: SO1 output level (volume)  (0-7)  
 * usage:  
@@ -35,3 +106,36 @@ parameter is directly written in hardware register [NR50](http://bgb.bircd.org/p
     The Vin signal is received from the game cartridge bus, allowing external hardware  
     in the cartridge to supply a fifth sound channel, additionally to the gameboys  
     internal four channels. As far as I know this feature isn't used by any existing games.  
+  
+# $e7: unknownmusic0xe7 byte  
+  
+Parameter is saved into the channel structure, but never used again.  
+The command is also never used by any song or sound effect.  
+  
+# $e8: unknownmusic0xe8 byte  
+  
+Parameter is saved into the channel structure, but never used again.  
+The command is also never used by any song or sound effect.  
+  
+# $e9: globaltempo word (or addtempo)  
+\1: signed 16bit-number (-2^8 - (2^8-1))  
+* usage:  
+  * addtempo 20  
+  * addtempo -30  
+  
+Sets global tempo to current channel tempo +- parameter.  
+  
+# $fc: jumpchannel word  
+\1: 16bit-pointer  
+* usage:  
+  * jumpchannel Label  
+  
+The engine of the channel jumps to the given adress. MusicAdress of the corresponding channel is set to the paramter.  
+  
+# $ff: endchannel  
+* usage:  
+  * endchannel  
+  
+Command ends the music stream.  
+When this command is encountered with subroutine flag set, we return to caller of the subroutine.  
+  

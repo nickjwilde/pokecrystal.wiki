@@ -3,6 +3,7 @@ It should also be a place to suggest some good names for the commands (which sta
   
 # $d0 - $d7: octave byte  
 \1: number of the chosen octave (1-8)  
+db $d8 - (\1)  
 * usage:  
   * octave 2  
   
@@ -13,6 +14,7 @@ Sets the octave for the folloing notes
 \2: Initial Volume of envelope (0-0Fh) (0=No Sound)  
 \3: Envelope Direction (0=Decrease, 1=Increase)  
 \4: Number of envelope sweep (n: 0-7) (If zero, stop envelope operation.)  
+db $d8, (\1), (\2 << 4) | (\3 << 3) | (\4)  
 * usage:  
   * notetype $c, $a, $0, $7
     * following notes have length $c and start with volume=$a and slowly fade out  
@@ -23,17 +25,38 @@ Sets the octave for the folloing notes
   
 Sets the note length and (if we're not in channel 4) the volume envelope setting (see the command 'volenvelope') for the following notes.  
   
+# $d9: forceoctave byte (or setabsnote)  
+\1: octave (0 - 15)  
+\2: pitch (0 - 15)  
+db $d9, (\1 << 4) | (\2)  
+* usage:  
+  * setabsnote 2, 0  
+  
+Sets an absolute starting octave and pitch for all notes.  
+This forces all notes up by the starting pitch and octave.  
+  
 # $da: tempo word  
 \1: number (0 - (2^16-1))  
+db $da  
+dw (\1)  
 * usage:  
   * tempo 140  
   
 Sets the tempo of all channels to the chosen value  
   
+# $db: dutycycle byte (or setwaveduty)  
+\1: Wave pattern duty setting (0-3)  
+db $db, (\1)  
+* usage:  
+  * dutycycle 2  
+  
+Sets the Wave pattern duty of the channel in register NRX1 (Bits 6-7).  
+  
 # $dc: intensity byte (or volenvelope)  
 \1: Initial Volume of envelope (0-0Fh) (0=No Sound)  
 \2: Envelope Direction (0=Decrease, 1=Increase)  
 \3: Number of envelope sweep (n: 0-7) (If zero, stop envelope operation.)  
+db $dc, (\1 << 4) | (\2 << 3) | (\3)  
 * usage:  
   * volenvelope $a, $0, $7
     * following notes start with volume=$a and slowly fade out  
@@ -53,7 +76,8 @@ parameter is directly written in hardware register NRX2 of the corresponding cha
 # $dd: soundinput byte (or sweep)  
 \1: Sweep Time (0-7)  
 \2: Sweep Direction (0=Increase, 1=Decrease)  
-\3: Number of sweep shift (n: 0-7)
+\3: Number of sweep shift (n: 0-7)  
+db $dd, (\1 << 4) | (\2 << 3) | (\3)  
 * usage:  
   
 Loads Parameter into 'SoundInput'  
@@ -79,11 +103,12 @@ which later loads 'SoundInput' into NR10
     the following formula where X(0) is initial freq & X(t-1) is last freq:  
     X(t) = X(t-1) +/- X(t-1)/2^n  
   
-# $de: unknownmusic0xde byte (or dutycycle)  
+# $de: unknownmusic0xde byte (or dutycycle, or wavepatterndutycycle)  
 \1: Wave pattern duty setting 1 (0-3)  
 \2: Wave pattern duty setting 2 (0-3)  
 \3: Wave pattern duty setting 3 (0-3)  
 \4: Wave pattern duty setting 4 (0-3)  
+db $de, (\1) | (\2 << 2) | (\3 << 4) | (\4 << 6)
 * usage:  
   * dutycycle 0, 1, 2, 3  
   
@@ -99,6 +124,14 @@ Only used for cries and sound effects.
     10: 50%   ( ____----____----____---- ) (normal)
     11: 75%   ( ______--______--______-- )
   
+# $e0: unknownmusic0xe0 byte byte (or pitchbend)  
+\1:  
+\2:  
+\3:  
+db $e0, \1, (\2 << 0) | (\3 << 4)  
+* usage:  
+  * unknownmusic0xe0 0, 1, 2  
+  
 # $e2: unknownmusic0xe2 byte  
   
 Parameter is saved into the channel structure, but never used again.  
@@ -107,6 +140,7 @@ The command is also never used by any song or sound effect.
 # $e5: volume byte  
 \1: SO2 output level (volume)  (0-7)  
 \2: SO1 output level (volume)  (0-7)  
+db $e5, (\1 << 4) | (\2)  
 * usage:  
   * volume $7, $7 ; set volume of Left and Right to their maximum 
   
@@ -134,6 +168,8 @@ The command is also never used by any song or sound effect.
   
 # $e9: globaltempo word (or addtempo)  
 \1: signed 16bit-number (-2^8 - (2^8-1))  
+db $e9  
+dw (\1)   
 * usage:  
   * addtempo 20  
   * addtempo -30  
@@ -142,6 +178,8 @@ Sets global tempo to current channel tempo +- parameter.
   
 # $fc: jumpchannel word  
 \1: 16bit-pointer  
+db $fc  
+dw (\1)  
 * usage:  
   * jumpchannel Label  
   

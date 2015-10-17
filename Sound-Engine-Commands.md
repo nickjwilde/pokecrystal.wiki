@@ -114,7 +114,7 @@ db $de, (\1) | (\2 << 2) | (\3 << 4) | (\4 << 6)
   
 Rotates through 4 Settings of Wave Duty every frame.  
 Begins with Bits 0-1, then 2-3, 4-5, 6-7.
-Only used for cries and sound effects.
+Only used for cries and sound effects.  
   
     FF11 - NR11 - Channel 1 Sound length/Wave pattern duty (R/W)
     * Bit 7-6 - Wave Pattern Duty (Read/Write)
@@ -125,12 +125,19 @@ Only used for cries and sound effects.
     11: 75%   ( ______--______--______-- )
   
 # $e0: unknownmusic0xe0 byte byte (or pitchbend)  
-\1:  
-\2:  
-\3:  
-db $e0, \1, (\2 << 0) | (\3 << 4)  
+\1: duration of the pitch  
+\2: octave  
+\3: pitch  
+db $e0, \1, (\2 << 4) | (\3 << 0)  
 * usage:  
   * unknownmusic0xe0 0, 1, 2  
+  
+# $e1: vibrato byte byte  
+\1: vibrato delay (in frames)  
+\2: extent  
+\3: rate (# frames per cycle)  
+db $e1, \1, (\2 << 4) | \3  
+* usage:  
   
 # $e2: unknownmusic0xe2 byte  
   
@@ -175,6 +182,15 @@ dw (\1)
   * addtempo -30  
   
 Sets global tempo to current channel tempo +- parameter.  
+  
+# $ee: unknownmusic0xee word (or conditionaljump)  
+\1: 16bit-pointer  
+db $ee  
+dw (\1)   
+* usage:  
+  * unknownmusic0xee Label
+  
+The command checks a byte that corresponds to the channel and decides to jump or not, but the byte that gets checked is never set.
   
 # $fc: jumpchannel word  
 \1: 16bit-pointer  

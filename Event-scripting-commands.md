@@ -4,7 +4,7 @@ Currently defined in [**extras/pokemontools/crystal.py**](https://github.com/kan
 
 Also see the [**Gold/Silver scripting compendium**](http://hax.iimarck.us/files/scriptingcodes_eng.htm) for detailed descriptions of commands.
 
-Code at [**engine/scripting.asm**](../../blob/master/engine/scripting.asm).
+Code at [**engine/scripting.asm**](https://github.com/pret/pokecrystal/blob/master/engine/scripting.asm).
 
 ```
 00: 2call

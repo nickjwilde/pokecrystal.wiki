@@ -1,8 +1,8 @@
-###Source:
+### Source:
 http://bulbapedia.bulbagarden.net/wiki/List_of_glitches_in_Generation_II  
 
 
-###Present damage miscalculation
+### Present damage miscalculation
 Fixed in Crystal, but still occurs during Link battles to preserve backwards compatibility. Not completely sure if the code here shows the fix, but looks like it.
 **[battle/effect_commands.asm (BattleCommand61, 9491-9508)](../blob/master/battle/effect_commands.asm#L9491-9508)**
 ```asm
@@ -26,7 +26,7 @@ BattleCommand61: ; 37874
 .asm_37889
 ```
 
-###Belly Drum effect error
+### Belly Drum effect error
 The function to raise the Attack 2 stages is called a bit too early.
 **[battle/effect_commands.asm (BattleCommand95, 10158-10163)](../blob/master/battle/effect_commands.asm#L10158-10163)**
 ```asm
@@ -38,7 +38,7 @@ BattleCommand95: ; 37c1a
 	jr nz, .asm_37c4f
 ```
 
-###Catch rate errors
+### Catch rate errors
 **[items/item_effects.asm (MasterBall/UltraBall/GreatBall/PokeBall/HeavyBall/LevelBall//LureBall/FastBall/FriendBall/MoonBall/LoveBall/ParkBall, 336-340)](../blob/master/items/item_effects.asm#L336-340)**
 ```asm
 .statuscheck
@@ -74,7 +74,7 @@ FastBallMultiplier:
 ;          the first FleeMons table.
 ```
 
-###Wild Encounter Errors
+### Wild Encounter Errors
 **[main.asm (ChooseWildEncounter, 32844-32855)](../blob/master/main.asm#L32844-32855)**
 ```asm
 ; Store the level

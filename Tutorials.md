@@ -1,3 +1,7 @@
 **How to add a new…**
 
 - [Type (Fairy)](Add-a-new-Fairy-type)
+
+**Upgrades to existing features:**
+
+- [Remove the 25% failure chance for AI status moves](Remove-the-25%-failure-chance-for-AI-status-moves]

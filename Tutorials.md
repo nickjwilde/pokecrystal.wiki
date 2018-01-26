@@ -4,4 +4,4 @@
 
 **Upgrades to existing features:**
 
-- [Remove the 25% failure chance for AI status moves](Remove-the-25%-failure-chance-for-AI-status-moves)
+- [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)

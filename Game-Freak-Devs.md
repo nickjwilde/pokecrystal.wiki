@@ -1,5 +1,3 @@
-# Game Freak Devs
-
 This page documents various interesting facts about the Game Freak dev process.
 
 - Most of Gold and Silver's music was created on an Amiga, converted to MIDI, and reconverted to the GSC music format. Some songs, though, like the Unown radio music, were created by hand directly in the GSC music format. (Source: [masuda's blog](http://www.gamefreak.co.jp/blog/dir_english/?p=185))

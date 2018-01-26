@@ -1,7 +1,6 @@
-* [Home](Home)
-* [Tutorials](Tutorials)
+- [Home](Home)
+- [Tutorials](Tutorials)
+- [Hard-coded logic](Hard-coded-logic)
+- [Game Freak devs](Game-Freak-devs)
 ---
-* [Hard-Coded Game Logic](Hard-Coded-Game-Logic)
-* [Game Freak Devs](Game-Freak-Devs)
----
-* [Sound Engine Commands](Sound-Engine-Commands)
+- [Sound engine commands](Sound-engine-commands)

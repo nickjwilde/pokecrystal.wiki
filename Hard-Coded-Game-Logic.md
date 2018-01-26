@@ -1,5 +1,3 @@
-# Hard-Coded Game Logic
-
 Much of the game logic can be changed via the files in [data/](../blob/master/data/), but some things are hard-coded and can be tricky to find. This page lists things that may trip you up when hacking.
 
 

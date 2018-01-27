@@ -43,9 +43,9 @@ _CGB_TrainerCard: ; 9289
 
 ## 3. Apply the colors to the badges
 
-Edit [[engine/trainer_card.asm](../blob/master/engine/trainer_card.asm):
+Edit [engine/trainer_card.asm](../blob/master/engine/trainer_card.asm):
 
-```
+```diff
 TrainerCard_JohtoBadgesOAM: ; 254c9
 ; Template OAM data for each badge on the trainer card.
 ; Format:

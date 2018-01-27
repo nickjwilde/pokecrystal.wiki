@@ -74,6 +74,23 @@ endr
 ENDM
 ```
 
+
+## 3. Fix the skipped space in palette_map.asm files
+
+The [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) define tile palettes in order: first for tiles $00 to $5F, then for tiles $80 to $DF. Tiles $60 to $7F are skipped because those IDs are used for font graphics. But the skipping is done with a count of bytes, not of colors, so we need to double the counts.
+
+Edit each \_palette\_map.asm file:
+
+```diff
+-rept 16
++rept 32
+	db $ff
+endr
+```
+
+
+## 4. Fix the potential bank overflow
+
 Now the tileset palette data will take up twice as much space—one byte per tile instead of half a byte—so it won't fit in its ROM bank. Edit [main.asm](../blob/master/main.asm):
 
 ```diff
@@ -98,21 +115,7 @@ INCLUDE "engine/routines/phonering_copytilemapatonce.asm"
 Since we don't specify a bank for "Tileset Palettes" in [pokecrystal.link](../blob/master/pokecrystal.link), rgblink will place it in any bank that has enough room.
 
 
-## 3. Fix the skipped space in palette_map.asm files
-
-The [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) define tile palettes in order: first for tiles $00 to $5F, then for tiles $80 to $DF. Tiles $60 to $7F are skipped because those IDs are used for font graphics. But the skipping is done with a count of bytes, not of colors, so we need to double the counts.
-
-Edit each \_palette\_map.asm file:
-
-```diff
--rept 16
-+rept 32
-	db $ff
-endr
-```
-
-
-## 3. Correctly read the extended palette data
+## 5. Correctly read the extended palette data
 
 Edit [engine/map_palettes.asm](../blob/master/engine/map_palettes.asm):
 

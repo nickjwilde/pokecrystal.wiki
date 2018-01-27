@@ -179,7 +179,18 @@ ItemAttributes: ; 67c1
 +	item_attribute 100, HELD_FAIRY_BOOST, 10, CANT_SELECT, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
 ```
 
+And lastly, [data/items/descriptions.asm](../blob/master/data/items/descriptions.asm):
+
+```diff
+PolkadotBowDesc:
+-	db   "Powers up normal-"
++	db   "Powers up fairy-"
+	next "type moves. (HOLD)@"
+```
+
 *Now* we're done!
+
+![Screenshot](screenshots/fairy-type.png)
 
 If you're just varying the original Crystal game, note that you can get three Pink Bows (one from Tuscany on Tuesdays, one from Mary after clearing Team Rocket from Radio Tower, and one from Picnicker Tiffany if you get her phone number), so one of those can be replaced with a Fairy-boosting Pink Bow.
 

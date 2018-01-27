@@ -1,3 +1,12 @@
+Tutorials may use diff syntax to show edits:
+
+```diff
+this is some code
+-delete this line
+-add this line
+```
+
+
 **How to add a new…**
 
 - [Type (Fairy)](Add-a-new-Fairy-type)

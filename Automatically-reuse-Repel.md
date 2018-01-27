@@ -92,10 +92,10 @@ DoRepelStep: ; 96bd7
 +	call CheckItem
 	ld a, BANK(RepelWoreOffScript)
 	ld hl, RepelWoreOffScript
-	jr nc, .okay
++	jr nc, .got_script
 +	ld a, BANK(UseAnotherRepelScript)
 +	ld hl, UseAnotherRepelScript
-+.okay
++.got_script
 	call CallScript
 	scf
 	ret

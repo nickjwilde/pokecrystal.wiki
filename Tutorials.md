@@ -5,6 +5,7 @@
 **Upgrades to existing features:**
 
 - [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
+- [Colored trainer card badges](Colored-trainer-card-badges)
 - [Allow map tiles to appear above sprites](Allow-map-tiles-to-appear-above-sprites)
 
 **Features from later generations:**

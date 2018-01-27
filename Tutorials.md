@@ -2,8 +2,8 @@ Tutorials may use diff syntax to show edits:
 
 ```diff
 this is some code
--delete this line
--add this line
+-delete red lines
++add green lines
 ```
 
 

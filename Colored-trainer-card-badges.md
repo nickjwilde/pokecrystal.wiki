@@ -98,7 +98,7 @@ TrainerCard_JohtoBadgesOAM: ; 254c9
 ```
 
 
-4. Redesign some badge graphics
+## 4. Redesign some badge graphics
 
 Replace **gfx/trainer_card/badges.png** with this image, modifying the Hive Badge, Plain Badge, Fog Badge, and Rising Badge:
 

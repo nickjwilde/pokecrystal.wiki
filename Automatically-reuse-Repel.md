@@ -59,7 +59,7 @@ UseRepel: ; f46c
 
 	ld a, b
 	ld [wRepelEffect], a
-+	ld a, [CurItem]
++	ld a, [wCurItem]
 +	ld [wRepelType], a
 	jp UseItemText
 
@@ -87,8 +87,8 @@ DoRepelStep: ; 96bd7
 	ret nz
 
 +	ld a, [wRepelType]
-+	ld [CurItem], a
-+	ld hl, NumItems
++	ld [wCurItem], a
++	ld hl, wNumItems
 +	call CheckItem
 	ld a, BANK(RepelWoreOffScript)
 	ld hl, RepelWoreOffScript

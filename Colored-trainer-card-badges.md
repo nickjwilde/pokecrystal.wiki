@@ -1,6 +1,14 @@
 This one is a simple upgrade.
 
 
+## Contents
+
+1. [Define the colors](#1-define-the-colors)
+2. [Load the colors](#2-load-the-colors)
+3. [Apply the colors to the badges](#3-apply-the-colors-to-the-badges)
+4. [Redesign some badge graphics](#4-redesign-some-badge-graphics)
+
+
 ## 1. Define the colors
 
 Create **gfx/trainer_card/badges.pal**:

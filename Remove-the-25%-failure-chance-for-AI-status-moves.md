@@ -1,5 +1,10 @@
 When the AI uses stat-lowering or status-inflicting moves, like Screech or Sleep Powder, it has an additional 25% chance to fail on top of the usual accuracy and evasion modifiers. This is caused by four different clauses in [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm), all of which will need deleting.
 
+- `BattleCommand_StatDown`
+- `BattleCommand_SleepTarget`
+- `BattleCommand_Poison`
+- `BattleCommand_Paralyze`
+
 In `BattleCommand_StatDown`:
 
 ```diff

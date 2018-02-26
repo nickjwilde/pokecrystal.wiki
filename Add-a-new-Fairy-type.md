@@ -3,16 +3,16 @@ This tutorial is for how to add a new type for Pokémon or moves. As an example,
 
 ## Contents
 
-1. [Add a `FAIRY` constant](#1-add-a-fairy-constant)
-2. [Update `TypeNames`](#2-update-typenames)
-3. [Update `TypeMatchups`](#3-update-typematchups)
-4. [Update `PokedexTypeSearchConversionTable` and `PokedexTypeSearchStrings`](#4-update-pokedextypesearchconversiontable-and-pokedextypesearchstrings)
+1. [Define a `FAIRY` constant](#1-define-a-fairy-constant)
+2. [Give the type a name](#2-give-the-type-a-name)
+3. [List the type matchups](#3-list-the-type-matchups)
+4. [Make it searchable in the Pokédex](#4-make-it-searchable-in-the-pokédex)
 5. [Update Pokémon types](#5-update-pokémon-types)
 6. [Update move types](#6-update-move-types)
 7. [Change `POLKADOT_BOW` to boost Fairy moves](#7-change-polkadot_bow-to-boost-fairy-moves)
 
 
-## 1. Add a `FAIRY` constant
+## 1. Define a `FAIRY` constant
 
 Gen 2 was before the physical/special split, so the types after `SPECIAL` count as special, and the rest count as physical. Fairy moves are mostly special, so we'll add it there.
 
@@ -35,7 +35,7 @@ TYPES_END EQU const_value
 (If you're using an old version of pokecrystal where the `EGG_FAIRY` egg group constant was still called `FAIRY`, you'll have to name the type something different, like `FAIRY_T` or `FAERIE`.)
 
 
-## 2. Update `TypeNames`
+## 2. Give the type a name
 
 Edit [data/types/names.asm](../blob/master/data/types/names.asm):
 
@@ -54,7 +54,7 @@ Dark:      db "DARK@"
 ```
 
 
-## 3. Update `TypeMatchups`
+## 3. List the type matchups
 
 Edit [data/types/type_matchups.asm](../blob/master/data/types/type_matchups.asm):
 
@@ -85,7 +85,7 @@ TypeMatchups: ; 34bb1
 ```
 
 
-## 4. Update `PokedexTypeSearchConversionTable` and `PokedexTypeSearchStrings`
+## 4. Make it searchable in the Pokédex
 
 These tables are used for the Pokédex's type search feature.
 

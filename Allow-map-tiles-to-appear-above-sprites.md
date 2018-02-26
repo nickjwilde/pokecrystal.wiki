@@ -22,6 +22,15 @@ PRIORITY     EQU 1 << OAM_PRIORITY  ; $80
 Every tile on the screen has an attribute byte. The lowest three bits define the color, which is why there's only room for eight colors (from `PAL_BG_GRAY`, 0, to `PAL_BG_TEXT`, 7). The other bits control other properties. In particular, the high bit controls **tile priority**. So if the [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) files could define tiles' priority as well as color, you could make any tile have priority over sprites.
 
 
+## Contents
+
+1. [Define `PAL_BG_PRIORITY_*` constants](#1-define-pal_bg_priority_-constants)
+2. [Use one byte per color for tileset palettes](#2-use-one-byte-per-color-for-tileset-palettes)
+3. [Fix the skipped space in palette_map.asm files](#3-fix-the-skipped-space-in-palette_mapasm-files)
+4. [Fix the bank overflow](#4-fix-the-bank-overflow)
+5. [Correctly read the extended palette data](#5-correctly-read-the-extended-palette-data)
+
+
 ## 1. Define `PAL_BG_PRIORITY_*` constants
 
 Edit [constants/tileset_constants.asm](../blob/master/constants/tileset_constants.asm):
@@ -89,7 +98,7 @@ endr
 ```
 
 
-## 4. Fix the potential bank overflow
+## 4. Fix the bank overflow
 
 Now the tileset palette data will take up twice as much space—one byte per tile instead of half a byte—so it won't fit in its ROM bank. Edit [main.asm](../blob/master/main.asm):
 

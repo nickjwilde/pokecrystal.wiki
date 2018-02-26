@@ -1,6 +1,6 @@
 Usually on overworld maps, sprites go on top of tiles. But there are exceptions: grass tiles overlap you as you walk, and the popup signs with location names (made of tiles) appear above all the NPC sprites.
 
-It's possible to allow *any* tile in a tileset to appear above sprites by extending the palette system. They key is in [constants/hardware_constants.asm](../blob/master/constants/hardware_constants.asm):
+It's possible to allow *any* tile in a tileset to appear above sprites by extending the palette system. The key is in [constants/hardware_constants.asm](../blob/master/constants/hardware_constants.asm):
 
 ```asm
 ; OAM attribute flags

@@ -12,15 +12,15 @@ When the AI uses stat-lowering or status-inflicting moves, like Screech or Sleep
 ## 1. `BattleCommand_StatDown`
 
 ```diff
-; Sharply lower the stat if applicable.
-	ld a, [wLoweredStat]
-	and $f0
+ ; Sharply lower the stat if applicable.
+ 	ld a, [wLoweredStat]
+ 	and $f0
 -	jr z, .ComputerMiss
 +	jr z, .GotAmountToLower
-	dec b
+ 	dec b
 -	jr nz, .ComputerMiss
 +	jr nz, .GotAmountToLower
-	inc b
+ 	inc b
 
 -.ComputerMiss:
 -; Computer opponents have a 25% chance of failing.
@@ -53,21 +53,21 @@ When the AI uses stat-lowering or status-inflicting moves, like Screech or Sleep
 
 -.DidntMiss:
 +.GotAmountToLower:
-	call CheckSubstituteOpp
-	jr nz, .Failed
+ 	call CheckSubstituteOpp
+ 	jr nz, .Failed
 
-	...
+ 	...
 ```
 
 
 ## 2. `BattleCommand_SleepTarget`
 
 ```diff
-	ld hl, DidntAffect1Text
+ 	ld hl, DidntAffect1Text
 -	call .CheckAIRandomFail
 -	jr c, .fail
 
-	...
+ 	...
 
 -.CheckAIRandomFail: ; 35ece
 -	; Enemy turn
@@ -123,14 +123,14 @@ When the AI uses stat-lowering or status-inflicting moves, like Screech or Sleep
 -	jr c, .failed
 -
 -.dont_sample_failure
-	...
+ 	...
 ```
 
 
 ## 4. `BattleCommand_Paralyze`
 
 ```diff
-.no_item_protection
+ .no_item_protection
 -	ld a, [hBattleTurn]
 -	and a
 -	jr z, .dont_sample_failure
@@ -152,7 +152,7 @@ When the AI uses stat-lowering or status-inflicting moves, like Screech or Sleep
 -	jr c, .failed
 -
 -.dont_sample_failure
-	...
+ 	...
 ```
 
 That's it! Note that there is no `BattleCommand_Burn` or `BattleCommand_Freeze`.

@@ -15,7 +15,7 @@ Tutorials may use diff syntax to show edits:
 
 - [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
 - [Colored trainer card badges](Colored-trainer-card-badges)
-- [Allow map tiles to appear above sprites (aka "walk behind tiles") with PRIORITY](Allow-map-tiles-to-appear-above-sprites-\(aka-"walk-behind-tiles"\)-with-PRIORITY)
+- [Allow map tiles to appear above sprites (aka "walk behind tiles") with `PRIORITY` colors](Allow-map-tiles-to-appear-above-sprites-\(aka-"walk-behind-tiles"\)-with-PRIORITY-colors)
 
 **Features from later generations:**
 

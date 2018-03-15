@@ -66,7 +66,7 @@ But we can't just start using colors like `PRIORITY_RED` in the tilesets' palett
 
 ## 2. Use one byte per color for tileset palettes
 
-Edit [gfx/tilesets/palette_maps.asm](../blob/master/gfx/tilesets/palette_maps.asm):
+Edit [gfx/tileset_palette_maps.asm](../blob/master/gfx/tileset_palette_maps.asm):
 
 ```diff
  tilepal: MACRO

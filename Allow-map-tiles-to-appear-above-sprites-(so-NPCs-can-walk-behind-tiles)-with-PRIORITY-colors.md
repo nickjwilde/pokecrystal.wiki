@@ -107,7 +107,7 @@ Now the tileset palette data will take up twice as much space—one byte per til
 +SECTION "Tileset Palettes", ROMX
 
  INCLUDE "engine/map_palettes.asm"
- INCLUDE "gfx/tilesets/palette_maps.asm"
+ INCLUDE "gfx/tileset_palette_maps.asm"
 +
 +
 +SECTION "bank13", ROMX

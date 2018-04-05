@@ -126,7 +126,7 @@ Since we don't specify a bank for "Tileset Palettes" in [pokecrystal.link](../bl
 
 ## 5. Correctly read the extended palette data
 
-Edit [engine/map_palettes.asm](../blob/master/engine/map_palettes.asm):
+Edit [engine/tilesets/map_palettes.asm](../blob/master/engine/tilesets/map_palettes.asm):
 
 ```diff
  SwapTextboxPalettes:: ; 4c000

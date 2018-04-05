@@ -37,7 +37,7 @@ We need to add a `wRepelType` byte that works the same way. It's just one byte s
 
 ## 2. Store the type when a Repel is used
 
-The file that defines item effects is, predictably, [engine/item_effects.asm](../blob/master/engine/item_effects.asm). It turns out that Repel, Super Repel, and Max Repel all use the same code, so we don't have to write anything three times.
+The file that defines item effects is, predictably, [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm). It turns out that Repel, Super Repel, and Max Repel all use the same code, so we don't have to write anything three times.
 
 ```diff
  SuperRepelEffect: ; f462
@@ -77,7 +77,7 @@ The file that defines item effects is, predictably, [engine/item_effects.asm](..
 
 ## 3. Check if you have more of the last-used type when one wears off
 
-Edit [engine/events.asm](../blob/master/engine/events.asm):
+Edit [engine/overworld/events.asm](../blob/master/engine/overworld/events.asm):
 
 ```diff
  DoRepelStep: ; 96bd7

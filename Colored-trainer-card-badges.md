@@ -27,7 +27,7 @@ Create **gfx/trainer_card/badges.pal**:
 
 ## 2. Load the colors
 
-Edit [engine/cgb_layouts.asm](../blob/master/engine/cgb_layouts.asm):
+Edit [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm):
 
 ```diff
  _CGB_TrainerCard: ; 9289
@@ -51,7 +51,7 @@ Edit [engine/cgb_layouts.asm](../blob/master/engine/cgb_layouts.asm):
 
 ## 3. Apply the colors to the badges
 
-Edit [engine/trainer_card.asm](../blob/master/engine/trainer_card.asm):
+Edit [engine/menus/trainer_card.asm](../blob/master/engine/menus/trainer_card.asm):
 
 ```diff
  TrainerCard_JohtoBadgesOAM: ; 254c9

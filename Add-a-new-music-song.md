@@ -5,7 +5,7 @@ This tutorial is for how to add a new music song. As an example, we'll add the [
 
 1. [Define a `MUSIC_ROUTE_47` constant](#1-define-a-music-route-47-constant)
 2. [Create a file for the song](#2-create-a-file-for-the-song)
-3. [Update the music pointers](#3-update the music pointers)
+3. [Update the music pointers](#3-update-the-music-pointers)
 4. [Include the new file in the ROM](#4-include-the-new-file-in-the-rom)
 
 

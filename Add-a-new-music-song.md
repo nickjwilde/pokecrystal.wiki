@@ -83,9 +83,9 @@ Edit [audio/music_pointers.asm](../blob/master/audio/music_pointers.asm):
 Edit [audio.asm](../blob/master/audio.asm):
 
 ```diff
-SECTION "New Songs", ROMX
-
-INCLUDE "audio/music/route47.asm"
++SECTION "New Songs", ROMX
++
++INCLUDE "audio/music/route47.asm"
 ```
 
 That's it! Now you can use `MUSIC_ROUTE_47` like any other music constant—try assigning it to a map in [data/maps/maps.asm](../blob/master/data/maps/maps.asm).

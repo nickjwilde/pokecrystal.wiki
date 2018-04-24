@@ -4,8 +4,8 @@ This tutorial is for how to add different kinds of new items, including a key it
 ## Contents
 
 1. [How item constants work](#1-how-item-constants-work)
-2. [Essential item data: name, description, attributes, and effect](2-essential-item-data-name-description-attributes-and-effect)
-3. [Examples](3-examples)
+2. [Essential item data: name, description, attributes, and effect](#2-essential-item-data-name-description-attributes-and-effect)
+3. [Examples](#3-examples)
 
 
 ## 1. How item constants work

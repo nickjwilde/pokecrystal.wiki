@@ -12,6 +12,7 @@ This tutorial is for how to add different kinds of new items, including a key it
    - [`PokeBallEffect`: Dusk Ball](#pokeballeffect-dusk-ball)
    - [`EvoStoneEffect`: Mist Stone](#evostoneeffect-mist-stone)
    - [`TownMapEffect`: Town Map](#townmapeffect-town-map)
+   - [Held effect: TODO](#held-effect-todo)
 
 
 ## 1. How item constants work
@@ -162,5 +163,10 @@ TODO
 
 
 ### `TownMapEffect`: Town Map
+
+TODO
+
+
+### Held effect: TODO
 
 TODO

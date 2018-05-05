@@ -1,5 +1,4 @@
-This tutorial is for how to add different kinds of new items, including a key item, ...
-
+This tutorial is for how to add different kinds of new items, including a healing item, Poké Ball, evolution stone, key item, and held item.
 
 ## Contents
 

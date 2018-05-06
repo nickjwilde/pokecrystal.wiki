@@ -10,7 +10,7 @@ Tutorials may use diff syntax to show edits:
 **How to add a new…**
 
 - [Type (Fairy)](Add-a-new-Fairy-type)
-- [Item (many kinds of examples)](Add-different-kinds-of-new-items)
+- [Item (including a healing item, Poké Ball, evolution stone, Town Map, etc)](Add-different-kinds-of-new-items)
 - [Music song](Add-a-new-music-song)
 
 **Upgrades to existing features:**

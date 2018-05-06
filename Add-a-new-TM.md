@@ -112,7 +112,7 @@ So far we've created a TM51 item and assigned it a move, but nothing can learn i
 - [lugia.asm](../blob/master/data/pokemon/base_stats/lugia.asm): `..., NIGHTMARE, FLY, ...` → `..., NIGHTMARE, AEROBLAST, FLY, ...`
 - [mew.asm](../blob/master/data/pokemon/base_stats/mew.asm): `..., NIGHTMARE, CUT, ...` → `..., NIGHTMARE, AEROBLAST, CUT, ...`
 
-The learnable moves have to be in the correct order. The `tmhm` macro appends "`_TMNUM`" to all of those while doing its thing, so if you had `add_tm AEROBLAST` associated with `SACRED_FIRE` in `TMHMMoves`, you'd still have to use "`AEROBLAST`" in the base learnsets.
+The learnable moves have to be in the same order as the `add_tm` lines, since that's what they're referencing: the `tmhm` macro turns `NIGHTMARE` into` `NIGHTMARE_TMNUM`, `CUT` into `CUT_TMNUM`, etc, and then processes them to efficiently store learnsets. (We'll get to the details of how it works next.)
 
 Anyway, that's all:
 

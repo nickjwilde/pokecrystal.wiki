@@ -188,7 +188,7 @@ Here's how to add a tenth byte (which also needs a fourth variable), allowing up
  tms1 = 0 ; TM01-TM24 (24)
  tms2 = 0 ; TM25-TM48 (24)
  tms3 = 0 ; TM49-TM50 + HM01-HM07 + MT01-MT03 (12/24)
-+tms4 = 0 ; TM73-TM96 (24/24)
++tms4 = 0 ; TM73-TM80 (8/24)
  rept _NARG
  	if DEF(\1_TMNUM)
  	if \1_TMNUM < 24 + 1
@@ -215,11 +215,11 @@ Here's how to add a tenth byte (which also needs a fourth variable), allowing up
  tms2 = tms2 >> 8
  endr
 -rept 2 ; TM49-TM50 + HM01-HM07 + MT01-MT03 (12/16)
-+rept 3
++rept 3 ; TM49-TM72 (24/24)
  	db tms3 & $ff
  tms3 = tms3 >> 8
  endr
-+rept 1
++rept 1 ; TM73-TM80 (8/24)
 +	db tms4 & $ff
 +tms4 = tms4 >> 8
 +endr
@@ -269,4 +269,4 @@ Then edit [wram.asm](../blob/master/wram.asm):
  wCurBaseDataEnd::
 ```
 
-That gives you enough free space for seven extra base data bytes per Pokémon. Plus the eight that are already used for learnable moves, that's up to 15 `tmhm` bytes, which would allow 120 learnable moves: easily enough for the 100 TMs of Gen 7, plus HMs and tutors.
+That gives you enough free space for seven extra base data bytes per Pokémon. Plus the eight that are already used for learnable moves, that's up to 15 `tmhm` bytes, which would allow 120 learnable moves: easily enough for the 100 TMs of Gen 7, plus HMs and tutors. If you somehow need *even more* than that, you can figure out how to save more bytes by packing the base data more compactly.

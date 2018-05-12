@@ -427,7 +427,16 @@ And **gfx/pokemon/munchlax/back.png**:
 
 front.png is a vertical strip of unique animation frames. Frames are all the same size; valid sizes are 40x40, 48x48, or 56x56. Here we have five frames, each 48x48 pixels. back.png is always 48x48. Both sprites have to use the same four colors: white, black, and the same two arbitrary hues.
 
-Next create **gfx/pokemon/munchlax/anim.asm**:
+Next create **gfx/pokemon/munchlax/shiny.pal**:
+
+```diff
++	RGB 22, 22, 12
++	RGB 07, 15, 25
+```
+
+These two colors will be used for shiny Munchlax, along with the standard black and white. The lighter color should come first.
+
+Now create **gfx/pokemon/munchlax/anim.asm**:
 
 ```diff
 +	frame 0, 08
@@ -454,15 +463,6 @@ And **gfx/pokemon/munchlax/anim_idle.asm**:
 anim.asm defines the main sprite animation sequence; anim_idle.asm defines an extra one that gets played in some contexts (notably *not* when a Pokémon is encountered in battle). A full description of the animation script commands is at [docs/pic_animations.md](../blob/master/docs/pic_animations.md).
 
 This Munchlax animation was designed by SCMidna. But you're more likely to have a single static front sprite than a whole animated sequence of frames. In that case, you can save the one sprite as front.png (so it will be a single square frame, not a vertical strip of them), and just put `endanim` as the full contents of anim.asm and anim_idle.asm.
-
-Now create **gfx/pokemon/munchlax/shiny.pal**:
-
-```diff
-+	RGB 22, 22, 12
-+	RGB 07, 15, 25
-```
-
-These two colors will be used for shiny Munchlax, along with the standard black and white. The lighter color should come first.
 
 When you `make` the ROM, a number of sprite-related files will be automatically generated for you:
 

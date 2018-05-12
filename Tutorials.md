@@ -9,7 +9,7 @@ Tutorials may use diff syntax to show edits:
 
 **How to add a new…**
 
-- [Pokémon species (Munchlax)](Add-a-new-Pokémon)
+- [Pokémon species](Add-a-new-Pokémon)
 - [Type (Fairy)](Add-a-new-Fairy-type)
 - [Item (including a healing item, held item, Poké Ball, evolution stone, Town Map, etc)](Add-different-kinds-of-new-items)
 - [TM (up to 120 TMs)](Add-a-new-TM)

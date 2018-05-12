@@ -14,7 +14,7 @@ This tutorial is for how to add a new species of Pokémon, allowing up to 253 sp
 9. [Define its footprint](#9-define-its-footprint)
 10. [Define its sprites and animation](#10-define-its-sprites-and-animation)
 11. [Include and point to the sprite and animation data](#11-include-and-point-to-the-sprite-and-animation-data)
-12. [Adding up to 253 Pokémon](#11-adding-up-to-253-pokémon)
+12. [Adding up to 253 Pokémon](#12-adding-up-to-253-pokémon)
 
 
 ## 1. Define a species constant

@@ -3,13 +3,13 @@ This tutorial is for how to add a new music song. As an example, we'll add the [
 
 ## Contents
 
-1. [Define a `MUSIC_*` constant](#1-define-a-music_-constant)
+1. [Define a music constant](#1-define-a-music-constant)
 2. [Create a file for the song](#2-create-a-file-for-the-song)
 3. [Update the music pointers](#3-update-the-music-pointers)
 4. [Include the new file in the ROM](#4-include-the-new-file-in-the-rom)
 
 
-## 1. Define a `MUSIC_*` constant
+## 1. Define a music constant
 
 Edit [constants/music_constants.asm](../blob/master/constants/music_constants.asm):
 

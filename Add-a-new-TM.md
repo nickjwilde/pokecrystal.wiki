@@ -7,7 +7,7 @@ This tutorial is for how to add a new TM. As an example, we'll add TM51 Aeroblas
 2. [Define standard item data](#2-define-standard-item-data)
 3. [Update the TM/HM move table](#3-update-the-tmhm-move-table)
 4. [Add the TM to base learnsets](#4-add-the-tm-to-base-learnsets)
-5. [Adding many new TMs](#5-adding-many-new-tms)
+5. [Adding up to 120 new TMs](#5-adding-up-to-120-new-tms)
 
 
 ## 1. Define constants with `add_tm`
@@ -119,7 +119,7 @@ Anyway, that's all:
 ![Screenshot](screenshots/tm51-aeroblast.png)
 
 
-## 5. Adding many new TMs
+## 5. Adding up to 120 new TMs
 
 There are 50 TMs, 7 HMs, and 3 tutor moves; they each have an associated `*_TMNUM` constant, from 1 to 60. Adding TM51 Aeroblast brings the total to 61. If you end up with more than 64 learnable moves, you'll have to start updating the `tmhm` macro in [data/pokemon/base_stats.asm](../blob/master/data/pokemon/base_stats.asm).
 
@@ -228,7 +228,13 @@ Here's how to add a tenth byte (which also needs a fourth variable), allowing up
 
 You can probably continue the pattern from here. The fourth variable `tms4` will let you output 10, 11, or 12 bytes; then if you need more than 96 learnable moves, you can add a fifth variable and output 13, 14, or 15 bytes for up to 120 learnable moves; and so on.
 
-Actually, as soon as you add that tenth byte, the base data will become too large to fit in a ROM bank. You'll get an error when you run `make`: "Section 'bank14' is too big (max size = 0x4000 bytes)." One way to fix this is to remove the six unknown/padding bytes from all the base data.
+Actually, as soon as you add that tenth byte, the base data will become too large to fit in a ROM bank. You'll get an error when you run `make`:
+
+```
+error: Section 'bank14' is too big (max size = 0x4000 bytes).
+```
+
+One way to fix this is to remove the six unknown/padding bytes from all the base data.
 
 First edit all the base data files, removing these three lines from each:
 

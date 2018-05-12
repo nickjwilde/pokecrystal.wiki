@@ -371,8 +371,6 @@ Create **gfx/footprints/munchlax.png**:
 
 ![gfx/footprints/munchlax.png](screenshots/gfx-footprints-munchlax.png)
 
-Running `make` will automatically create munchlax.1bpp from munchlax.png. Since it's a 1bpp file (**one** **b**it **p**er **p**ixel) you can only use black and white in the image.
-
 Then edit [gfx/footprints.asm](../blob/master/gfx/footprints.asm):
 
 ```diff
@@ -411,6 +409,8 @@ Then edit [gfx/footprints.asm](../blob/master/gfx/footprints.asm):
 ```
 
 Notice how the footprints are broken into top and bottom halves; you may want to [correct this design flaw](../blob/master/docs/design_flaws.md#footprints-are-split-into-top-and-bottom-halves). (It won't have a visible consequence on the game, but it makes for cleaner code and data.)
+
+(Running `make` later will automatically create munchlax.1bpp from munchlax.png. Since it's a 1bpp file (**one** **b**it **p**er **p**ixel) you can only use black and white in the image.)
 
 
 ## 10. Design its sprites and animation

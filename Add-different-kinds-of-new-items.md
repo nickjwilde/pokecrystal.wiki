@@ -538,7 +538,7 @@ In general, if you're implementing a custom held item effect, think about which 
 ![Screenshot](screenshots/eviolite.png)
 
 
-## 4. Adding up to 255 items
+## 4. Adding up to 254 items
 
 Like most IDs in pokecrystal, item IDs are one byte each, so they can go from 0 to 255. Item $00 is `NO_ITEM` and $FF (−1) is an end-of-list marker, which leaves 254 usable IDs.
 

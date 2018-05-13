@@ -17,7 +17,7 @@ Edit [constants/music_constants.asm](../blob/master/constants/music_constants.as
  ; song ids
  ; Music indexes (see audio/music_pointers.asm)
  	const_def
- 
+
  	const MUSIC_NONE                         ; 00
  	...
  	const MUSIC_MOBILE_CENTER                ; 66
@@ -60,16 +60,16 @@ Edit [audio/music_pointers.asm](../blob/master/audio/music_pointers.asm):
 
 ```diff
  ; See song sections in audio.asm.
- 
+
  Music: ; e906e
  ; entries correspond to MUSIC_* constants
- 
+
  	dba Music_Nothing ; 0xe91a3
  	...
  	dba Music_PostCredits ; 0xcfd9e
- 
+
  ; Crystal adds the following songs:
- 
+
  	dba Music_Clair ; 0x1fa8d
  	...
  	dba Music_MobileCenter ; 0x17961d
@@ -83,6 +83,10 @@ Edit [audio/music_pointers.asm](../blob/master/audio/music_pointers.asm):
 Edit [audio.asm](../blob/master/audio.asm):
 
 ```diff
+ SECTION "Extra Songs 2", ROMX
+
+ INCLUDE "audio/music/postcredits.asm"
+
 +SECTION "New Songs", ROMX
 +
 +INCLUDE "audio/music/route47.asm"

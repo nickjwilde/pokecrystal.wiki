@@ -1,4 +1,4 @@
-This tutorial is for how to add a new map. As an example, we'll add *two* maps: the outdoor and indoor maps of the Global Terminal building west of Goldenrod City.
+This tutorial is for how to add a new map. As an example, we'll add two maps: the outdoor and indoor maps of the Global Terminal.
 
 
 ## Contents

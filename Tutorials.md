@@ -10,12 +10,12 @@ Tutorials may use diff syntax to show edits:
 **How to add a new…**
 
 - [Map](Add-a-new-map)
-- [Pokémon species](Add-a-new-Pokémon)
+- [Pokémon species (up to 253)](Add-a-new-Pokémon)
 - [Trainer class](Add-a-new-trainer-class)
 - [Type (Fairy)](Add-a-new-Fairy-type)
-- [Move](Add-a-new-move)
-- [Item (including a healing item, held item, Poké Ball, evolution stone, Town Map, etc)](Add-different-kinds-of-new-items)
-- [TM (up to 120 TMs)](Add-a-new-TM)
+- [Move (up to 254)](Add-a-new-move)
+- [Item (up to 254)](Add-different-kinds-of-new-items)
+- [TM (up to 120)](Add-a-new-TM)
 - [Music song](Add-a-new-music-song)
 
 **Upgrades to existing features:**

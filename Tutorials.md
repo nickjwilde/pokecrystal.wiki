@@ -14,6 +14,7 @@ Tutorials may use diff syntax to show edits:
 - [Trainer class](Add-a-new-trainer-class)
 - [Type (Fairy)](Add-a-new-Fairy-type)
 - [Move (up to 254)](Add-a-new-move)
+- [Move effect](Add-a-new-move-effect)
 - [Item (up to 254)](Add-different-kinds-of-new-items)
 - [TM (up to 120)](Add-a-new-TM)
 - [Music song](Add-a-new-music-song)

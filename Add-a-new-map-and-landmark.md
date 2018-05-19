@@ -1,4 +1,4 @@
-This tutorial is for how to add a new map. As an example, we'll add two maps: the outdoor and indoor maps of the Global Terminal.
+This tutorial is for how to add a new map and a new landmark. As an example, we'll add two maps: the outdoor and indoor maps of the Global Terminal. The indoor map will have its own landmark.
 
 
 ## Contents

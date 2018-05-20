@@ -6,6 +6,7 @@ Welcome to the pokecrystal wiki!
 - [Tutorials](Tutorials)
 - [Hard-coded logic](Hard-coded-logic)
 - [Game Freak devs](Game-Freak-devs)
+- [Links](Links)
 
 Old pages:
 

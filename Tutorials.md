@@ -18,6 +18,7 @@ Tutorials may use diff syntax to show edits:
 - [Item (up to 254)](Add-different-kinds-of-new-items)
 - [TM (up to 120)](Add-a-new-TM)
 - [Music song](Add-a-new-music-song)
+- [Pack pocket](Add-a-new-Pack-pocket)
 
 **Upgrades to existing features:**
 

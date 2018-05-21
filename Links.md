@@ -1,4 +1,4 @@
-This page contains links to user-created content that showcases everything that can be done with pokecrystal.  
+This page contains links to user-created content that could be useful for people hacking on pokecrystal.  
 Such content includes patches, utilities, resources, documents, and probably a bunch more.
 
 Utilities

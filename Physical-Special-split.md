@@ -250,15 +250,14 @@ Here we're just masking out categories again.
 +; Get the Pokémon's base Special Attack
 +	ld a, BANK(BaseData)
 +	call GetFarByte
++	pop hl
 +; If its base Attack is greater than its base Special Attack,
 +; don't encourage this move.
 +	cp d
 +	jr nc, .asm_38b09
-+	pop hl
 +	ret
 
  .asm_38b09
-+	pop hl
  	call AI_80_20
  	ret c
  	dec [hl]

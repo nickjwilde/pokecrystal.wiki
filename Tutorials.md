@@ -29,4 +29,5 @@ Tutorials may use diff syntax to show edits:
 
 **Features from later generations:**
 
+- [Physical/Special split](Physical-Special-split)
 - [Automatically reuse Repel](Automatically-reuse-Repel)

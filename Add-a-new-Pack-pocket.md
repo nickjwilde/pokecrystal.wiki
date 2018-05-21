@@ -893,6 +893,8 @@ So, `jr` and `jp` both jump to the given label. But `jp` encodes the full two-by
 +	jp .DisplayPocket
 ```
 
+(If you're adding more pockets, you might have more errors like this.)
+
 We're finally done!
 
 ![Screenshot](screenshots/berry-pocket.png)

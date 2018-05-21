@@ -1,6 +1,21 @@
 Usually on overworld maps, sprites go on top of tiles. But there are exceptions: grass tiles overlap you as you walk, and the popup signs with location names (made of tiles) appear above all the NPC sprites.
 
-It's possible to allow *any* tile in a tileset to appear above sprites by extending the palette system. The key is in [constants/hardware_constants.asm](../blob/master/constants/hardware_constants.asm):
+Is it possible to make *any* tile in a tileset appear above sprites? Yes.
+
+
+## Contents
+
+1. [Some background information](#1-some-background-information)
+2. [Define `PAL_BG_PRIORITY_*` constants](#2-define-pal_bg_priority_-constants)
+3. [Use one byte per color for tileset palettes](#3-use-one-byte-per-color-for-tileset-palettes)
+4. [Fix the skipped space in palette_map.asm files](#4-fix-the-skipped-space-in-palette_mapasm-files)
+5. [Fix the bank overflow](#5-fix-the-bank-overflow)
+6. [Correctly read the extended palette data](#6-correctly-read-the-extended-palette-data)
+
+
+## 1. Some background information
+
+We can extend the tileset palette system to enable tiles above sprites. The key is in [constants/hardware_constants.asm](../blob/master/constants/hardware_constants.asm):
 
 ```asm
 ; OAM attribute flags
@@ -19,19 +34,10 @@ Y_FLIP       EQU 1 << OAM_Y_FLIP    ; $40
 PRIORITY     EQU 1 << OAM_PRIORITY  ; $80
 ```
 
-Every tile on the screen has an attribute byte. The lowest three bits define the color, which is why there's only room for eight colors (from `PAL_BG_GRAY`, 0, to `PAL_BG_TEXT`, 7). The other bits control other properties. In particular, the high bit controls **tile priority**. So if the [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) files could define tiles' priority as well as color, you could make any tile have priority over sprites.
+Every tile on the screen has an **attribute** byte. The lowest three bits define the color, which is why there's only room for eight colors (from `PAL_BG_GRAY`, 0, to `PAL_BG_TEXT`, 7). The other bits control other properties. In particular, the high bit controls **tile priority**. So if the [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) files could define tiles' priority as well as color, you could make any tile have priority over sprites.
 
 
-## Contents
-
-1. [Define `PAL_BG_PRIORITY_*` constants](#1-define-pal_bg_priority_-constants)
-2. [Use one byte per color for tileset palettes](#2-use-one-byte-per-color-for-tileset-palettes)
-3. [Fix the skipped space in palette_map.asm files](#3-fix-the-skipped-space-in-palette_mapasm-files)
-4. [Fix the bank overflow](#4-fix-the-bank-overflow)
-5. [Correctly read the extended palette data](#5-correctly-read-the-extended-palette-data)
-
-
-## 1. Define `PAL_BG_PRIORITY_*` constants
+## 2. Define `PAL_BG_PRIORITY_*` constants
 
 Edit [constants/tileset_constants.asm](../blob/master/constants/tileset_constants.asm):
 
@@ -64,7 +70,7 @@ Edit [constants/tileset_constants.asm](../blob/master/constants/tileset_constant
 But we can't just start using colors like `PRIORITY_RED` in the tilesets' palette_map.asm files. The `tilepal` macro packs two tile color definitions into each byte, using four bits per tile: three for the color (`PALETTE_MASK`), one for the bank (`VRAM_BANK_1`). So we need to add space for the new priority data.
 
 
-## 2. Use one byte per color for tileset palettes
+## 3. Use one byte per color for tileset palettes
 
 Edit [gfx/tileset_palette_maps.asm](../blob/master/gfx/tileset_palette_maps.asm):
 
@@ -84,7 +90,7 @@ Edit [gfx/tileset_palette_maps.asm](../blob/master/gfx/tileset_palette_maps.asm)
 ```
 
 
-## 3. Fix the skipped space in palette_map.asm files
+## 4. Fix the skipped space in palette_map.asm files
 
 The [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) define tile palettes in order: first for tiles $00 to $5F, then for tiles $80 to $DF. Tiles $60 to $7F are skipped because those IDs are used for font graphics. But the skipping is done with a count of bytes, not of colors, so we need to double the counts.
 
@@ -98,7 +104,7 @@ Edit each \_palette\_map.asm file:
 ```
 
 
-## 4. Fix the bank overflow
+## 5. Fix the bank overflow
 
 Now the tileset palette data will take up twice as much space—one byte per tile instead of half a byte—so it won't fit in its ROM bank. Edit [main.asm](../blob/master/main.asm):
 
@@ -124,7 +130,7 @@ Now the tileset palette data will take up twice as much space—one byte per til
 Since we don't specify a bank for "Tileset Palettes" in [pokecrystal.link](../blob/master/pokecrystal.link), rgblink will place it in any bank that has enough room.
 
 
-## 5. Correctly read the extended palette data
+## 6. Correctly read the extended palette data
 
 Edit [engine/tilesets/map_palettes.asm](../blob/master/engine/tilesets/map_palettes.asm):
 

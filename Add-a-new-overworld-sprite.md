@@ -6,7 +6,7 @@ This tutorial is for how to add a new overworld sprite. As an example, we'll add
 1. [Know which kind of sprite you need](#1-know-which-kind-of-sprite-you-need)
 2. [Define a sprite constant](#2-define-a-sprite-constant)
 3. [Update files depending on the kind of sprite](#3-update-files-depending-on-the-kind-of-sprite)
-   - [Regular sprite: define graphics and properties](regular-sprite-define-graphics-and-properties)
+   - [Regular sprite: define graphics and properties](#regular-sprite-define-graphics-and-properties)
    - [Pokémon sprite: define corresponding Pokémon](#pokémon-sprite-define-corresponding-pokémon)
    - [Variable sprite: initialize appearance](#variable-sprite-initialize-appearance)
 

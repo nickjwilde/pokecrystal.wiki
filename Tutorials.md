@@ -17,6 +17,7 @@ Tutorials may use diff syntax to show edits:
 - [Move effect](Add-a-new-move-effect)
 - [Item (up to 254)](Add-different-kinds-of-new-items)
 - [TM (up to 120)](Add-a-new-TM)
+- [Overworld sprite](Add-a-new-overworld-sprite)
 - [Music song](Add-a-new-music-song)
 - [Pack pocket](Add-a-new-Pack-pocket)
 

@@ -69,7 +69,7 @@ Each kind of sprite uses data in different files.
 
 First, create **gfx/sprites/giovanni.png**:
 
-![gfx/sprites/giovanni.png](screenshots/gfx-sprites-giovanni)
+![gfx/sprites/giovanni.png](screenshots/gfx-sprites-giovanni.png)
 
 Then edit [gfx/sprites.asm](../blob/master/gfx/sprites.asm):
 

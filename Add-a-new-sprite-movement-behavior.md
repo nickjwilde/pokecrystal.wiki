@@ -96,4 +96,4 @@ Anyway, that's all! Now you can use `SPRITEMOVEDATA_SWIM_UP_DOWN` for `object_ev
 
 TODO: define new `SPRITEMOVEFN_*`, `OBJECT_ACTION_*`, and `FACING_*` data.
 
-TODO: define new `STEP_TYPE_*` and `STEP_* data.
+TODO: define new `STEP_TYPE_*` and `STEP_*` data.

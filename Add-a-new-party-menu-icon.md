@@ -160,13 +160,10 @@ Now edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm):
  ; 8ea3f
 +
 +GetIconBank:
-+	cp MAGIKARP ; first species in "Mon Icons 2"
-+	ld a, BANK(Icons1)
-+	jr c, .ok
-+	ld a, BANK(Icons2)
-+.ok
-+	ld b, a
-+	ld c, 8
++	cp MAGIKARP ; lowest species in "Mon Icons 2"
++	lb bc, BANK(Icons1), 8
++	ret c
++	lb bc, BANK(Icons2), 8
 +	ret
 ```
 

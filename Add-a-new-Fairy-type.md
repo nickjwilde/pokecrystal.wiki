@@ -64,30 +64,25 @@ Edit [data/types/type_matchups.asm](../blob/master/data/types/type_matchups.asm)
  	db NORMAL,    ROCK,      NOT_VERY_EFFECTIVE
  	db NORMAL,    STEEL,     NOT_VERY_EFFECTIVE
  	...
-	db FIGHTING,  STEEL,     SUPER_EFFECTIVE
-+       db FIGHTING,  FAIRY,     NOT_VERY_EFFECTIVE
-	db POISON,    GRASS,     SUPER_EFFECTIVE
-        ...
-	db POISON,    STEEL,     NO_EFFECT
+ 	db FIGHTING,  STEEL,     SUPER_EFFECTIVE
++	db FIGHTING,  FAIRY,     NOT_VERY_EFFECTIVE
+ 	...
+ 	db POISON,    STEEL,     NO_EFFECT
 +	db POISON,    FAIRY,     SUPER_EFFECTIVE
-	db GROUND,    FIRE,      SUPER_EFFECTIVE
-        ...
-	db BUG,       STEEL,     NOT_VERY_EFFECTIVE
+ 	...
+ 	db BUG,       STEEL,     NOT_VERY_EFFECTIVE
 +	db BUG,       FAIRY,     NOT_VERY_EFFECTIVE
-	db ROCK,      FIRE,      SUPER_EFFECTIVE
-        ...
-	db DRAGON,    STEEL,     NOT_VERY_EFFECTIVE
+ 	...
+ 	db DRAGON,    STEEL,     NOT_VERY_EFFECTIVE
 +	db DRAGON,    FAIRY,     NO_EFFECT
-	db DARK,      FIGHTING,  NOT_VERY_EFFECTIVE
-        ...
-	db DARK,      STEEL,     NOT_VERY_EFFECTIVE
+ 	...
+ 	db DARK,      STEEL,     NOT_VERY_EFFECTIVE
 +	db DARK,      FAIRY,     NOT_VERY_EFFECTIVE
-	db STEEL,     FIRE,      NOT_VERY_EFFECTIVE
-        ...
-	db STEEL,     STEEL,     NOT_VERY_EFFECTIVE
+ 	...
+ 	db STEEL,     STEEL,     NOT_VERY_EFFECTIVE
 +	db STEEL,     FAIRY,     SUPER_EFFECTIVE
-+       db FAIRY,     FIRE,      NOT_VERY_EFFECTIVE
-+       db FAIRY,     FIGHTING,  SUPER_EFFECTIVE
++	db FAIRY,     FIRE,      NOT_VERY_EFFECTIVE
++	db FAIRY,     FIGHTING,  SUPER_EFFECTIVE
 +	db FAIRY,     POISON,    NOT_VERY_EFFECTIVE
 +	db FAIRY,     DRAGON,    SUPER_EFFECTIVE
 +	db FAIRY,     DARK,      SUPER_EFFECTIVE

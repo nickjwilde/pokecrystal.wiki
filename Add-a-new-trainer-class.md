@@ -148,7 +148,7 @@ Edit [data/trainers/dvs.asm](../blob/master/data/trainers/dvs.asm):
  	dn  9, 10,  7,  7 ; FALKNER
  	...
  	dn  9,  8,  8,  8 ; MYSTICALMAN
-+	db $78, $88 ; parasol lady
++	dn  7,  8,  8,  8 ; parasol lady
  ; 2715c
 ```
 

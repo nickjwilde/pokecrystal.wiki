@@ -254,8 +254,7 @@ Here we're just masking out categories again.
 +; If its base Attack is greater than its base Special Attack,
 +; don't encourage this move.
 +	cp d
-+	jr nc, .asm_38b09
-+	ret
++	ret c
 
  .asm_38b09
  	call AI_80_20

@@ -105,7 +105,6 @@ Edit [gfx/icons.asm](../blob/master/gfx/icons.asm):
 -CelebiIcon:     INCBIN "gfx/icons/celebi.2bpp"
 +SECTION "Mon Icons 1", ROMX
 +
-+Icons1:
 +NullIcon:
 +BulbasaurIcon:  INCBIN "gfx/icons/bulbasaur.2bpp"
 +...
@@ -113,7 +112,6 @@ Edit [gfx/icons.asm](../blob/master/gfx/icons.asm):
 +
 +SECTION "Mon Icons 2", ROMX
 +
-+Icons2:
 +MagikarpIcon:   INCBIN "gfx/icons/magikarp.2bpp"
 +...
 +CelebiIcon:     INCBIN "gfx/icons/celebi.2bpp"
@@ -159,10 +157,10 @@ Now edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm):
  ; 8ea3f
 +
 +GetIconBank:
-+	lb bc, BANK(Icons1), 8
++	lb bc, BANK("Mon Icons 1"), 8
 +	cp MAGIKARP ; lowest species in "Mon Icons 2"
 +	ret c
-+	ld b, BANK(Icons2)
++	ld b, BANK("Mon Icons 2")
 +	ret
 ```
 

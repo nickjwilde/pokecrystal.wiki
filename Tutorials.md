@@ -22,7 +22,8 @@ Tutorials may use diff syntax to show edits:
 - [Sprite movement behavior](Add-a-new-sprite-movement-behavior)
 - [Music song](Add-a-new-music-song)
 - [Pack pocket](Add-a-new-Pack-pocket)
-
+- [Radio channel](Add-a-new-radio-channel)
+Add a new radio channel
 **Upgrades to existing features:**
 
 - [Expand tilesets from 192 tiles to 255](Expand-tilesets-from-192-tiles-to-255)

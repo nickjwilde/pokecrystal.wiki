@@ -107,6 +107,8 @@ RadioChannelSongs:
 
 ## 4. Set the name of the channel and add a pointer for loading it
 
+Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm):
+
 ```diff
 ; 917c3 (24:57c3)
 
@@ -128,6 +130,8 @@ NotBuenasPasswordName: db "@"
 
 
 ## 5. Set the channel to a frequency you like
+
+Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm):
 
 i set mine to 15
 

@@ -117,7 +117,7 @@ NotBuenasPasswordName: db "@"
 +NationalParkName:    db "Narional Park@"
 +
 +LoadStation_NationalPark:
-+	ld a, TESTSTATION_RADIO
++	ld a, NATIONAL_PARK_RADIO
 +	ld [wCurrentRadioLine], a
 +	xor a
 +	ld [wNumRadioLinesPrinted], a

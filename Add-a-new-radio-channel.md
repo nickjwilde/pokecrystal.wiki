@@ -167,6 +167,7 @@ kanto exclusive channel
 +	ld a, [wPokegearFlags]
 +	bit POKEGEAR_EXPN_CARD_F, a
 +	jr z, .NoSignal
++       jp LoadStation_NationalPark
 ```
 and were done!
 this was my first tutorial so forgive me and blame that if you dont find this tutorial to be straight forward

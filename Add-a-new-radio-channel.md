@@ -170,4 +170,3 @@ kanto exclusive channel
 +       jp LoadStation_NationalPark
 ```
 and were done!
-this was my first tutorial so forgive me and blame that if you dont find this tutorial to be straight forward

@@ -73,7 +73,7 @@ Edit [data/items/marts.asm](../blob/master/data/items/marts.asm):
  ; 16134
 +
 +MartGoldenrod3F2:
-+	db 6
++	db 6 ; # items
 +	db FIRE_STONE
 +	db THUNDERSTONE
 +	db WATER_STONE

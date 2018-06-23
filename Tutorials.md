@@ -36,3 +36,4 @@ Tutorials may use diff syntax to show edits:
 - [Physical/Special split](Physical-Special-split)
 - [Infinitely reusable TMs](Infinitely-reusable-TMs)
 - [Automatically reuse Repel](Automatically-reuse-Repel)
+- [Running Shoes](Running-Shoes)

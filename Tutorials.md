@@ -20,6 +20,7 @@ Tutorials may use diff syntax to show edits:
 - [Party menu icon (up to 253)](Add-a-new-party-menu-icon)
 - [Overworld sprite](Add-a-new-overworld-sprite)
 - [Sprite movement behavior](Add-a-new-sprite-movement-behavior)
+- [Mart](Add-a-new-Mart)
 - [Music song](Add-a-new-music-song)
 - [Pack pocket](Add-a-new-Pack-pocket)
 - [Radio channel](Add-a-new-radio-channel)
@@ -40,7 +41,6 @@ Tutorials may use diff syntax to show edits:
 
 **To do:** *(feel free to contribute one of these!)*
 
-- Mart
 - Decoration for your room
 - Spawn point (for Fly or Teleport)
 - Wild data
@@ -51,6 +51,7 @@ Tutorials may use diff syntax to show edits:
 - Move effect script command
 - Example map scripts (for common cases like an NPC that gives you an item)
 - Scene for an existing map (aka triggers; auto-running event scripts)
+- Mart type
 - HM (for Rock Smash)
 - Fourth fishing rod
 - 8th wild grass slot

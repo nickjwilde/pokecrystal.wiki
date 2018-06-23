@@ -9,7 +9,6 @@ For this tutorial we're going to add a channel that plays the National Park musi
 2. [Define the music for the channel](#2-define-the-music-for-the-channel)
 3. [Define the frequency and availability for the channel](#3-define-the-frequency-and-availability-for-the-channel)
 4. [Give the channel a name and text routine](#4-give-the-channel-a-name-and-text-routine)
-5. [Define a pointer to the radio station](#5-define-a-pointer-to-the-radio-station)
 
 
 ## 1. Define a channel constant

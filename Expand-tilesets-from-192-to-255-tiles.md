@@ -572,12 +572,12 @@ And edit [engine/link/link_2.asm](../blob/master/engine/link/link_2.asm):
  .loop
  	push hl
 -	ld a, "┌"
-+	ld a, $77
++	ld a, $79
  	ld [hli], a
  	ld a, " "
  	call .PlaceRow
 -	ld [hl], "─"
-+	ld [hl], $78
++	ld [hl], $7a
  	pop hl
  	ld de, SCREEN_WIDTH
  	add hl, de
@@ -585,13 +585,13 @@ And edit [engine/link/link_2.asm](../blob/master/engine/link/link_2.asm):
  	jr nz, .loop
  
 -	ld a, "┐"
-+	ld a, $79
++	ld a, $7b
  	ld [hli], a
 -	ld a, "│"
-+	ld a, $7a
++	ld a, $7c
  	call .PlaceRow
 -	ld [hl], "└"
-+	ld [hl], $7b
++	ld [hl], $7d
  	ret
  ; 4d3ab
  

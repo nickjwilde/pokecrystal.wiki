@@ -27,7 +27,7 @@ Tutorials may use diff syntax to show edits:
 
 **Upgrades to existing features:**
 
-- [Expand tilesets from 192 tiles to 249](Expand-tilesets-from-192-tiles-to-249)
+- [Expand tilesets from 192 to 255 tiles](Expand-tilesets-from-192-to-255-tiles)
 - [Allow map tiles to appear above sprites (so NPCs can walk behind tiles) with `PRIORITY` colors](Allow-map-tiles-to-appear-above-sprites-\(so-NPCs-can-walk-behind-tiles\)-with-PRIORITY-colors)
 - [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
 - [Colored trainer card badges](Colored-trainer-card-badges)
@@ -65,7 +65,6 @@ Tutorials may use diff syntax to show edits:
 - Custom DVs for individual trainer teams (allows trainers to have shiny Pokémon)
 - Remove all Pokémon sprite animations
 - Increase Pokémon sprite animation size, from 128 to 256 tiles
-- Increased tileset size, from 192 to 255 tiles
 - Implement dynamic overhead+underfoot bridges
 - Pan the camera for cutscenes by making the player invisible
 - Gain experience from catching Pokémon

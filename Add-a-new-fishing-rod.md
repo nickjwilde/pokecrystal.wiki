@@ -1,7 +1,12 @@
 This tutorial is for how to add a new fishing rod. As an example, we'll add a Master Rod, even better than a Super Rod.
 
 
-## TOC
+## Contents
+
+1. [Create the Master Rod item](#1-create-the-master-rod-item)
+2. [Define the item effect](#2-define-the-item-effect)
+3. [Define wild data for the new Rod](#3-define-wild-data-for-the-new-rod)
+4. [Update the code that loads the wild data](#4-update-the-code-that-loads-the-wild-data)
 
 
 ## 1. Create the Master Rod item

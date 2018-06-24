@@ -51,7 +51,6 @@ Tutorials may use diff syntax to show edits:
 - Move effect script command
 - Example map scripts (for common cases like an NPC that gives you an item)
 - Scene for an existing map (aka triggers; auto-running event scripts)
-- Mart type
 - HM (for Rock Smash)
 - Fourth fishing rod
 - 8th wild grass slot

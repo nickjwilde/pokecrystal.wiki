@@ -24,6 +24,7 @@ Tutorials may use diff syntax to show edits:
 - [Music song](Add-a-new-music-song)
 - [Pack pocket](Add-a-new-Pack-pocket)
 - [Radio channel](Add-a-new-radio-channel)
+- [Wild Pokémon slot](Add-a-new-wild-Pokémon-slot)
 - [Fishing rod](Add-a-new-fishing-rod)
 
 **Upgrades to existing features:**
@@ -53,7 +54,6 @@ Tutorials may use diff syntax to show edits:
 - Example map scripts (for common cases like an NPC that gives you an item)
 - Scene for an existing map (aka triggers; auto-running event scripts)
 - HM (for Rock Smash)
-- 8th wild grass slot
 - Two more Unown forms
 - Evolution method (location, held item, move)
 - More daily and weekly events

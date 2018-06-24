@@ -10,14 +10,15 @@ It's fairly simple to use $E0 to $FF for 32 more map tiles. We can also use $60 
 ## Contents
 
 1. [Move necessary text tiles to the main font graphics](#1-move-necessary-text-tiles-to-the-main-font-graphics)
-2. [Delete the unused font graphics](#2-delete-the-unused-font-graphics)
-3. [Update the character set](#3-update-the-character-set)
-4. [Load tile graphics into $60–$7F and $E0–$FF](#4-load-tile-graphics-into-607f-and-e0ff)
-5. [Update the tilesets' graphics to not skip $60–$7F](#5-update-the-tilesets-graphics-to-not-skip-607f)
-6. [Update the tilesets' palette maps to not skip $60–$7F](#6-update-the-tilesets-palette-maps-to-not-skip-607f)
-7. [Don't hide sprites behind $60–$7F or $E0–$FF](#7-dont-hide-sprites-behind-607f-or-e0ff)
-8. [Change some hard-coded tile placements](#8-change-some-hard-coded-tile-placements)
-9. [Correct other implicit assumptions about tiles](#9-correct-other-implicit-assumptions-about-tiles)
+2. [Load the updated font graphics](#2-load-the-updated-font-graphics)
+3. [Delete the unused font graphics](#3-delete-the-unused-font-graphics)
+4. [Update the character set](#4-update-the-character-set)
+5. [Load tile graphics into $60–$7F and $E0–$FF](#5-load-tile-graphics-into-607f-and-e0ff)
+6. [Update the tilesets' graphics to not skip $60–$7F](#6-update-the-tilesets-graphics-to-not-skip-607f)
+7. [Update the tilesets' palette maps to not skip $60–$7F](#7-update-the-tilesets-palette-maps-to-not-skip-607f)
+8. [Don't hide sprites behind $60–$7F or $E0–$FF](#8-dont-hide-sprites-behind-607f-or-e0ff)
+9. [Change some hard-coded tile placements](#9-change-some-hard-coded-tile-placements)
+10. [Correct other implicit assumptions about tiles](#10-correct-other-implicit-assumptions-about-tiles)
 
 
 ## 1. Move necessary text tiles to the main font graphics
@@ -46,34 +47,7 @@ And [gfx/font/overworld.png](../blob/master/gfx/font/overworld.png):
 Note that the textbox frames aren't present in these graphics. That's because they would be overwritten by whichever frame is actually chosen, so it would waste space to replicate them here.
 
 
-## 2. Delete the unused font graphics
-
-Delete [gfx/font/font_extra.png](../blob/master/gfx/font/font_extra.png), [gfx/font/phone_icon.png](../blob/master/gfx/font/phone_icon.png), [gfx/font/black.png](../blob/master/gfx/font/black.png), and [gfx/font/up_arrow.png](../blob/master/gfx/font/up_arrow.png).
-
-Edit [gfx/font.asm](../blob/master/gfx/font.asm):
-
-```diff
--FontExtra:
--INCBIN "gfx/font/font_extra.2bpp"
-
- ...
-
--PokegearPhoneIconGFX: ; f8f24
--INCBIN "gfx/font/phone_icon.2bpp"
--; f8f34
-
- ...
-
--FontsExtra_SolidBlackGFX: ; f9214
--INCBIN "gfx/font/black.1bpp"
--; f921c
-
- ...
-
--FontsExtra2_UpArrowGFX: ; f9424
--INCBIN "gfx/font/up_arrow.2bpp"
--; f9434
-```
+## 2. Load the updated font graphics
 
 Edit [engine/gfx/load_font.asm](../blob/master/engine/gfx/load_font.asm):
 
@@ -201,7 +175,39 @@ And edit [mobile/mobile_41.asm](../blob/master/mobile/mobile_41.asm):
 ```
 
 
-## 3. Update the character set
+## 3. Delete the unused font graphics
+
+Delete [gfx/font/font_extra.png](../blob/master/gfx/font/font_extra.png), [gfx/font/phone_icon.png](../blob/master/gfx/font/phone_icon.png), [gfx/font/black.png](../blob/master/gfx/font/black.png), and [gfx/font/up_arrow.png](../blob/master/gfx/font/up_arrow.png).
+
+Edit [gfx/font.asm](../blob/master/gfx/font.asm):
+
+```diff
+-FontExtra:
+-INCBIN "gfx/font/font_extra.2bpp"
+
+ ...
+
+-PokegearPhoneIconGFX: ; f8f24
+-INCBIN "gfx/font/phone_icon.2bpp"
+-; f8f34
+
+ ...
+
+-FontsExtra_SolidBlackGFX: ; f9214
+-INCBIN "gfx/font/black.1bpp"
+-; f921c
+
+ ...
+
+-FontsExtra2_UpArrowGFX: ; f9424
+-INCBIN "gfx/font/up_arrow.2bpp"
+-; f9434
+```
+
+This is not strictly necessary, but it will save space in the ROM, and avoid confusion from wondering why changes to those files don't affect the game.
+
+
+## 4. Update the character set
 
 Edit [charmap.asm](../blob/master/charmap.asm):
 
@@ -325,7 +331,7 @@ Edit [charmap.asm](../blob/master/charmap.asm):
 ```
 
 
-## 4. Load tile graphics into $60–$7F and $E0–$FF
+## 5. Load tile graphics into $60–$7F and $E0–$FF
 
 Edit [home/map.asm](../blob/master/home/map.asm).
 
@@ -369,14 +375,14 @@ Edit [home/map.asm](../blob/master/home/map.asm).
 Now instead of loading tileset graphics into tiles $00–$5F and $80–$DF, they'll be loaded into $00–$7E and $80–$FF. That's nearly four more rows, or 63 more tiles, usable for maps. (Note that only the first $7F tiles are loaded instead of the full $80; tile $7F, is not loaded because the space character goes there.)
 
 
-## 5. Update the tilesets' graphics to not skip $60–$7F
+## 6. Update the tilesets' graphics to not skip $60–$7F
 
 Edit all the [gfx/tilesets/\*.png](../tree/master/gfx/tilesets/) files with more than six rows of tiles. In each case, we need to add two rows of blank tiles for the $60–$7F range (that is, the seventh and eighth rows). Here's one example, [gfx/tilesets/johto_modern.png](../blob/master/gfx/tilesets/johto_modern.png):
 
 ![gfx/tilesets/johto_modern.png](screenshots/255-tiles_gfx-tilesets-johto_modern.png)
 
 
-## 6. Update the tilesets' palette maps to not skip $60–$7F
+## 7. Update the tilesets' palette maps to not skip $60–$7F
 
 Edit all 37 [gfx/tilesets/\*_palette_map.asm](../tree/master/gfx/tilesets/) files. In each case, we need to replace the 16 `$ff` bytes that were placeholders for $60–$7F to be four `tilepal` lines.
 
@@ -421,7 +427,7 @@ Here's one example, [gfx/tilesets/johto_modern_palette_map.asm](../blob/master/g
 The `ROOF` values are for tiles $60–$7E, which can be used for maps, and the `TEXT` value is for $7F, the space character.
 
 
-## 7. Don't hide sprites behind $60–$7F or $E0–$FF
+## 8. Don't hide sprites behind $60–$7F or $E0–$FF
 
 By default, sprites will disappear when they're behind (on top of) tiles $60–$6F or $D0–$FF, as well as the regular font tiles. This is so they won't appear on top of textboxes. We need to change this to hide sprites behind *any* text tile, instead of assuming certain IDs are always for text.
 
@@ -459,7 +465,7 @@ Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_obje
 ```
 
 
-## 8. Change some hard-coded tile placements
+## 9. Change some hard-coded tile placements
 
 Some parts of the code use "<code>vTiles2 tile <i>N</i></code>" to hard-code the data for a tile from $00 to $7F. When such a tile is moved to the range $80–$FF, the offset is invalid, so it has to become "<code>vTiles0 tile <i>N</i></code>". (If it's unclear to you why, take a look at the VRAM screenshot again, noting that `Tiles0` is the top-left sixth, `vTiles1` is the middle-left, and `vTiles2` is the bottom-left, with all three being sequential in memory.)
 
@@ -538,7 +544,7 @@ Edit [engine/events/halloffame.asm](../blob/master/engine/events/halloffame.asm)
 ```
 
 
-## 9. Correct other implicit assumptions about tiles
+## 10. Correct other implicit assumptions about tiles
 
 Edit [engine/pokemon/correct_nick_errors.asm](../blob/master/engine/pokemon/correct_nick_errors.asm):
 

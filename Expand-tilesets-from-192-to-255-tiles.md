@@ -572,7 +572,7 @@ Edit [engine/pokemon/correct_nick_errors.asm](../blob/master/engine/pokemon/corr
  	db -1 ; end
 ```
 
-Edit [engine/link/link_2.asm](../blob/master/engine/link/link_2.asm) (this was already done for pokecrystal [as of June 24, 2018](../pull/530)):
+Edit [engine/link/link_2.asm](../blob/master/engine/link/link_2.asm) (this was already done for pokecrystal [as of June 24, 2018](../pull/530/files#diff-dbdfd305a9c556d3eff6d19cb4bce1c8)):
 
 ```diff
  LinkTextbox2:
@@ -623,7 +623,7 @@ Edit [engine/link/link_2.asm](../blob/master/engine/link/link_2.asm) (this was a
  	ret
 ```
 
-And edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm) (this was already done for pokecrystal [as of June 25, 2018](../pull/534)):
+And edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm) (this was already done for pokecrystal [as of June 25, 2018](../pull/534/files#diff-3ce949d911b8c7bce6331fc5828a5d86L2012)):
 
 ```diff
  .jump_return

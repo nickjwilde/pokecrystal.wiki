@@ -554,6 +554,8 @@ Edit [engine/events/halloffame.asm](../blob/master/engine/events/halloffame.asm)
 
 ## 10. Correct other implicit assumptions about tiles
 
+These changes were already made to pokecrystal by pull requests [#530](../pull/530) and [#534](../pull/534) as of June 25, 2018, so if your copy is newer than that you can skip this step.
+
 Edit [engine/pokemon/correct_nick_errors.asm](../blob/master/engine/pokemon/correct_nick_errors.asm):
 
 ```diff
@@ -572,7 +574,29 @@ Edit [engine/pokemon/correct_nick_errors.asm](../blob/master/engine/pokemon/corr
  	db -1 ; end
 ```
 
-Edit [engine/link/link_2.asm](../blob/master/engine/link/link_2.asm) (this was already done for pokecrystal [as of June 24, 2018](../pull/530/files#diff-dbdfd305a9c556d3eff6d19cb4bce1c8)):
+Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm):
+
+```diff
+ .jump_return
+ 	push de
+ 	hlcoord 0, 12
+ 	lb bc, 4, 18
+ 	call TextBox
+ 	hlcoord 1, 14
+-	ld [hl], $72
++	ld [hl], "“"
+ 	pop de
+ 	hlcoord 2, 14
+ 	call PlaceString
+ 	ld h, b
+ 	ld l, c
+-	ld [hl], $73
++	ld [hl], "”"
+ 	call WaitBGMap
+ 	ret
+```
+
+And edit [engine/link/link_2.asm](../blob/master/engine/link/link_2.asm):
 
 ```diff
  LinkTextbox2:
@@ -620,28 +644,6 @@ Edit [engine/link/link_2.asm](../blob/master/engine/link/link_2.asm) (this was a
  	ld [hli], a
  	dec d
  	jr nz, .row_loop
- 	ret
-```
-
-And edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm) (this was already done for pokecrystal [as of June 25, 2018](../pull/534/files#diff-3ce949d911b8c7bce6331fc5828a5d86L2012)):
-
-```diff
- .jump_return
- 	push de
- 	hlcoord 0, 12
- 	lb bc, 4, 18
- 	call TextBox
- 	hlcoord 1, 14
--	ld [hl], $72
-+	ld [hl], "“"
- 	pop de
- 	hlcoord 2, 14
- 	call PlaceString
- 	ld h, b
- 	ld l, c
--	ld [hl], $73
-+	ld [hl], "”"
- 	call WaitBGMap
  	ret
 ```
 

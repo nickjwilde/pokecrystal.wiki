@@ -3,7 +3,7 @@ The simplest possible way to implement Running Shoes is to double the player's w
 This is easy to do, as discovered by [Victoria Lacroix](https://github.com/VictoriaLacroix/pokecrystal/commit/ed7f525d642cb02e84e856f2e506d2a6425d95db). Just edit [engine/overworld/player_movement.asm](../blob/master/engine/overworld/player_movement.asm):
 
 ```diff
- DoPlayerMovement:: ; 80000
+ DoPlayerMovement::
 
  ...
 
@@ -29,7 +29,7 @@ This is easy to do, as discovered by [Victoria Lacroix](https://github.com/Victo
 
  ...
 
- .BikeCheck: ; 803ca
+ .BikeCheck:
  	ld a, [wPlayerState]
  	cp PLAYER_BIKE
  	ret z
@@ -44,7 +44,6 @@ This is easy to do, as discovered by [Victoria Lacroix](https://github.com/Victo
 +	and B_BUTTON
 +	cp B_BUTTON
 +	ret
- ; 803d3
 ```
 
 That's it!

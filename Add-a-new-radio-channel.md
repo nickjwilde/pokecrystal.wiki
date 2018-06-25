@@ -115,7 +115,7 @@ Anyway, we haven't defined `LoadStation_NationalPark`, so let's do that next.
 Continue to edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm):
 
 ```diff
- LoadStation_UnownRadio: ; 917d5 (24:57d5)
+ LoadStation_UnownRadio:
  	ld a, UNOWN_RADIO
  	ld [wCurrentRadioLine], a
  	xor a

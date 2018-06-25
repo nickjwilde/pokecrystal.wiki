@@ -93,7 +93,7 @@ Notice how the `ItemNames` and `ItemAttributes` both already had the maximum 256
 Edit [data/moves/tmhm_moves.asm](../blob/master/data/moves/tmhm_moves.asm):
 
 ```diff
- TMHMMoves: ; 1167a
+ TMHMMoves:
  ; entries correspond to *_TMNUM enums (see constants/item_constants.asm)
  ; TMs
  	db DYNAMICPUNCH

@@ -27,7 +27,7 @@ Edit [constants/map_object_constants.asm](../blob/master/constants/map_object_co
 And edit [data/sprites/map_objects.asm](../blob/master/data/sprites/map_objects.asm):
 
 ```diff
- SpriteMovementData:: ; 4273
+ SpriteMovementData::
  ; entries correspond to SPRITEMOVEDATA_* constants
 
  ; SPRITEMOVEDATA_00
@@ -62,8 +62,6 @@ And edit [data/sprites/map_objects.asm](../blob/master/data/sprites/map_objects.
 +	db 0 ; flags1
 +	db 0 ; flags2
 +	db SWIMMING ; palette flags
-
- ; 4357
 ```
 
 Note that we had to delete some unused data at the bottom which didn't correspond to any `SPRITEMOVEDATA_*` constant.

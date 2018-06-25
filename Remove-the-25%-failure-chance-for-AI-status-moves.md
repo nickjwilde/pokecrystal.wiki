@@ -69,7 +69,7 @@ When the AI uses stat-lowering or status-inflicting moves, like Screech or Sleep
 
  	...
 
--.CheckAIRandomFail: ; 35ece
+-.CheckAIRandomFail:
 -	; Enemy turn
 -	ld a, [hBattleTurn]
 -	and a

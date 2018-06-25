@@ -61,19 +61,18 @@ Edit [audio/music_pointers.asm](../blob/master/audio/music_pointers.asm):
 ```diff
  ; See song sections in audio.asm.
 
- Music: ; e906e
+ Music:
  ; entries correspond to MUSIC_* constants
 
- 	dba Music_Nothing ; 0xe91a3
+ 	dba Music_Nothing
  	...
- 	dba Music_PostCredits ; 0xcfd9e
+ 	dba Music_PostCredits
 
  ; Crystal adds the following songs:
 
- 	dba Music_Clair ; 0x1fa8d
+ 	dba Music_Clair
  	...
- 	dba Music_MobileCenter ; 0x17961d
- ; e91a3
+ 	dba Music_MobileCenter
 +	dba Music_Route47
 ```
 

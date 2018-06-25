@@ -30,7 +30,7 @@ Create **gfx/trainer_card/badges.pal**:
 Edit [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm):
 
 ```diff
- _CGB_TrainerCard: ; 9289
+ _CGB_TrainerCard:
  	...
 -	ld a, PREDEFPAL_CGB_BADGE
 -	call GetPredefPal
@@ -39,11 +39,10 @@ Edit [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm):
 +	ld bc, 8 palettes
 +	ld a, BANK(wOBPals1)
 +	call FarCopyWRAM
- 
+
  	...
  	ret
- ; 9373
- 
++
 +.BadgePalettes:
 +INCLUDE "gfx/trainer_card/badges.pal"
 ```
@@ -54,7 +53,7 @@ Edit [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm):
 Edit [engine/menus/trainer_card.asm](../blob/master/engine/menus/trainer_card.asm):
 
 ```diff
- TrainerCard_JohtoBadgesOAM: ; 254c9
+ TrainerCard_JohtoBadgesOAM:
  ; Template OAM data for each badge on the trainer card.
  ; Format:
  	; y, x, palette

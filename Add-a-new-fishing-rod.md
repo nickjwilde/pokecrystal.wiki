@@ -19,7 +19,7 @@ Follow [the tutorial to add a new item](Add-different-kinds-of-new-items) to cre
 Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm):
 
 ```diff
- ItemEffects: ; e73c
+ ItemEffects:
  ; entries correspond to item ids
  	dw PokeBallEffect      ; MASTER_BALL
  	...
@@ -29,33 +29,28 @@ Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.as
  	dw NoEffect            ; ITEM_88
  	...
  	dw NoEffect            ; ITEM_B3
- ; e8a2
 
  ...
 
- OldRodEffect: ; f5a5
+ OldRodEffect:
  	ld e, $0
  	jr UseRod
- ; f5a9
 
- GoodRodEffect: ; f5a9
+ GoodRodEffect:
  	ld e, $1
  	jr UseRod
- ; f5ad
 
- SuperRodEffect: ; f5ad
+ SuperRodEffect:
  	ld e, $2
  	jr UseRod
- ; f5b1
 +
 +MasterRodEffect:
 +	ld e, $3
 +	jr UseRod
 
- UseRod: ; f5b1
+ UseRod:
  	farcall FishFunction
  	ret
- ; f5b8
 ```
 
 Pretty simple; we just observe how the other three Rods work, and follow their pattern.
@@ -76,7 +71,7 @@ Edit [data/wild/fish.asm](../blob/master/data/wild/fish.asm):
 +	dw \2, \3, \4, \5
  ENDM
 
- FishGroups: ; 92488
+ FishGroups:
  ; entries correspond to FISHGROUP_* constants
 -	fishgroup 50 percent + 1, .Shore_Old,            .Shore_Good,            .Shore_Super
 -	...
@@ -87,21 +82,20 @@ Edit [data/wild/fish.asm](../blob/master/data/wild/fish.asm):
 
  ...
 
- .Remoraid_Old: ; 9264e
+ .Remoraid_Old:
  	db  70 percent + 1, MAGIKARP,   10
  	db  85 percent + 1, MAGIKARP,   10
  	db 100 percent,     POLIWAG,    10
- .Remoraid_Good: ; 92657
+ .Remoraid_Good:
  	db  35 percent,     MAGIKARP,   20
  	db  70 percent,     POLIWAG,    20
  	db  90 percent + 1, POLIWAG,    20
  	db 100 percent,     time_group 6
- .Remoraid_Super: ; 92663
+ .Remoraid_Super:
  	db  40 percent,     POLIWAG,    40
  	db  70 percent,     time_group 7
  	db  90 percent + 1, MAGIKARP,   40
  	db 100 percent,     REMORAID,   40
- ; 9266f
 +
 +.Shore_Master:
 +.Ocean_Master:
@@ -160,7 +154,7 @@ Edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_dat
 If you're using an older copy of pokecrystal and `FISHGROUP_DATA_LENGTH` does not exist, then edit [engine/events/fish.asm](../blob/master/engine/events/fish.asm) instead:
 
 ```diff
- Fish: ; 92402
+ Fish:
  ; Using a fishing rod.
  ; Fish for monsters with rod e in encounter group d.
  ; Return monster e at level d.
@@ -183,7 +177,6 @@ If you're using an older copy of pokecrystal and `FISHGROUP_DATA_LENGTH` does no
  	pop bc
  	pop af
  	ret
- ; 9241a
 ```
 
 Either way, this allows the `FishGroups` table to be indexed by Rods from 0 to 3, instead of 0 to 2. (Remember how we defined `MasterRodEffect`.)

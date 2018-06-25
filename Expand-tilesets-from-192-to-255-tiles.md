@@ -176,7 +176,7 @@ Edit [charmap.asm](../blob/master/charmap.asm):
 Edit [engine/gfx/load_font.asm](../blob/master/engine/gfx/load_font.asm):
 
 ```diff
- _LoadStandardFont:: ; fb449
+ _LoadStandardFont::
 -	ld de, Font
 -	ld hl, vTiles1
 -	lb bc, BANK(Font), 128 ; "A" to "9"
@@ -203,9 +203,8 @@ Edit [engine/gfx/load_font.asm](../blob/master/engine/gfx/load_font.asm):
  	lb bc, BANK(Font), 32 ; "'" to "9"
  	call Get1bpp_2
  	ret
- ; fb48a
 
- _LoadFontsExtra1:: ; fb48a
+ _LoadFontsExtra1::
 -	ld de, FontsExtra_SolidBlackGFX
 -	ld hl, vTiles2 tile "■" ; $60
 -	lb bc, BANK(FontsExtra_SolidBlackGFX), 1
@@ -219,20 +218,18 @@ Edit [engine/gfx/load_font.asm](../blob/master/engine/gfx/load_font.asm):
 -	lb bc, BANK(FontExtra), 22 ; "<BOLD_D>" to "ぉ"
 -	call Get2bpp_2
  	jr LoadFrame
- ; fb4b0
 
- _LoadFontsExtra2:: ; fb4b0
+ _LoadFontsExtra2::
 -	ld de, FontsExtra2_UpArrowGFX
 -	ld hl, vTiles2 tile "▲" ; $61
 -	ld b, BANK(FontsExtra2_UpArrowGFX)
 -	ld c, 1
 -	call Get2bpp_2
  	ret
- ; fb4be
 
  ...
 
- LoadFrame: ; fb4cc
+ LoadFrame:
  	ld a, [wTextBoxFrame]
  	maskbits NUM_FRAMES
  	ld bc, 6 * LEN_1BPP_TILE
@@ -249,13 +246,12 @@ Edit [engine/gfx/load_font.asm](../blob/master/engine/gfx/load_font.asm):
  	lb bc, BANK(TextBoxSpaceGFX), 1
  	call Get1bpp_2
  	ret
- ; fb4f2
 ```
 
 And edit [mobile/mobile_41.asm](../blob/master/mobile/mobile_41.asm):
 
 ```diff
- Function106464:: ; 106464
+ Function106464::
 -	ld de, FontsExtra_SolidBlackGFX
 -	ld hl, vTiles2 tile "■" ; $60
 -	lb bc, BANK(FontsExtra_SolidBlackGFX), 1
@@ -275,9 +271,8 @@ And edit [mobile/mobile_41.asm](../blob/master/mobile/mobile_41.asm):
  	call Get2bpp
  	farcall LoadFrame
  	ret
- ; 10649b
 
- Function10649b: ; 10649b
+ Function10649b:
  	ld a, [wTextBoxFrame]
  	maskbits NUM_FRAMES
  	ld bc, 6 * LEN_1BPP_TILE
@@ -296,7 +291,6 @@ And edit [mobile/mobile_41.asm](../blob/master/mobile/mobile_41.asm):
  	ld b, BANK(TextBoxSpaceGFX)
  	call Function1064c3
  	ret
- ; 1064c3
 ```
 
 
@@ -312,21 +306,18 @@ Edit [gfx/font.asm](../blob/master/gfx/font.asm):
 
  ...
 
--PokegearPhoneIconGFX: ; f8f24
+-PokegearPhoneIconGFX:
 -INCBIN "gfx/font/phone_icon.2bpp"
--; f8f34
 
  ...
 
--FontsExtra_SolidBlackGFX: ; f9214
+-FontsExtra_SolidBlackGFX:
 -INCBIN "gfx/font/black.1bpp"
--; f921c
 
  ...
 
--FontsExtra2_UpArrowGFX: ; f9424
+-FontsExtra2_UpArrowGFX:
 -INCBIN "gfx/font/up_arrow.2bpp"
--; f9434
 ```
 
 This is not strictly necessary, but it will save space in the ROM, and avoid confusion from wondering why changes to those files don't affect the game.
@@ -337,7 +328,7 @@ This is not strictly necessary, but it will save space in the ROM, and avoid con
 Edit [home/map.asm](../blob/master/home/map.asm).
 
 ```diff
- LoadTilesetGFX:: ; 2821
+ LoadTilesetGFX::
  	...
 
  	ld a, e
@@ -435,7 +426,7 @@ By default, sprites will disappear when they're behind (on top of) tiles $60–$
 Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_objects.asm):
 
 ```diff
- Function56cd: ; 56cd:
+ Function56cd:
  	...
  	ld a, [hUsedSpriteIndex]
  	add d
@@ -479,7 +470,7 @@ Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.
 -NAMINGSCREEN_UNDERLINE  EQUS "\"<DOT>\"" ; $f2
 +NAMINGSCREEN_UNDERLINE  EQUS "\"☎\"" ; $d9
 
- LoadNamingScreenGFX: ; 11c51
+ LoadNamingScreenGFX:
  	...
 
 -	ld de, vTiles2 tile NAMINGSCREEN_BORDER
@@ -498,27 +489,25 @@ Edit [engine/events/map_name_sign.asm](../blob/master/engine/events/map_name_sig
 
  ...
 
- LoadMapNameSignGFX: ; b80c6
+ LoadMapNameSignGFX:
  	ld de, MapEntryFrameGFX
 -	ld hl, vTiles2 tile MAP_NAME_SIGN_START
 +	ld hl, vTiles0 tile MAP_NAME_SIGN_START
  	lb bc, BANK(MapEntryFrameGFX), 14
  	call Get2bpp
  	ret
- ; b80d3
 ```
 
 Edit [engine/events/magikarp.asm](../blob/master/engine/events/magikarp.asm):
 
 ```diff
- Magikarp_LoadFeetInchesChars: ; fbbae
+ Magikarp_LoadFeetInchesChars:
 -	ld hl, vTiles2 tile "′" ; $6e
 +	ld hl, vTiles0 tile "′" ; $da
  	ld de, .feetinchchars
  	lb bc, BANK(.feetinchchars), 2
  	call Request2bpp
  	ret
- ; fbbbb
 ```
 
 Edit [engine/events/halloffame.asm](../blob/master/engine/events/halloffame.asm):
@@ -528,7 +517,7 @@ Edit [engine/events/halloffame.asm](../blob/master/engine/events/halloffame.asm)
 
  ...
 
- HOF_AnimatePlayerPic: ; 86810
+ HOF_AnimatePlayerPic:
  	call ClearBGPalettes
 -	ld hl, vTiles2 tile HALLOFFAME_COLON
 -	ld de, FontExtra + 13 tiles ; "<COLON>"
@@ -552,7 +541,7 @@ Edit [engine/events/halloffame.asm](../blob/master/engine/events/halloffame.asm)
 Edit [engine/pokemon/correct_nick_errors.asm](../blob/master/engine/pokemon/correct_nick_errors.asm):
 
 ```diff
- .textcommands ; 66cf
+ .textcommands
  ; table defining which characters are actually text commands
  ; format:
  	;      ≥           <
@@ -570,10 +559,10 @@ Edit [engine/pokemon/correct_nick_errors.asm](../blob/master/engine/pokemon/corr
 And edit [engine/link/link_2.asm](../blob/master/engine/link/link_2.asm) (this was already done for pokecrystal as of July 2018):
 
 ```diff
- LinkTextbox2: ; 4d35b
+ LinkTextbox2:
  	...
  
- .PlaceBorder: ; 4d37e
+ .PlaceBorder:
  	push hl
  	ld a, $76
  	ld [hli], a
@@ -608,9 +597,8 @@ And edit [engine/link/link_2.asm](../blob/master/engine/link/link_2.asm) (this w
 -	ld [hl], "└"
 +	ld [hl], $7d
  	ret
- ; 4d3ab
  
- .PlaceRow: ; 4d3ab
+ .PlaceRow:
  	ld d, c
  .row_loop
  	ld [hli], a

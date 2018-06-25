@@ -135,7 +135,7 @@ Since we don't specify a bank for "Tileset Palettes" in [pokecrystal.link](../bl
 Edit [engine/tilesets/map_palettes.asm](../blob/master/engine/tilesets/map_palettes.asm):
 
 ```diff
- SwapTextboxPalettes:: ; 4c000
+ SwapTextboxPalettes::
  	hlcoord 0, 0
  	decoord 0, 0, wAttrMap
  	ld b, SCREEN_HEIGHT
@@ -182,7 +182,7 @@ Edit [engine/tilesets/map_palettes.asm](../blob/master/engine/tilesets/map_palet
  	jr nz, .loop
  	ret
 
- ScrollBGMapPalettes:: ; 4c03f
+ ScrollBGMapPalettes::
  	ld hl, wBGMapBuffer
  	ld de, wBGMapPalBuffer
 +	; fallthrough

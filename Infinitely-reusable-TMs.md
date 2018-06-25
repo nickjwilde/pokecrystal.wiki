@@ -32,7 +32,7 @@ Edit [engine/items/tmhm.asm](../blob/master/engine/items/tmhm.asm):
 
  ...
 
--ConsumeTM: ; 2cb0c (b:4b0c)
+-ConsumeTM:
 -	call ConvertCurItemIntoCurTMHM
 -	ld a, [wd265]
 -	dec a
@@ -129,7 +129,7 @@ If you didn't know how to do this, you could get away with just not selling TMs 
 Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
 
 ```diff
- MartAskPurchaseQuantity: ; 15c91
+ MartAskPurchaseQuantity:
 +	ld a, [wCurItem]
 +	cp TM01
 +	jr nc, .PurchaseQuantityOfTM
@@ -142,7 +142,6 @@ Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
  	cp 1
  	jp z, BargainShopAskPurchaseQuantity
  	jp RooftopSaleAskPurchaseQuantity
-; 15ca3
 +
 +.PurchaseQuantityOfTM:
 +	push de
@@ -437,34 +436,31 @@ Finally, edit [data/items/marts.asm](../blob/master/data/items/marts.asm):
 +	dw MartGoldenrod5F
  	...
 
--MartGoldenrod5F1: ; 1613b
-+MartGoldenrod5F: ; 1613b
+-MartGoldenrod5F1:
++MartGoldenrod5F:
  	db 3 ; # items
  	db TM_THUNDERPUNCH
  	db TM_FIRE_PUNCH
  	db TM_ICE_PUNCH
  	db -1 ; end
- ; 16140
 -
--MartGoldenrod5F2: ; 16140
+-MartGoldenrod5F2:
 -	db 4 ; # items
 -	db TM_THUNDERPUNCH
 -	db TM_FIRE_PUNCH
 -	db TM_ICE_PUNCH
 -	db TM_HEADBUTT
 -	db -1 ; end
--; 16146
 -
--MartGoldenrod5F3: ; 16146
+-MartGoldenrod5F3:
 -	db 4 ; # items
 -	db TM_THUNDERPUNCH
 -	db TM_FIRE_PUNCH
 -	db TM_ICE_PUNCH
 -	db TM_ROCK_SMASH
 -	db -1 ; end
--; 1614c
 -
--MartGoldenrod5F4: ; 1614c
+-MartGoldenrod5F4:
 -	db 5 ; # items
 -	db TM_THUNDERPUNCH
 -	db TM_FIRE_PUNCH
@@ -472,11 +468,10 @@ Finally, edit [data/items/marts.asm](../blob/master/data/items/marts.asm):
 -	db TM_HEADBUTT
 -	db TM_ROCK_SMASH
 -	db -1 ; end
--; 16153
 
  ...
 
- MartCeladon3F: ; 161ce
+ MartCeladon3F:
  	db 5 ; # items
 -	db TM_HIDDEN_POWER
 -	db TM_SUNNY_DAY
@@ -488,7 +483,6 @@ Finally, edit [data/items/marts.asm](../blob/master/data/items/marts.asm):
 +	db TM_FIRE_PUNCH
 +	db TM_ICE_PUNCH
  	db -1 ; end
- ; 161d5
 ```
 
 We simplified the Goldenrod Mart data, and revised the Celadon Mart's inventory: they still sell TM17 Protect, but also the same three Punch TMs as Goldenrod, as well as TM09 Psych Up (which was only available held by Abra or Kadabra traded from Gen 1).
@@ -511,7 +505,7 @@ Some other Pokémon have catch rates equivalent to unused item slots, so the `Ti
 Edit [data/items/catch_rate_items.asm](../blob/master/data/items/catch_rate_items.asm):
 
 ```diff
- TimeCapsule_CatchRateItems: ; 28785
+ TimeCapsule_CatchRateItems:
  	db ITEM_19, LEFTOVERS
  	db ITEM_2D, BITTER_BERRY
  	db ITEM_32, GOLD_BERRY
@@ -528,7 +522,6 @@ Edit [data/items/catch_rate_items.asm](../blob/master/data/items/catch_rate_item
 +	db TM_DETECT, BERRY
  	db -1,      BERRY
  	db 0 ; end
- ; 2879e
 ```
 
 That's everything!

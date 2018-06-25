@@ -84,7 +84,7 @@ It doesn't matter where new sprite graphics go, so you can add them in the exist
 Finally, edit [data/sprites/sprites.asm](../blob/master/data/sprites/sprites.asm):
 
 ```diff
- OverworldSprites: ; 14736
+ OverworldSprites:
  ; entries correspond to SPRITE_* constants
  	overworld_sprite ChrisSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
  	...
@@ -107,13 +107,12 @@ Note that `BigSnorlaxSpriteGFX`, `BigLaprasSpriteGFX`, and `BigOnixSpriteGFX` do
 Edit [data/sprites/sprite_mons.asm](../blob/master/data/sprites/sprite_mons.asm):
 
 ```diff
- SpriteMons: ; 14495
+ SpriteMons:
  ; entries correspond to SPRITE_* constants past SPRITE_POKEMON
  	db UNOWN
  	...
  	db HO_OH
 +	db EGG
- ; 144b8
 ```
 
 This means that `SPRITE_EGG` will use the same menu icon as `EGG`, just like `SPRITE_UNOWN` uses the icon for `UNOWN`, etc.
@@ -121,14 +120,13 @@ This means that `SPRITE_EGG` will use the same menu icon as `EGG`, just like `SP
 There's one problem: `EGG` doesn't actually *have* a defined menu icon, since the party menu code treats Eggs as a special case. So edit [data/pokemon/menu_icons.asm](../blob/master/data/pokemon/menu_icons.asm):
 
 ```diff
- MonMenuIcons: ; 8eac4
+ MonMenuIcons:
  	db ICON_BULBASAUR   ; BULBASAUR
  	...
  	db ICON_HUMANSHAPE  ; CELEBI
 +	db ICON_MONSTER     ; MON_FC
 +	db ICON_EGG         ; EGG
 +	db ICON_MONSTER     ; MON_FE
- ; 8ebbf
 ```
 
 Now `EGG` (and the two unused Pokémon slots) has its menu icon defined in the usual way, so `SPRITE_EGG` will appear correctly.

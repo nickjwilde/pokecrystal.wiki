@@ -32,7 +32,7 @@ Of the 32 tiles in the $60–$7F range, only 18 are actually used:
 - The "PO", "Ké", “curly quotes”, and ellipsis in the bottom row of [gfx/font/font_extra.png](../blob/master/gfx/font/font_extra.png)
 - The six textbox frame characters and space character in the bottom row of [gfx/font/font_extra.png](../blob/master/gfx/font/font_extra.png) (actually loaded from [gfx/frames/\*.png](../tree/master/gfx/frames/))
 
-Meanwhile, the six ümläuted letters in [gfx/font/font.png](../blob/master/gfx/font/font.png) are unused, and the decimal point character is identical to the period. So replace them like this:
+The prime marks in [gfx/font/feet_inches.png](../blob/master/gfx/font/feet_inches.png) are also used. Meanwhile, the six ümläuted letters in [gfx/font/font.png](../blob/master/gfx/font/font.png) are unused, and the decimal point character is identical to the period. So replace them like this:
 
 ![gfx/font/font.png](screenshots/255-tiles_gfx-font-font.png)
 

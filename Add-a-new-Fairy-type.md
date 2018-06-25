@@ -9,7 +9,7 @@ This tutorial is for how to add a new type for Pokémon or moves. As an example,
 4. [Make it searchable in the Pokédex](#4-make-it-searchable-in-the-pokédex)
 5. [Update Pokémon types](#5-update-pokémon-types)
 6. [Update move types](#6-update-move-types)
-7. [Change `POLKADOT_BOW` to boost Fairy moves](#7-change-polkadot_bow-to-boost-fairy-moves)
+7. [Change Polkadot Bow to boost Fairy moves](#7-change-polkadot_bow-to-boost-fairy-moves)
 
 
 ## 1. Define a type constant
@@ -154,7 +154,7 @@ Edit the type columns in [data/moves/moves.asm](../blob/master/data/moves/moves.
 - `MOONLIGHT`: `NORMAL` → `FAIRY`
 
 
-## 7. Change `POLKADOT_BOW` to boost Fairy moves
+## 7. Change Polkadot Bow to boost Fairy moves
 
 At this point we're technically done: all the canon aspects of the Fairy type are implemented. (If you want to add new Fairy-type Pokémon or moves, check out different tutorials.) But there's no held type-boosting item for it, and Gen 2 happens to have the unavailable `POLKADOT_BOW` item that boosts Normal moves like `PINK_BOW`, so let's change it to boost Fairy moves instead.
 

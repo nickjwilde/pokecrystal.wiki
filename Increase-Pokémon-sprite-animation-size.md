@@ -63,7 +63,7 @@ Most of the code and idea was taken from Pokémon Prism.
  	pop af
  	ld [rSVBK], a
 -	ret
--	jp CloseSRAM
++	jp CloseSRAM
 ```
 
 ```diff

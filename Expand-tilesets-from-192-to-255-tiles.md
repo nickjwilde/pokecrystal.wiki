@@ -572,7 +572,7 @@ Edit [engine/pokemon/correct_nick_errors.asm](../blob/master/engine/pokemon/corr
  	db -1 ; end
 ```
 
-The next two changes were already made to pokecrystal by pull requests [#530](../pull/530) and [#534](../pull/534) as of June 30, 2018, so if your copy is newer than that you can skip the rest of this step.
+The next two changes were already made to pokecrystal by pull requests [#530](../pull/530) and [#534](../pull/534) as of July 2018, so if your copy is newer than that you can skip the rest of this step.
 
 Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm):
 

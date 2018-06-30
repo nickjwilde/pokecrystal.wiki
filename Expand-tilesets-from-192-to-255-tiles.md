@@ -554,8 +554,6 @@ Edit [engine/events/halloffame.asm](../blob/master/engine/events/halloffame.asm)
 
 ## 10. Correct other implicit assumptions about tiles
 
-These changes were already made to pokecrystal by pull requests [#530](../pull/530) and [#534](../pull/534) as of June 25, 2018, so if your copy is newer than that you can skip this step.
-
 Edit [engine/pokemon/correct_nick_errors.asm](../blob/master/engine/pokemon/correct_nick_errors.asm):
 
 ```diff
@@ -573,6 +571,8 @@ Edit [engine/pokemon/correct_nick_errors.asm](../blob/master/engine/pokemon/corr
 +	db "<ROCKET>", " "
  	db -1 ; end
 ```
+
+The next two changes were already made to pokecrystal by pull requests [#530](../pull/530) and [#534](../pull/534) as of June 30, 2018, so if your copy is newer than that you can skip the rest of this step.
 
 Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm):
 

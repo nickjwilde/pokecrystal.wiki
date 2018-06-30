@@ -349,7 +349,6 @@ Create **engine/pokemon/categories.asm**:
 +	ld bc, MOVE_NAME_LENGTH
 +	jp CopyBytes
 +
-+
 +INCLUDE "data/types/category_names.asm"
 ```
 

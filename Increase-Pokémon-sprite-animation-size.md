@@ -62,7 +62,7 @@ Edit [wram.asm](../blob/master/wram.asm):
  NEXTU ; d000
 -wDecompressScratch:: ds $80 tiles
 -wDecompressEnemyFrontpic:: ds $80 tiles
-+wDecompressScratch:: ds $160 tiles
++wDecompressScratch:: ds $100 tiles
  ENDU ; e000
 ```
 
@@ -77,7 +77,7 @@ Edit [sram.asm](../blob/master/sram.asm):
 +NEXTU ; a000
 +sEnemyFrontpicSize: db
 +	ds $f
-+sDecompressEnemyFrontpic: ds $100
++sDecompressEnemyFrontpic: ds $5f tiles
 +ENDU ; a600
 ```
 

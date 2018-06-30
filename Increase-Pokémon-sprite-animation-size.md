@@ -77,7 +77,7 @@ Edit [sram.asm](../blob/master/sram.asm):
 +NEXTU ; a000
 +sEnemyFrontpicSize:: db
 +	ds $f
-+sDecompressEnemyFrontpic:: ds $5f tiles
++sPaddedEnemyFrontpic:: ds $5f tiles
 +ENDU ; a600
 ```
 
@@ -152,13 +152,13 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
  	pop bc
 -	ld hl, wDecompressScratch
 -	ld de, wDecompressEnemyFrontpic
-+	ld hl, sDecompressEnemyFrontpic
++	ld hl, sPaddedEnemyFrontpic
 +	ld de, wDecompressScratch
  	call PadFrontpic
  	pop hl
  	push hl
 -	ld de, wDecompressScratch
-+	ld de, sDecompressEnemyFrontpic
++	ld de, sPaddedEnemyFrontpic
  	ld c, 7 * 7
  	ld a, [hROMBank]
  	ld b, a
@@ -173,7 +173,7 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
 -	ld [rVBK], a
  	push hl
 -	ld de, wDecompressScratch
-+	ld de, sDecompressEnemyFrontpic
++	ld de, sPaddedEnemyFrontpic
  	ld c, 7 * 7
  	ld a, [hROMBank]
  	ld b, a

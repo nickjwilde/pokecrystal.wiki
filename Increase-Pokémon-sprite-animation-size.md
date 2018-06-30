@@ -75,9 +75,9 @@ Edit [sram.asm](../blob/master/sram.asm):
  sScratch:: ds $600 ; a000
 +
 +NEXTU ; a000
-+sEnemyFrontpicSize: db
++sEnemyFrontpicSize:: db
 +	ds $f
-+sDecompressEnemyFrontpic: ds $5f tiles
++sDecompressEnemyFrontpic:: ds $5f tiles
 +ENDU ; a600
 ```
 

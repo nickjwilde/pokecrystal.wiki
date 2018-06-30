@@ -44,6 +44,7 @@ Tutorials may use diff syntax to show edits:
 
 **To do:** *(feel free to contribute one of these!)*
 
+- Hex edit the Town Map
 - Decoration for your room
 - Spawn point (for Fly or Teleport)
 - Wild data

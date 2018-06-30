@@ -77,7 +77,7 @@ Edit [sram.asm](../blob/master/sram.asm):
 +NEXTU ; a000
 +sEnemyFrontpicSize:: db
 +	ds $f
-+sPaddedEnemyFrontpic:: ds $5f tiles
++sPaddedEnemyFrontpic:: ds 7 * 7 tiles
 +ENDU ; a600
 ```
 

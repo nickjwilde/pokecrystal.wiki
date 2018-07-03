@@ -31,6 +31,7 @@ Tutorials may use diff syntax to show edits:
 
 - [Expand tilesets from 192 to 255 tiles](Expand-tilesets-from-192-to-255-tiles)
 - [Allow map tiles to appear above sprites (so NPCs can walk behind tiles) with `PRIORITY` colors](Allow-map-tiles-to-appear-above-sprites-\(so-NPCs-can-walk-behind-tiles\)-with-PRIORITY-colors)
+- [Allow tiles to have different attributes in different blocks (including X and Y flip)](Allow-tiles-to-have-different-attributes-in-different-blocks-\(including-X-and-Y-flip\))
 - [Increase Pokémon sprite animation size](Increase-Pokémon-sprite-animation-size)
 - [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
 - [Colored trainer card badges](Colored-trainer-card-badges)

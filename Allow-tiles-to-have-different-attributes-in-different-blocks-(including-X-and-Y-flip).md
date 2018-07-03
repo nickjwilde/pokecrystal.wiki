@@ -482,6 +482,14 @@ TODO: Explain changes.
  	dec b
  	jp nz, .row
  	ret
+```
+
+TODO: explain changes.
+
+```diff
+ LoadMetatiles::
+ 	...
+ 	ret
 +
 +LoadMetatileAttributes::
 +	; de <- wOverworldMapAnchor

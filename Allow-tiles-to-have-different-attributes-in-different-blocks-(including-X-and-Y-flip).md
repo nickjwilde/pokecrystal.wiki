@@ -389,7 +389,9 @@ OverworldTextModeSwitch::
  	ret
 ```
 
-TODO: Explain changes.
+We deleted `FarCallSwapTextboxPalettes`, so now `OverworldTextModeSwitch` just calls `LoadMapPart`; but since the latter is right after the former, they can just be two labels for the same routine.
+
+Anyway, `LoadMapPart` calls `LoadMetatiles` to load certain data from the \*_metatiles.bin files, and we're going to define a `LoadMetatileAttributes` routine that does the same thing with the \*_attributes.bin files, so this is where it will be called.
 
 ```diff
  LoadMetatiles::
@@ -484,7 +486,13 @@ TODO: Explain changes.
  	ret
 ```
 
-TODO: explain changes.
+This routine copies data from \*_metatiles.bin (pointed to by `[wTilesetBlocksAddress]`) into `wSurroundingTiles`. We've made two small changes to it.
+
+One, [the bug that only allowed 128 blocks](../blob/master/docs/bugs_and_glitches.md#loadmetatiles-wraps-around-past-128-blocks) is fixed, since you'll probably need 256 to take advantage of the full tile attribute system.
+
+Two, tile IDs in \*_metatiles.bin have their high bit masked out. That used to be done with `res 7` in `SwapTextboxPalettes` and `ScrollBGMapPalettes`, but we deleted those.
+
+(Strictly speaking, we could just store values $00–$7F in \*_metatiles.bin to begin with, and rely on bit 3 of the values in \*_attributes.asm to indicate which tile range is being used ($00–$7F or $80–$FF, VRAM bank 0 or 1). But that would break compatibility with Polished Map even worse that it already is, and it would necessitate editing the \*_metatiles.bin files too.)
 
 ```diff
  LoadMetatiles::
@@ -585,7 +593,7 @@ TODO: explain changes.
 +	ret
 ```
 
-TODO: Explain changes.
+`LoadMetatileAttributes` is very similar to `LoadMetatiles`: it copies data from \*_attributes.bin (pointed to by `[wTilesetAttributesAddress]`) into `wSurroundingAttributes`. However, `wSurroundingAttributes` is not in the same RAM bank as `wTilesetAttributesAddress` (whereas `wSurroundingTiles` is), so we have to switch banks at one point.
 
 ```diff
  ScrollMapDown::
@@ -633,7 +641,7 @@ TODO: Explain changes.
  	...
 ```
 
-TODO: Explain changes.
+`FarCallScrollBGMapPalettes` used to update `wBGMapPalBuffer` when the screen was scrolled. We deleted it, so now have to update it the same way as `wBGMapBuffer`.
 
 
 ## 7. Finish changing how tile attributes are loaded
@@ -707,7 +715,7 @@ One more thing: edit [engine/overworld/load_map_part.asm](../blob/master/engine/
  	ret
 ```
 
-TODO: Explain changes.
+This routine initializes `wSurroundingTiles` with the relevant area of map data. Here we've updated it to also initialize `wSurroundingAttributes`, which is slightly complicated by the need to switch banks when doing so.
 
 
 ## 8. Remove unreferenced code in home/ to make room

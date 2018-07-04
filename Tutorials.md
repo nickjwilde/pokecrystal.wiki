@@ -39,6 +39,7 @@ Tutorials may use diff syntax to show edits:
 - [Increase Pokémon sprite animation size](Increase-Pokémon-sprite-animation-size)
 - [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
 - [Colored trainer card badges](Colored-trainer-card-badges)
+- [Correct grammar for plural trainers like Twins](Correct-grammar-for-plural-trainers-like-Twins)
 
 **Features from later generations:**
 

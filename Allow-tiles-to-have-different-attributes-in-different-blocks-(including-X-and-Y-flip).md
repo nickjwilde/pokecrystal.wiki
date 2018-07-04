@@ -104,9 +104,7 @@ for palette_map_name in palette_map_names:
 				attributes.write(bytes(block_attrs))
 ```
 
-Then run `python3 palmap2attr.py`, just like running `make`.
-
-It should output:
+Then run `python3 palmap2attr.py`, just like running `make`. It should output:
 
 ```
 $ python3 palmap2attr.py
@@ -116,6 +114,8 @@ Convert aerodactyl_word_room_palette_map.asm ...
 Convert underground_palette_map.asm ...
 ... to underground_attributes.bin
 ```
+
+(If it gives an error "`python3: command not found`", you need to install Python 3. It's available as the `python3` package in Cygwin.)
 
 If you followed [the `PRIORITY` color tutorial](Allow-map-tiles-to-appear-above-sprites-\(so-NPCs-can-walk-behind-tiles\)-with-PRIORITY-colors) before this one, that's okay; palmap2attr.py supports `PRIORITY` colors too. If you haven't followed it, that's even better, because it's totally redundant with this one. :P
 

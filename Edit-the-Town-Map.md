@@ -19,7 +19,7 @@ You can freely edit this image to change the tiles, but you can't make it larger
 
 ![Screenshot](screenshots/town-map-vram.png)
 
-(For adding more tiles, there *are* those three unused blank ones on the right side of the tileset.)
+(If you want to add more tiles, there *are* those three unused blank ones on the right side of the tileset. You can also replace the two "-TO" tiles of "KANTO", since they're identical to the "JOHTO" ones.)
 
 
 ## 2. The color palettes

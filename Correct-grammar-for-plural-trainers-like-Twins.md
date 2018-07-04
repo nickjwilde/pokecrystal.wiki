@@ -66,7 +66,7 @@ Edit [data/text/battle.asm](../blob/master/data/text/battle.asm):
 +	done
 ```
 
-(Yes, while looking through the file I found a third phrase using "<ENEMY>" that needed a different plural form. All the rest are okay as-is.)
+(Yes, while looking through the file I found a third phrase using "&lt;ENEMY&gt;" that needed a different plural form. All the rest are okay as-is.)
 
 
 ## 2. Define plural trainers
@@ -112,7 +112,7 @@ IsPluralTrainer:
 	ret
 ```
 
-(We're not bothering to use the `IsGymLeader` method of calling `IsInArray`, because it's overkill with just a few items to check, let alone one item.)
+We're not using the more complicated `IsGymLeaderCommon` method, which calls `IsInArray`, because it's overkill without a long list of items to check.
 
 Now we just have to find where those three original phrases are used, and call `IsPluralTrainer` to decide whether to use the new phrases instead.
 

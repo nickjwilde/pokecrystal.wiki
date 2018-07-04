@@ -42,6 +42,8 @@ As described in [the `PRIORITY` color tutorial](Allow-map-tiles-to-appear-above-
 - **Bit 6 ($40):** Y flip. Set this bit to flip the tile vertically.
 - **Bit 7 ($80):** Priority. Set this bit to make the tile appear above any sprites (although white pixels will be transparent).
 
+For example, the attribute byte $A9 = $80 + $20 + $08 + $01. It has the priority bit, X flip bit, and tile bank bit set, and its color is 1 (`RED`).
+
 Like the \*_metatiles.bin files, these are going to be binary data, and Polished Map doesn't (yet) support editing them. So we're going to generate them by combining the \*_palette_map.asm and \*_metatiles.bin files.
 
 Save this as **palmap2attr.py** in the same directory as main.asm:

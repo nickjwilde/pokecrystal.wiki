@@ -9,14 +9,14 @@ This tutorial will show you how to switch from per-tile \*_palette_map.asm files
 
 ## Contents
 
-- [1. Create \*_attributes.bin files from \*_palette_map.asm and \*_metatiles.bin files](#1-create-_attributesbin-files-from-_palette_mapasm-and-_metatilesbin-files)
-- [2. Remove the old files and include the new ones](#2-remove-the-old-files-and-include-the-new-ones)
-- [3. Store attribute pointers in tileset metadata](#3-store-attribute-pointers-in-tileset-metadata)
-- [4. Start changing how tile attributes are loaded](#4-start-changing-how-tile-attributes-are-loaded)
-- [5. Declare space in WRAM for on-screen tile attributes](#5-declare-space-in-wram-for-on-screen-tile-attributes)
-- [6. Continue changing how tile attributes are loaded](#6-continue-changing-how-tile-attributes-are-loaded)
-- [7. Finish changing how tile attributes are loaded](#7-finish-changing-how-tile-attributes-are-loaded)
-- [8. Remove unreferenced code in home/ to make room](#8-remove-unreferenced-code-in-home-to-make-room)
+1. [Create \*_attributes.bin files from \*_palette_map.asm and \*_metatiles.bin files](#1-create-_attributesbin-files-from-_palette_mapasm-and-_metatilesbin-files)
+2. [Remove the old files and include the new ones](#2-remove-the-old-files-and-include-the-new-ones)
+3. [Store attribute pointers in tileset metadata](#3-store-attribute-pointers-in-tileset-metadata)
+4. [Start changing how tile attributes are loaded](#4-start-changing-how-tile-attributes-are-loaded)
+5. [Declare space in WRAM for on-screen tile attributes](#5-declare-space-in-wram-for-on-screen-tile-attributes)
+6. [Continue changing how tile attributes are loaded](#6-continue-changing-how-tile-attributes-are-loaded)
+7. [Finish changing how tile attributes are loaded](#7-finish-changing-how-tile-attributes-are-loaded)
+8. [Remove unreferenced code in home/ to make room](#8-remove-unreferenced-code-in-home-to-make-room)
 
 
 ## 1. Create \*_attributes.bin files from \*_palette_map.asm and \*_metatiles.bin files

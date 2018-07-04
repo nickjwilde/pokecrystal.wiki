@@ -3,10 +3,10 @@ By default, Pokémon sprite animations have maximum sizes that limit how creativ
 
 ## Contents
 
-- [1. Understanding the problem](#1-understanding-the-problem)
-- [2. Allocate space in SRAM for animation graphics](#2-allocate-space-in-sram-for-animation-graphics)
-- [3. Change how animations are loaded](#3-change-how-animations-are-loaded)
-- [4. Don't use tile $7F](#4-dont-use-tile-7f)
+1. [Understanding the problem](#1-understanding-the-problem)
+2. [Allocate space in SRAM for animation graphics](#2-allocate-space-in-sram-for-animation-graphics)
+3. [Change how animations are loaded](#3-change-how-animations-are-loaded)
+4. [Don't use tile $7F](#4-dont-use-tile-7f)
 
 
 ## 1. Understanding the problem

@@ -1,7 +1,11 @@
 The Town Map is a bit tricky to edit: it's one of the only things in pokecrystal that still requires a hex editor. This tutorial will explain how it works.
 
 
-## TOC
+## Contents
+
+1. [The tileset](#1-the-tileset)
+2. [The Johto and Kanto tilemaps](#2-the-johto-and-kanto-tilemaps)
+3. [The landmarks](#3-the-landmarks)
 
 
 ## 1. The tileset

@@ -7,6 +7,10 @@ Tutorials may use diff syntax to show edits:
 ```
 
 
+**How to edit the…**
+
+- [Town Map](Edit-the-Town-Map)
+
 **How to add a new…**
 
 - [Map and landmark](Add-a-new-map-and-landmark)
@@ -45,7 +49,6 @@ Tutorials may use diff syntax to show edits:
 
 **To do:** *(feel free to contribute one of these!)*
 
-- Hex edit the Town Map
 - Decoration for your room
 - Spawn point (for Fly or Teleport)
 - Wild data

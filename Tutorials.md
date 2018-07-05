@@ -14,6 +14,7 @@ Tutorials may use diff syntax to show edits:
 **How to add a new…**
 
 - [Map and landmark](Add-a-new-map-and-landmark)
+- [Tileset](Add-a-new-tileset)
 - [Pokémon species (up to 253)](Add-a-new-Pokémon)
 - [Trainer class](Add-a-new-trainer-class)
 - [Type (Fairy)](Add-a-new-Fairy-type)
@@ -54,7 +55,7 @@ Tutorials may use diff syntax to show edits:
 - Spawn point (for Fly or Teleport)
 - Wild data
 - Roaming Pokémon
-- Tileset, with animated tiles
+- Animated tiles
 - Object facing
 - Map event script command
 - Move effect script command

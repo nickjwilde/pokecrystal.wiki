@@ -17,7 +17,7 @@ Tutorials may use diff syntax to show edits:
 - [Tileset](Add-a-new-tileset)
 - [Pokémon species (up to 253)](Add-a-new-Pokémon)
 - [Trainer class](Add-a-new-trainer-class)
-- [Type (Fairy)](Add-a-new-Fairy-type)
+- [Type (Fairy)](Add-a-new-type)
 - [Move (up to 254)](Add-a-new-move)
 - [Move effect](Add-a-new-move-effect)
 - [Item (up to 254)](Add-different-kinds-of-new-items)

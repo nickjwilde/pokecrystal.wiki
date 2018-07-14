@@ -50,7 +50,7 @@ Tutorials may use diff syntax to show edits:
 - [Infinitely reusable TMs](Infinitely-reusable-TMs)
 - [Automatically reuse Repel](Automatically-reuse-Repel)
 - [Running Shoes](Running-Shoes)
-- [Puddles that splash the way tall grass rustles](Puddles-that-splash-the-way-tall-grass-rustles)
+- [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 
 **To do:** *(feel free to contribute one of these!)*
 

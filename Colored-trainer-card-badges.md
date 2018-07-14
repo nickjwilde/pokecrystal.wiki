@@ -107,9 +107,11 @@ Edit [engine/menus/trainer_card.asm](../blob/master/engine/menus/trainer_card.as
 
 ## 4. Redesign some badge graphics
 
-Replace [gfx/trainer_card/badges.png](../blob/master/gfx/trainer_card/badges.png) with this image, modifying the Hive Badge, Plain Badge, Fog Badge, and Rising Badge:
+Edit [gfx/trainer_card/badges.png](../blob/master/gfx/trainer_card/badges.png):
 
 ![gfx/trainer_card/badges.png](screenshots/gfx-trainer_card-badges.png)
+
+This modified the Hive Badge, Plain Badge, Fog Badge, and Rising Badge to look better with their new color palettes.
 
 That's it!
 

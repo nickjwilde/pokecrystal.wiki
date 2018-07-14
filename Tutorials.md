@@ -10,6 +10,7 @@ Tutorials may use diff syntax to show edits:
 **How to edit the…**
 
 - [Town Map](Edit-the-Town-Map)
+- [Male and female player colors](Recolor-the-male-and-female-players) (*TODO*)
 
 **How to add a new…**
 
@@ -40,6 +41,7 @@ Tutorials may use diff syntax to show edits:
 - [Increase Pokémon sprite animation size](Increase-Pokémon-sprite-animation-size)
 - [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
 - [Colored trainer card badges](Colored-trainer-card-badges)
+- [Show the tops of leaders' heads on the trainer card](Show-the-tops-of-leaders-heads-on-the-trainer-card)
 - [Correct grammar for plural trainers like Twins](Correct-grammar-for-plural-trainers-like-Twins)
 
 **Features from later generations:**
@@ -69,8 +71,6 @@ Tutorials may use diff syntax to show edits:
 - Two more Unown forms
 - Evolution method (location, held item, move)
 - More daily and weekly events
-- Change the player sprite graphics and colors
-- Show the tops of leaders' heads on the trainer card
 - Third trainer card page for Kanto badges
 - Allow multiple banks of trainer party data
 - Custom DVs for individual trainer teams (allows trainers to have shiny Pokémon)

@@ -1,4 +1,4 @@
-All the Gym Leaders' names in Japanese were short enough to apear above their heads on the trainer card:
+All the Gym Leaders' names in Japanese were short enough to appear above their heads on the trainer card:
 
 ![Screenshot](screenshots/trainer-card-jp.png)
 

@@ -111,7 +111,7 @@ Edit [gfx/trainer_card/badges.png](../blob/master/gfx/trainer_card/badges.png):
 
 ![gfx/trainer_card/badges.png](screenshots/gfx-trainer_card-badges.png)
 
-This modified the Hive Badge, Plain Badge, Fog Badge, and Rising Badge to look better with their new color palettes.
+This changes the Hive Badge, Plain Badge, Fog Badge, and Rising Badge to look better with their new color palettes.
 
 That's it!
 

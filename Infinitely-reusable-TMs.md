@@ -315,7 +315,7 @@ First, edit [maps/DarkCaveBlackthornEntrance.asm](../blob/master/maps/DarkCaveBl
 ```diff
  DarkCaveBlackthornEntranceTMSnore:
 -	itemball TM_SNORE
-+	itemball AWAKENING
++	itemball TM_PSYCH_UP
 ```
 
 And edit [maps/RockTunnel1F.asm](../blob/master/maps/RockTunnel1F.asm):

@@ -69,7 +69,7 @@ Tutorials may use diff syntax to show edits:
   - Dive (exists in [Orange](https://github.com/PiaCarrot/pokeorange))
   - Rock Climb (exists in [Orange](https://github.com/PiaCarrot/pokeorange))
 - Two more Unown forms
-- Evolution method (location, held item, move)
+- Evolution methods (location, held item, move, [etc](https://gitgud.io/pfero/axyllagame/commit/81914d43eb89195734caee724c0a40d4686a0bab))
 - More daily and weekly events
 - Third trainer card page for Kanto badges
 - Allow multiple banks of trainer party data

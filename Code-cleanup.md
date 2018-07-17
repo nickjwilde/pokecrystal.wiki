@@ -6,6 +6,16 @@ These are all general issues with the pokecrystal code. Keep an eye out for oppo
 Reformat code to adhere to [STYLE.md](../tree/master/STYLE.md). (Converting labels to `.snake_case` is one that stands out.)
 
 
+### Take advantage of up-to-date rgbds features
+
+As of 0.3.7, we have these features that are little-used:
+
+- `~` works for bytes, so we can do `~X` instead of `$ff ^ X`
+- `HIGH()` and `LOW()` work for constants
+- `BANK(@)` gets the current bank; `BANK("Section Name")` is also valid (some labels can thus be removed)
+- `\` continues lines, like in C or Python, which could help clean up long macros (`trainer`, `npctrade`) and implement new ones (like for data/trainers/attributes.asm or data/pokemon/base_stats/\*.asm)
+
+
 ### Meaningless temporary labels
 
 Look for `UnknownText_*`, `UnknownScript_*`, `Unknown_*`, and `Function_*`.

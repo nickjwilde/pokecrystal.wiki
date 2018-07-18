@@ -26,7 +26,7 @@ Tutorials may use diff syntax to show edits:
 - [Pack pocket](Add-a-new-Pack-pocket)
 - [Radio channel](Add-a-new-radio-channel)
 - [Wild Pokémon slot](Add-a-new-wild-Pokémon-slot)
-- [Unown form](Add-a-new-wild-Unown-form)
+- [Unown form](Add-a-new-Unown-form)
 - [Fishing rod](Add-a-new-fishing-rod)
 
 **How to edit the…**

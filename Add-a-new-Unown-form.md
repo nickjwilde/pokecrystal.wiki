@@ -330,7 +330,7 @@ Edit [wram.asm](../blob/master/wram.asm):
  wFirstUnownSeen:: db
 ```
 
-Since `wUnownDex` has grown by 2 bytes, we need to remove 2 bytes elsewhere, since their WRAM bank is very close to being full. Luckily there are 22 unused bytes nearby.
+This WRAM bank is very close to being full. Since `wUnownDex` has grown by 2 bytes, we need to remove 2 bytes elsewhere. Luckily there are 22 unused bytes nearby.
 
 
 ## 6. Create a Unown font character for the new form
@@ -381,7 +381,7 @@ Edit [engine/pokedex/pokedex.asm](../blob/master/engine/pokedex/pokedex.asm):
  Pokedex_UnownModePlaceCursor:
  	ld a, [wDexCurrentUnownIndex]
 -	ld c, $5a ; diamond cursor
--	ld c, $5c ; diamond cursor
++	ld c, $5c ; diamond cursor
 
 ...
 

@@ -44,6 +44,7 @@ Tutorials may use diff syntax to show edits:
 - [Colored trainer card badges](Colored-trainer-card-badges)
 - [Show the tops of leaders' heads on the trainer card](Show-the-tops-of-leaders-heads-on-the-trainer-card)
 - [Correct grammar for plural trainers like Twins](Correct-grammar-for-plural-trainers-like-Twins)
+- [Remove the redundant move grammar table](Remove-the-redundant-move-grammar-table)
 
 **Features from later generations:**
 

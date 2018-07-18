@@ -26,6 +26,7 @@ Tutorials may use diff syntax to show edits:
 - [Pack pocket](Add-a-new-Pack-pocket)
 - [Radio channel](Add-a-new-radio-channel)
 - [Wild Pokémon slot](Add-a-new-wild-Pokémon-slot)
+- [Unown form](Add-a-new-wild-Unown-form)
 - [Fishing rod](Add-a-new-fishing-rod)
 
 **How to edit the…**
@@ -68,7 +69,6 @@ Tutorials may use diff syntax to show edits:
   - Rock Smash (demonstrating how HMS themselves work, since Rock Smash already exists)
   - Dive (exists in [Orange](https://github.com/PiaCarrot/pokeorange))
   - Rock Climb (exists in [Orange](https://github.com/PiaCarrot/pokeorange))
-- Two more Unown forms
 - Evolution methods (location, held item, move, [etc](https://gitgud.io/pfero/axyllagame/commit/81914d43eb89195734caee724c0a40d4686a0bab))
 - More daily and weekly events
 - Third trainer card page for Kanto badges

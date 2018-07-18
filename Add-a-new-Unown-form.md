@@ -686,3 +686,9 @@ Edit [gfx/pics.asm](../blob/master/gfx/pics.asm) again:
 Now we're done!
 
 ![Screenshot](screenshots/unown-exclamation-question.png)
+
+You can add even more than 28 Unown forms, but the Unown mode interface will need redesigning to accomodate them. For example, here's a version that fits 33 forms:
+
+![Screenshot](screenshots/greek-unown.png)
+
+All you have to do is edit `Pokedex_DrawUnownModeBG` to change where things are drawn.

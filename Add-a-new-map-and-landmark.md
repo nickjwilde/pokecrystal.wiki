@@ -349,13 +349,14 @@ Now edit [data/maps/landmarks.asm](../blob/master/data/maps/landmarks.asm):
 ```diff
  Landmarks:
  ; entries correspond to constants/landmark_constants.asm
- 	landmark   0,   0, SpecialMapName
+ 	dbbw       0,   0, SpecialMapName
+ 	landmark 140, 100, NewBarkTownName
  	...
- 	landmark  58, 108, RadioTowerName
-+	landmark  52, 108, GlobalTerminalName
- 	landmark  60,  92, Route35Name
+ 	landmark  50,  92, RadioTowerName
++	landmark  44,  92, GlobalTerminalName
+ 	landmark  52,  76, Route35Name
  	...
- 	landmark 148, 132, FastShipName
+ 	landmark 140, 116, FastShipName
 
  NewBarkTownName:     db "NEW BARK¯TOWN@"
  ...
@@ -363,7 +364,7 @@ Now edit [data/maps/landmarks.asm](../blob/master/data/maps/landmarks.asm):
 +GlobalTerminalName:  db "GLOBAL¯TERMINAL@"
 ```
 
-The two numbers passed to the `landmark` macro are the X and Y coordinates on the Town Map.
+The two numbers passed to the `landmark` macro are the X and Y coordinates on the Town Map, in pixels from the top-left corner of the screen.
 
 Note the use of "¯" in some landmark names. That character gets treated as a line break in the Town Map, but as a space in pop-up location name signs.
 

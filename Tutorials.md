@@ -7,11 +7,6 @@ Tutorials may use diff syntax to show edits:
 ```
 
 
-**How to edit the…**
-
-- [Town Map](Edit-the-Town-Map)
-- [Male and female player colors](Recolor-the-male-and-female-players) (*TODO*)
-
 **How to add a new…**
 
 - [Map and landmark](Add-a-new-map-and-landmark)
@@ -32,6 +27,11 @@ Tutorials may use diff syntax to show edits:
 - [Radio channel](Add-a-new-radio-channel)
 - [Wild Pokémon slot](Add-a-new-wild-Pokémon-slot)
 - [Fishing rod](Add-a-new-fishing-rod)
+
+**How to edit the…**
+
+- [Town Map](Edit-the-Town-Map)
+- [Male and female player colors](Recolor-the-male-and-female-players) (*TODO*)
 
 **Upgrades to existing features:**
 

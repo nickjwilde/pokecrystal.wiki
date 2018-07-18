@@ -53,6 +53,16 @@ Currently a mixture of `Text_*`, `*Text`, and `BattleText_*`. Likewise for the [
 - Removal of struct macros which include only a partial label definition (e.g. `wNorthMapConnection:: map_connection_struct wNorth`)
 
 
+### Project structure
+- Split big files into meaningful parts
+- Give files meaningful names
+- Remove redundancy in names such as `thing/thing_subthing.asm` → `thing/subthing.asm`
+- Move files into their proper directories:
+  - Palettes in `gfx/`
+  - Pointer tables in `data/`
+- Group related things in meaningful directories.
+
+
 ### Future of `SECTION`s
 
 Namely determining the purpose of them and when they should be defined.

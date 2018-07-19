@@ -691,4 +691,4 @@ You can add even more than 28 Unown forms, but the Unown mode interface will nee
 
 ![Screenshot](screenshots/greek-unown.png)
 
-All you have to do is edit `Pokedex_DrawUnownModeBG` to change where things are drawn.
+All you have to do is edit `Pokedex_DrawUnownModeBG` to change where things are drawn, and edit `_CGB_PokedexUnownMode` in `engine/gfx/cgb_layouts.asm` to change the location of the unown sprite's palette.

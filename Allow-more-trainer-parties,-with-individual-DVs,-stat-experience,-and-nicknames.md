@@ -90,8 +90,8 @@ Finally, edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battl
 -	ld bc, .done
 -	push bc
 -	jp hl
-	call ReadTrainerPartyPieces
--
++	call ReadTrainerPartyPieces
+
  .done
  	jp ComputeTrainerReward
 

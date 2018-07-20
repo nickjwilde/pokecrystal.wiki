@@ -46,7 +46,7 @@ Currently a mixture of `Text_*`, `*Text`, and `BattleText_*`. Likewise for the [
 
 The convention that should be used is as follows:
 - Use suffixes, i.e. not `Text_Something`, but `SomethingText`. Same for `Movement`.
-- Labels that are referenced through `text_jump` should be prefixed with an underscore, i.e. `_SomethingText`
+- Labels that are referenced through `text_jump` should be prefixed with an underscore, e.g. `SomethinText: text_jump _SomethingText`.
 
 
 ### WRAM label style

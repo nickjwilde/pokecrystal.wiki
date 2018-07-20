@@ -44,6 +44,10 @@ Most of the time, raw numbers should not exist because there are more meaningful
 
 Currently a mixture of `Text_*`, `*Text`, and `BattleText_*`. Likewise for the [engine/](../tree/master/engine/) labels that just `text_jump` to one of them.
 
+The convention that should be used is as follows:
+- Use suffixes, i.e. not `Text_Something`, but `SomethingText`. Same for `Movement`.
+- Labels that are referenced through `text_jump` should be prefixed with an underscore, i.e. `_SomethingText`
+
 
 ### WRAM label style
 

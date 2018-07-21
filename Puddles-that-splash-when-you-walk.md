@@ -28,7 +28,7 @@ Edit [constants/collision_constants.asm](../blob/master/constants/collision_cons
  ...
 ```
 
-Edit [data/collision_permissions.asm](../blob/master/data/collision_permissions.asm):
+And edit [data/collision_permissions.asm](../blob/master/data/collision_permissions.asm):
 
 ```diff
  TileCollisionTable::
@@ -68,7 +68,7 @@ Edit [audio/sfx_pointers.asm](../blob/master/audio/sfx_pointers.asm):
 +	dba Sfx_Puddle
 ```
 
-Edit [audio/sfx_crystal.asm](../blob/master/audio/sfx_crystal.asm):
+And edit [audio/sfx_crystal.asm](../blob/master/audio/sfx_crystal.asm):
 
 ```diff
 +Sfx_Puddle:

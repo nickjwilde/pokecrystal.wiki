@@ -323,15 +323,15 @@ Edit [engine/overworld/events.asm](../blob/master/engine/overworld/events.asm):
 -	jr nz, .surf
 +	jr nz, .rock_climb
  	farcall TryHeadbuttOW
-+	jr .done
+	jr c, .done
+	jr .noevent
 +
 +.rock_climb
 +	ld a, [wEngineBuffer1]
 +	call CheckRockyWallTile
 +	jr nz, .surf
 +	farcall TryRockClimbOW
-	jr c, .done
-	jr .noevent
++	jr .done
 
  .surf
  	farcall TrySurfOW

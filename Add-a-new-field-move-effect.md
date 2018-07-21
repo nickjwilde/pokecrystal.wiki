@@ -197,7 +197,7 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 +	prompt
 ```
 
-This step calls for the most originality. You have to implement whatever your new field move is supposed to do, using assembly code and event scripts. Here I just made Earthquake play a short visual effect, but fail to do so if you're Surfing or on a Bicycke.
+This step calls for the most originality. You have to implement whatever your new field move is supposed to do, using assembly code and event scripts. Here I just made Earthquake play a short visual effect, but fail to do so if you're Surfing or on a Bicycle.
 
 That's everything:
 

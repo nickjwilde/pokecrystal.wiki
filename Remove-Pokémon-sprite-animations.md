@@ -48,6 +48,7 @@ Then run these commands to delete files that might have been created by `make`:
 ```bash
 rm -f gfx/pokemon/*/front.animated.2bpp
 rm -f gfx/pokemon/*/front.animated.2bpp.lz
+rm -f gfx/pokemon/*/front.animated.tilemap
 rm -f gfx/pokemon/*/bitmask.asm
 rm -f gfx/pokemon/*/frames.asm
 ```

@@ -53,6 +53,7 @@ Tutorials may use diff syntax to show edits:
 - [Physical/Special split](Physical-Special-split)
 - [Infinitely reusable TMs](Infinitely-reusable-TMs)
 - [Automatically reuse Repel](Automatically-reuse-Repel)
+- [Evolution moves](Evolution-moves)
 - [Running Shoes](Running-Shoes)
 - [Rock Climb](Rock-Climb)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
@@ -77,6 +78,5 @@ Tutorials may use diff syntax to show edits:
 - Implement dynamic overhead+underfoot bridges
 - Pan the camera for cutscenes by making the player invisible
 - Gain experience from catching Pokémon
-- Evolution moves from Gen 7
 - Nuzlocke mode (an in-game enforced [Nuzlocke Challenge](https://bulbapedia.bulbagarden.net/wiki/Nuzlocke_Challenge))
 - Useful unused content (`COLL_CURRENT_*`, `HELD_PREVENT_*`, `ENVIRONMENT_5`, `TRADE_GENDER_MALE`, `GROWTH_SLIGHTLY_*`, `SPRITE_UNUSED_GUY`, `PAL_NPC_PINK`, etc)

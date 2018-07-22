@@ -76,6 +76,7 @@ Tutorials may use diff syntax to show edits:
 - More than 15 `object_event`s per map
 - Third trainer card page for Kanto badges
 - Remove all Pokémon sprite animations
+- Don't print experience gain at level 100
 - Colored party menu icons
 - Option to show shiny colors in Pokédex
 - Automatic rain/sun/sandstorm on certain maps

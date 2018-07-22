@@ -1,7 +1,11 @@
 Gen 7 introduced *evolution moves*: moves that a Pokémon learns when it evolves, regardless of its level. This is fairly simple to implement in pokecrystal.
 
 
-## TOC
+## Contents
+
+1. [Define a table of evolution moves](#1-define-a-table-of-evolution-moves)
+2. [Revise level-up movesets to match evolution moves](#2-revise-level-up-movesets-to-match-evolution-moves)
+3. [Actually learn evolution moves](#3-actually-learn-evolution-moves)
 
 
 ## 1. Define a table of evolution moves

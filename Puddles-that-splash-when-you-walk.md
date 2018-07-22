@@ -499,17 +499,17 @@ Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_obje
 
 For example, let's copy HG/SS and add puddles to Route 34.
 
-Open [maps/Route34.blk](../blob/master/maps/Route34.blk) with [Polished Map](https://github.com/Rangi42/polished-map) and design some puddle tiles:
+Open [maps/Route34.blk](../blob/master/maps/Route34.blk) with [Polished Map](https://github.com/Rangi42/polished-map), using the `johto_modern` tileset, and design some puddle tiles (here I replaced some unused PokéCom Center tiles):
 
 ![Screenshot](screenshots/polished-map-puddle-tileset.png)
 
-Then assemble a block using those tiles:
+Then assemble a block using those tiles (again, I replaced an unused PokéCom Center block):
 
 ![Screenshot](screenshots/polished-map-puddle-block.png)
 
 And use the block somewhere in the map:
 
-![Screenshot](screenshots/polished-map-puddles.png)
+[![Screenshot](screenshots/polished-map-puddles.png)](screenshots/polished-map-puddles.png)
 
 Then save the changes. Polished Map will update the relevant tileset and map files:
 
@@ -521,8 +521,6 @@ Then save the changes. Polished Map will update the relevant tileset and map fil
 If you want to use those exact tiles, here they are:
 
 ![gfx/tilesets/johto_modern.png](screenshots/gfx-tilesets-johto_modern.png)
-
-I replaced some of the unused PokéCom Center tiles. Of course, you'll still need to use Polished Map to make them all `WATER` colored, and to edit the map blocks.
 
 Anyway, Polished Map does *not* update collision data, so edit [data/tilesets/johto_modern_collision.asm](../blob/master/data/tilesets/johto_modern_collision.asm):
 

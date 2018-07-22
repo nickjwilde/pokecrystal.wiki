@@ -73,8 +73,12 @@ Tutorials may use diff syntax to show edits:
 - Dive (exists in [Orange](https://github.com/PiaCarrot/pokeorange))
 - Evolution methods (location, held item, move, [etc](https://gitgud.io/pfero/axyllagame/commit/81914d43eb89195734caee724c0a40d4686a0bab))
 - More daily and weekly events
+- More than 15 `object_event`s per map
 - Third trainer card page for Kanto badges
 - Remove all Pokémon sprite animations
+- Colored party menu icons
+- Option to show shiny colors in Pokédex
+- Automatic rain/sun/sandstorm on certain maps
 - Implement dynamic overhead+underfoot bridges
 - Pan the camera for cutscenes by making the player invisible
 - Gain experience from catching Pokémon

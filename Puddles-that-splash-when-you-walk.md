@@ -9,7 +9,7 @@ Gen 3 introduced all kinds of overworld effects: footprints in sand, rain and li
 4. [Define a map object for splashing](#4-define-a-map-object-for-splashing)
 5. [Load puddle splash graphics when outdoors](#5-load-puddle-splash-graphics-when-outdoors)
 6. [Show splash graphics and play sound for puddle tiles](#6-show-splash-graphics-and-play-sound-for-puddle-tiles)
-7. [Use the puddle collision type for a map](#7-use-the-puddle-collision-type-for-a-map)
+7. [Add puddles to a map](#7-add-puddles-to-a-map)
 
 
 ## 1. Define a collision type for puddles
@@ -495,7 +495,7 @@ Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_obje
 ```
 
 
-## 7. Use the puddle collision type for a map
+## 7. Add puddles to a map
 
 For example, let's copy HG/SS and add puddles to Route 34.
 

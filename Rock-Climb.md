@@ -370,9 +370,9 @@ Edit [maps/ViridianGym.asm](../blob/master/maps/ViridianGym.asm):
 ```
 
 
-## 10. Use the rocky wall collision type for a map
+## 10. Add rocky walls to a map
 
-For example, let's copy HG/SS and add a rocky wall to Route 45.
+For example, let's copy HG/SS and require Rock Climb for an item ball on Route 45.
 
 Open [maps/Route45.blk](../blob/master/maps/Route45.blk) with [Polished Map](https://github.com/Rangi42/polished-map), using the `johto` tileset, and design some rocky wall tiles:
 

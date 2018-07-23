@@ -63,7 +63,6 @@ The file that defines item effects is, predictably, [engine/items/item_effects.a
 +	ld [wRepelType], a
  	jp UseItemText
 
-
  TextJump_RepelUsedEarlierIsStillInEffect:
  	; The REPEL used earlier is still in effect.
  	text_jump Text_RepelUsedEarlierIsStillInEffect

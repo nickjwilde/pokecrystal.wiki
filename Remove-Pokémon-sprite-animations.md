@@ -388,7 +388,6 @@ Edit [mobile/mobile_42.asm](../blob/master/mobile/mobile_42.asm):
 -	ld d, $0
 -	ld e, ANIM_MON_TRADE
 -	predef LoadMonAnimation
-+	call PlayMonCry
  	ret
 
 ...

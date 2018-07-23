@@ -104,6 +104,7 @@ Edit [wram.asm](../blob/master/wram.asm):
 
 ```diff
 -; PokeAnim data
+-wPokeAnimStruct::
 -wPokeAnimSceneIndex:: db
 -...
 -wPokeAnimStructEnd::
@@ -179,7 +180,7 @@ PokeAnims:
 	dw .Trade
 	dw .Evolve
 	dw .Hatch
-	dw .Unused ; same as .Menu
+	dw .HOF
 	dw .Egg1
 	dw .Egg2
 
@@ -189,7 +190,7 @@ PokeAnims:
 .Trade:  pokeanim Idle, Play2, Idle, Play, SetWait, Wait, Cry, Setup, Play
 .Evolve: pokeanim Idle, Play, SetWait, Wait, CryNoWait, Setup, Play
 .Hatch:  pokeanim Idle, Play, CryNoWait, Setup, Play, SetWait, Wait, Idle, Play
-.Unused: pokeanim CryNoWait, Setup, Play, SetWait, Wait, Idle, Play
+.HOF:    pokeanim CryNoWait, Setup, Play, SetWait, Wait, Idle, Play
 .Egg1:   pokeanim Setup, Play
 .Egg2:   pokeanim Idle, Play
 ```
@@ -297,7 +298,7 @@ BattleStartMessage:
 -	jr .skip_cry ; cry is played during the animation
 -
 -.cry_no_anim
- 	ld a, $0f
+ 	ld a, $f
  	ld [wCryTracks], a
  	ld a, [wTempEnemyMonSpecies]
  	call PlayStereoCry
@@ -321,7 +322,7 @@ Edit [engine/events/halloffame.asm](../blob/master/engine/events/halloffame.asm)
  	call PlaceString
  	call WaitBGMap
 -	decoord 6, 5
--	ld c, $6
+-	ld c, ANIM_MON_HOF
 -	predef HOF_AnimateFrontpic
 -	ld c, 60
 +	call HOF_PlayCry
@@ -343,7 +344,7 @@ Edit [engine/events/halloffame.asm](../blob/master/engine/events/halloffame.asm)
  	call GetSGBLayout
  	call SetPalettes
 -	decoord 6, 5
--	ld c, $6
+-	ld c, ANIM_MON_HOF
 -	predef HOF_AnimateFrontpic
 +	call HOF_PlayCry
  	and a

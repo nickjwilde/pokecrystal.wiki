@@ -55,6 +55,7 @@ Tutorials may use diff syntax to show edits:
 **Features from later generations:**
 
 - [Physical/Special split](Physical-Special-split)
+- [Don't gain experience at level 100](Don't-gain-experience-at-level-100)
 - [Infinitely reusable TMs](Infinitely-reusable-TMs)
 - [Automatically reuse Repel](Automatically-reuse-Repel)
 - [Evolution moves](Evolution-moves)
@@ -79,7 +80,6 @@ Tutorials may use diff syntax to show edits:
 - More daily and weekly events
 - More than 15 `object_event`s per map
 - Third trainer card page for Kanto badges
-- Don't print experience gain at level 100
 - Colored party menu icons
 - Option to show shiny colors in Pokédex
 - Automatic rain/sun/sandstorm on certain maps

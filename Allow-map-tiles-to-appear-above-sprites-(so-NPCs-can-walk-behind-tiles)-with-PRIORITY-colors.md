@@ -94,7 +94,7 @@ Edit [gfx/tileset_palette_maps.asm](../blob/master/gfx/tileset_palette_maps.asm)
 
 The [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) define tile palettes in order: first for tiles $00 to $5F, then for tiles $80 to $DF. Tiles $60 to $7F are skipped because those IDs are used for font graphics. But the skipping is done with a count of bytes, not of colors, so we need to double the counts.
 
-Edit each \_palette\_map.asm file:
+Edit all the [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) files:
 
 ```diff
 -rept 16

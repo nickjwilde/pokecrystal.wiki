@@ -11,6 +11,7 @@ This tutorial is for how to add different kinds of new items, including a healin
    - [`StatusHealingEffect`: Lava Cookie](#statushealingeffect-lava-cookie)
    - [`PokeBallEffect`: Dusk Ball](#pokeballeffect-dusk-ball)
    - [`EvoStoneEffect`: Mist Stone](#evostoneeffect-mist-stone)
+   - [`XItemEffect`: X Sp.Def](#xitemeffect-x-spdef)
    - [`TownMapEffect`: Town Map](#townmapeffect-town-map)
    - [Held effect: Eviolite](#held-effect-eviolite)
 4. [Adding up to 254 items](#4-adding-up-to-254-items)
@@ -376,6 +377,77 @@ Edit [data/pokemon/evos_attacks.asm](../blob/master/data/pokemon/evos_attacks.as
 ![Screenshot](screenshots/mist-stone.png)
 
 
+### `XItemEffect`: X Sp.Def
+
+X Sp.Def, from Gen 4, boosts Special Defense by one stage in battle. It can only be used during battle, and enemy trainer AI should know how to use one too.
+
+(In Gen 1, X Special boosted the single Special stat. Gen 2 split Special into Attack and Defense, but X Special only boosted Special Attack, and it took until Gen 4 to split the item as well into X Sp.Atk and X Sp.Def.)
+
+First, add the essential data. Replace `ITEM_78` with `X_SP_DEF`; give it a name, description, and attributes (`350, HELD_NONE, 0, CANT_SELECT, ITEM, ITEMMENU_NOUSE, ITEMMENU_CLOSE`); give it the `RestoreHPEffect`; and remove `ITEM_78` from `TimeCapsule_CatchRateItems`.
+
+A piece of data specific to X items is which stat they boost. Edit [data/items/x_stats.asm](../blob/master/data/items/x_stats.asm):
+
+```diff
+ XItemStats:
+ 	;  item,      stat
+ 	db X_ATTACK,  ATTACK
+ 	db X_DEFEND,  DEFENSE
+ 	db X_SPEED,   SPEED
+ 	db X_SPECIAL, SP_ATTACK
++	db X_SP_DEF,  SP_DEFENSE
+```
+
+`XItemStats` is used by `XItemEffect`, so now it will successfully boost Special Defense when used by the player.
+
+Now edit [engine/battle/ai/items.asm](../blob/master/engine/battle/ai/items.asm):
+
+```diff
+ AI_Items:
+ 	dbw FULL_RESTORE, .FullRestore
+ 	...
+ 	dbw X_SPECIAL,    .XSpecial
++	dbw X_SP_DEF,     .XSpDef
+ 	db -1 ; end
+
+ ...
+
+ .XSpecial:
+ 	call .XItem
+ 	jp c, .DontUse
+ 	call EnemyUsedXSpecial
+ 	jp .Use
++
++.XSpDef:
++	call .XItem
++	jp c, .DontUse
++	call EnemyUsedXSpDef
++	jp .Use
+
+ ...
+
++EnemyUsedXSpDef:
++	ld b, SP_DEFENSE
++	ld a, X_SP_DEF
++	jr EnemyUsedXItem
+
+ EnemyUsedXSpecial:
+ 	ld b, SP_ATTACK
+ 	ld a, X_SPECIAL
+
+ ; Parameter
+ ; a = ITEM_CONSTANT
+ ; b = BATTLE_CONSTANT (ATTACK, DEFENSE, SPEED, SP_ATTACK, SP_DEFENSE, ACCURACY, EVASION)
+ EnemyUsedXItem:
+ 	...
+```
+
+Now if a trainer has an X Sp.Def (as defined in [data/trainers/attributes.asm](../blob/master/data/trainers/attributes.asm)) they'll be able to use it. The `.XItem` subroutine called by `.XSpDef` determines whether the healing item will be used, with different random chances depending on the enemy AI and the battle situation; and the `EnemyUsedXSpDef` routine does the whole process of boosting the stat, playing the sound effect, etc.
+
+![Screenshot](screenshots/x-sp-def.png)
+
+Note that I named it "X SPCL.DEF", not "X SP.DEF", because that's the naming convention for stats in Gen 2. I also renamed "X SPECIAL" to "X SPCL.ATK" so they match.
+
+
 ### `TownMapEffect`: Town Map
 
 The Town Map was present in Gen 1 but replaced in Gen 2 by the Pokégear's Map Card; however, it still exists in the code. Its `TownMapEffect` implementation is buggy, but can be fixed.
@@ -407,7 +479,7 @@ This code is based on how items with `ITEMMENU_PARTY` work, as written in `UseIt
 
 Eviolite, from Gen 5, boosts Defense and Special Defense by 50% if held by a Pokémon that is not fully evolved.
 
-First, add the essential data. Replace `ITEM_78` with `EVIOLITE`; give it a name, description, and attributes (`200, HELD_EVIOLITE, 0, CANT_SELECT, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE`); give it `NoEffect` (it has a *held* effect, but no *used* effect); and remove `ITEM_78` from `TimeCapsule_CatchRateItems`.
+First, add the essential data. Replace `ITEM_87` with `EVIOLITE`; give it a name, description, and attributes (`200, HELD_EVIOLITE, 0, CANT_SELECT, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE`); give it `NoEffect` (it has a *held* effect, but no *used* effect); and remove `ITEM_87` from `TimeCapsule_CatchRateItems`.
 
 `HELD_EVIOLITE` has not been defined yet, so we'll do that next. Edit [constants/item_data_constants.asm](../blob/master/constants/item_data_constants.asm):
 

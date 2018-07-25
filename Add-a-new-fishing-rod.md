@@ -11,7 +11,7 @@ This tutorial is for how to add a new fishing rod. As an example, we'll add a Ma
 
 ## 1. Create the new Rod item
 
-Follow [the tutorial to add a new item](Add-different-kinds-of-new-items) to create the Master Rod. Replace `ITEM_87` with `MASTER_ROD`; give it a name, description, and attributes (`0, HELD_NONE, 0, CANT_TOSS, KEY_ITEM, ITEMMENU_CLOSE, ITEMMENU_NOUSE`); and remove `ITEM_87` from `TimeCapsule_CatchRateItems`.
+Follow [the tutorial to add a new item](Add-different-kinds-of-new-items) to create the Master Rod. Replace `ITEM_88` with `MASTER_ROD`, and give it a name, description, and attributes (`0, HELD_NONE, 0, CANT_TOSS, KEY_ITEM, ITEMMENU_CLOSE, ITEMMENU_NOUSE`). (`ITEM_88` is not in `TimeCapsule_CatchRateItems`.)
 
 
 ## 2. Define the item effect
@@ -23,10 +23,10 @@ Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.as
  ; entries correspond to item ids
  	dw PokeBallEffect      ; MASTER_BALL
  	...
- 	dw NoEffect            ; PASS
--	dw NoEffect            ; ITEM_87
+ 	dw NoEffect            ; ITEM_87
+-	dw NoEffect            ; ITEM_88
 +	dw MasterRodEffect     ; MASTER_ROD
- 	dw NoEffect            ; ITEM_88
+ 	dw NoEffect            ; ITEM_89
  	...
  	dw NoEffect            ; ITEM_B3
 

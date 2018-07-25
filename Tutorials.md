@@ -56,6 +56,7 @@ Tutorials may use diff syntax to show edits:
 **Features from later generations:**
 
 - [Physical/Special split](Physical-Special-split)
+- [Replace stat experience with EVs](Replace-stat-experience-with-EVs)
 - [Don't gain experience at level 100](Don't-gain-experience-at-level-100)
 - [Infinitely reusable TMs](Infinitely-reusable-TMs)
 - [Automatically reuse Repel](Automatically-reuse-Repel)
@@ -87,7 +88,6 @@ Tutorials may use diff syntax to show edits:
 - Implement dynamic overhead+underfoot bridges
 - Pan the camera for cutscenes by making the player invisible
 - Gain experience from catching Pokémon
-- Replace stat experience with a modern EV system
 - TM/HM item balls say the move name
 - X Spcl.Def
 - Nuzlocke mode (an in-game enforced [Nuzlocke Challenge](https://bulbapedia.bulbagarden.net/wiki/Nuzlocke_Challenge))

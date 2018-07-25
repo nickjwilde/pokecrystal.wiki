@@ -82,6 +82,7 @@ Tutorials may use diff syntax to show edits:
 - More daily and weekly events
 - More than 15 `object_event`s per map
 - Third trainer card page for Kanto badges
+- Fourth stats page for caught data
 - Colored party menu icons
 - Option to show shiny colors in Pokédex
 - Automatic rain/sun/sandstorm on certain maps

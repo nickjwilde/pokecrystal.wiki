@@ -62,7 +62,9 @@ Landmarks are defined in [data/maps/landmarks.asm](../blob/master/data/maps/land
 NewBarkTownName:     db "NEW BARK¯TOWN@"
 ```
 
-If you look at pixel coordinates (140, 100) in the Johto map above, you'll see it's in the middle of the New Bark Town icon.
+If you look at pixel coordinates (140, 100) in the Johto map above, you'll see it's in the middle of the New Bark Town icon:
+
+![Screenshot](screenshots/ms-paint-johto.png)
 
 Be careful, though! Currently pokecrystal defines the `landmark` macro like this:
 

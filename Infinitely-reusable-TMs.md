@@ -34,7 +34,7 @@ Edit [engine/items/tmhm.asm](../blob/master/engine/items/tmhm.asm):
 
 -ConsumeTM:
 -	call ConvertCurItemIntoCurTMHM
--	ld a, [wd265]
+-	ld a, [wTempTMHM]
 -	dec a
 -	ld hl, wTMsHMs
 -	ld b, 0
@@ -84,7 +84,7 @@ Edit [engine/items/tmhm.asm](../blob/master/engine/items/tmhm.asm) again:
 ```diff
  .okay
  	predef GetTMHMMove
- 	ld a, [wd265]
+ 	ld a, [wNamedObjectIndexBuffer]
  	ld [wPutativeTMHMMove], a
  	call GetMoveName
  	pop hl
@@ -106,8 +106,8 @@ Edit [engine/items/tmhm.asm](../blob/master/engine/items/tmhm.asm) again:
 -	pop bc
 -	push bc
 -	ld a, b
--	ld [wd265], a
--	ld de, wd265
+-	ld [wTempTMHM], a
+-	ld de, wTempTMHM
 -	lb bc, 1, 2
 -	call PrintNum
 -.hm2

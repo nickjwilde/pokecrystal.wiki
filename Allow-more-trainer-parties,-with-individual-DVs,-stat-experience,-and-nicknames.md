@@ -384,7 +384,7 @@ LoadEnemyMon:
 	...
 
  	ld a, [wTempEnemyMonSpecies]
- 	ld [wd265], a
+ 	ld [wNamedObjectIndexBuffer], a
 -
 -	call GetPokemonName
 

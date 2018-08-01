@@ -2,6 +2,8 @@ Usually on overworld maps, sprites go on top of tiles. But there are exceptions:
 
 Is it possible to make *any* tile in a tileset appear above sprites? Yes.
 
+(The code for this feature was adapted from [Pokémon Polished Crystal](https://github.com/Rangi42/polishedcrystal/).)
+
 
 ## Contents
 

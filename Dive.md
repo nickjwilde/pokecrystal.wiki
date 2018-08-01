@@ -1,5 +1,7 @@
 Gen 3 introduced Dive, a field move that can reach the seafloor, as HM08. Fully implementing Dive is fairly complicated: its in-battle effect is similar to Dig and Fly but not exactly the same, and its field effect requires a lot of changes.
 
+(The code for this feature was adapted from [Pokémon Orange](https://github.com/PiaCarrot/pokeorange/).)
+
 
 ## TOC
 

@@ -2,6 +2,8 @@ The NPC trainer teams in pokecrystal are fairly limited: their Pokémon can hold
 
 This tutorial will fix all of those problems.
 
+(The code for this feature was adapted from [Pokémon Polished Crystal](https://github.com/Rangi42/polishedcrystal/).)
+
 
 ## Contents
 

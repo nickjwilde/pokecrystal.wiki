@@ -135,7 +135,8 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
  	ld b, a
  	push bc
  	call GetFrontpicPointer
- 	ld a, BANK(wDecompressEnemyFrontpic)
+-	ld a, BANK(wDecompressEnemyFrontpic)
++	ld a, BANK(wDecompressScratch)
  	ld [rSVBK], a
  	ld a, b
 -	ld de, wDecompressEnemyFrontpic

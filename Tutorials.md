@@ -64,6 +64,7 @@ Tutorials may use diff syntax to show edits:
 - [Evolution moves](Evolution-moves)
 - [Running Shoes](Running-Shoes)
 - [Rock Climb](Rock-Climb)
+- [Dive](Dive)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 
 **To do:** *(feel free to contribute one of these!)*
@@ -78,7 +79,6 @@ Tutorials may use diff syntax to show edits:
 - Move effect script command
 - Example map scripts (for common cases like an NPC that gives you an item)
 - Scene for an existing map (aka triggers; auto-running event scripts)
-- Dive (exists in [Orange](https://github.com/PiaCarrot/pokeorange))
 - Evolution methods (location, held item, move, [etc](https://gitgud.io/pfero/axyllagame/commit/81914d43eb89195734caee724c0a40d4686a0bab))
 - More daily and weekly events
 - Third trainer card page for Kanto badges
@@ -87,6 +87,7 @@ Tutorials may use diff syntax to show edits:
 - Option to show shiny colors in Pokédex
 - Automatic rain/sun/sandstorm on certain maps
 - Implement dynamic overhead+underfoot bridges
+- Sideways stairs, with step types for diagonal movement and collisions to trigger it
 - Pan the camera for cutscenes by making the player invisible
 - Gain experience from catching Pokémon
 - TM/HM item balls say the move name

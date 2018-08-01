@@ -6,6 +6,8 @@ For example, here's the `kanto` tileset. The tiles highlighted in fuchsia are ju
 
 This tutorial will show you how to switch from per-tile \*_palette_map.asm files to per-block **\*_attributes.bin** files, which assign full attributes (not just colors) to the individual tiles of each block. By the end, you'll be able to make maps like [this](screenshots/redplusplus-goldenrod-city.png).
 
+(The code for this feature was adapted from [Pokémon Red++](https://github.com/TheFakeMateo/RedPlusPlus/).)
+
 
 ## Contents
 

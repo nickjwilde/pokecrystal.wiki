@@ -1,5 +1,7 @@
 By default, Pokémon sprite animations have maximum sizes that limit how creative you can be with them. It's possible to overcome these limits and have animations use up to 255 tiles.
 
+(The code for this feature was adapted from [Pokémon Prism](http://pokemonprism.com/).)
+
 
 ## Contents
 
@@ -45,7 +47,7 @@ To see how this might be solved, let's look at [BGB](http://bgb.bircd.org/)'s VR
 
 The top-left segment of VRAM (video memory) stores tiles for move animations. The middle-left is for text characters. The bottom-left is for the enemy's front sprite, the player's back sprite, and the battle interface. Finally, the bottom-right is for the enemy's animation: its entire first frame, and then the unique animation tiles. The top-right and middle-right segments are unused.
 
-By carefully changing how the animation graphics are loaded and played, we can use the entire bottom-left and middle-left segments to allow 255-tile animations. (Most of the code for this feature was adapted from Pokémon Prism.)
+By carefully changing how the animation graphics are loaded and played, we can use the entire bottom-left and middle-left segments to allow 255-tile animations.
 
 
 ## 2. Allocate space in SRAM for animation graphics

@@ -5,7 +5,6 @@ This tutorial allows you to give the Old Pokédex mode a different order than th
 
 1. [Define Old Pokédex Order](#1-define-old-pokédex-order)
 2. [Edit how Old Mode is ordered](#2-edit-how-old-mode-is-ordered)
-3. [Include in the ROM](#3-include-in-the-rom)
 
 ## 1. Define Old Pokédex Order
 

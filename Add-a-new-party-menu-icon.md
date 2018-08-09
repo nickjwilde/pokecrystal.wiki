@@ -155,10 +155,11 @@ Now edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm):
  	ret
 +
 +GetIconBank:
++	ld a, [wCurIcon]
++	cp TAUROS ; last mon in Icons1
 +	lb bc, BANK("Mon Icons 1"), 8
-+	cp MAGIKARP ; lowest species in "Mon Icons 2"
 +	ret c
-+	ld b, BANK("Mon Icons 2")
++	lb bc, BANK("Mon Icons 2"), 8
 +	ret
 ```
 

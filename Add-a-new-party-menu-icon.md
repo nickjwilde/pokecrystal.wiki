@@ -159,7 +159,7 @@ Now edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm):
 +	cp TAUROS ; last mon in Icons1
 +	lb bc, BANK("Mon Icons 1"), 8
 +	ret c
-+	lb bc, BANK("Mon Icons 2"), 8
++	ld b, BANK("Mon Icons 2")
 +	ret
 ```
 

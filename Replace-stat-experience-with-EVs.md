@@ -306,7 +306,7 @@ GiveExperiencePoints:
 +.no_pokerus_boost
 +	add [hl]
 +	jr c, .ev_overflow
-+	cp MAX_EV + 1
++	cp MAX_EV
 +	jr c, .got_ev
 +.ev_overflow
 +	ld a, MAX_EV

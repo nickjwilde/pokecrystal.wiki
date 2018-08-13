@@ -5,6 +5,7 @@ This tutorial allows you to give the Old Pokédex mode a different order than th
 
 1. [Define Old Pokédex Order](#1-define-old-pokédex-order)
 2. [Edit how Old Mode is ordered](#2-edit-how-old-mode-is-ordered)
+3. [Edit the Old Pokédex Order](#3-edit-the-old-pokédex-order)
 
 ## 1. Define Old Pokédex Order
 
@@ -72,4 +73,19 @@ Pokedex_OrderMonsByMode:
 -	ret
 +	ld de, OldPokedexOrder
 +	jr .do_dex
+```
+
+## 3. Edit the Old Pokédex Order
+
+Now that the old order has been defined and added into the rom, now is the time to either leave it as is, or change it up to your liking.
+
+Edit **data/pokemon/old_dex_order.asm** 
+
+For example
+```diff
+OldPokedexOrder:
+-	db BULBASAUR
+-	db VENUSAUR
++	db VENUSAUR
++	db BULBASAUR
 ```

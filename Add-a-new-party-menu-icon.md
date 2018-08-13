@@ -125,7 +125,8 @@ Now edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm):
  LoadOverworldMonIcon:
  	ld a, e
 +	push af
- 	call ReadMonMenuIcon
++	ld [wCurIcon], a
+- 	call ReadMonMenuIcon
  	ld l, a
  	ld h, 0
  	add hl, hl

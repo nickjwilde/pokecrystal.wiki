@@ -418,13 +418,13 @@ Edit [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm):
  	hlcoord 12, 12
  	ld de, String_MoveAtk
  	call PlaceString
-+	ld a, [wCurMove]
++	ld a, [wCurSpecies]
 +	ld b, a
 +	farcall GetMoveCategoryName
 +	hlcoord 1, 11
 +	ld de, wStringBuffer1
 +	call PlaceString
- 	ld a, [wCurMove]
+ 	ld a, [wCurSpecies]
  	ld b, a
 -	hlcoord 2, 12
 +	hlcoord 1, 12

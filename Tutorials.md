@@ -47,6 +47,7 @@ Tutorials may use diff syntax to show edits:
 - [Show the tops of leaders' heads on the trainer card](Show-the-tops-of-leaders-heads-on-the-trainer-card)
 - [Print text when you lose a trainer battle](Print-text-when-you-lose-a-trainer-battle)
 - [Correct grammar for plural trainers like Twins](Correct-grammar-for-plural-trainers-like-Twins)
+- [Define the Old Pokédex order](Define-the-Old-Pokédex-order)
 
 **Removing features:**
 

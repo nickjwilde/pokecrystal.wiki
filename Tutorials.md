@@ -22,7 +22,7 @@ Tutorials may use diff syntax to show edits:
 - [Party menu icon (up to 253)](Add-a-new-party-menu-icon)
 - [Overworld sprite](Add-a-new-overworld-sprite)
 - [Map object movement behavior](Add-a-new-map-object-movement-behavior)
-- [Mart](Add-a-new-Mart)
+- [Mart (with new dialog and more items)](Add-a-new-Mart)
 - [Music song](Add-a-new-music-song)
 - [Pack pocket](Add-a-new-Pack-pocket)
 - [Radio channel](Add-a-new-radio-channel)

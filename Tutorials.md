@@ -19,7 +19,7 @@ Tutorials may use diff syntax to show edits:
 - [Field move effect](Add-a-new-field-move-effect)
 - [Item (up to 254)](Add-different-kinds-of-new-items)
 - [TM or HM (up to 120)](Add-a-new-TM-or-HM)
-- [Party menu icon (up to 253)](Add-a-new-party-menu-icon)
+- [Party menu icon (up to 254)](Add-a-new-party-menu-icon)
 - [Overworld sprite](Add-a-new-overworld-sprite)
 - [Map object movement behavior](Add-a-new-map-object-movement-behavior)
 - [Mart (with new dialog and more items)](Add-a-new-Mart)

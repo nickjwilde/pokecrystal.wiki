@@ -15,7 +15,7 @@ Edit [constants/menu_constants.asm](../blob/master/constants/menu_constants.asm)
 
 ```diff
  ; MonMenuOptions indexes (see data/mon_menu.asm)
- ; used by PokemonActionSubmenu (see engine/menus/start_menu.asm)
+ ; used by PokemonActionSubmenu (see engine/pokemon/mon_menu.asm)
  	const_def 1
  	; moves
  	const MONMENUITEM_CUT        ; 1
@@ -34,7 +34,7 @@ Edit [data/mon_menu.asm](../blob/master/data/mon_menu.asm):
 
 ```diff
  MonMenuOptions:
- ; category, item, value; actions are in PokemonActionSubmenu (see engine/start_menu.asm)
+ ; category, item, value; actions are in PokemonActionSubmenu (see engine/pokemon/mon_menu.asm)
  ; moves
  	db MONMENU_FIELD_MOVE, MONMENUITEM_CUT,        CUT
  	...
@@ -48,7 +48,7 @@ Edit [data/mon_menu.asm](../blob/master/data/mon_menu.asm):
 
 ## 3. Implement the party menu item
 
-Edit [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm):
+Edit [engine/pokemon/mon_menu.asm](../blob/master/engine/pokemon/mon_menu.asm) (or [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm) in older versions of pokecrystal):
 
 ```diff
  PokemonActionSubmenu:

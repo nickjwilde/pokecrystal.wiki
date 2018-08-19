@@ -199,7 +199,7 @@ As the `.InitList` comment explains, this "loads 0 in the count and −1 in the 
 
 ## 7. Update `HasNoItems` and `CheckRegisteredItem` to check the new pocket
 
-Edit [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm):
+Edit [engine/pokemon/mon_menu.asm](../blob/master/engine/pokemon/mon_menu.asm) (or [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm) in older versions of pokecrystal):
 
 ```diff
  HasNoItems:

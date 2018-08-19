@@ -403,7 +403,7 @@ Instead of printing "TYPE/" in the move property box, we print the move's catego
 
 ## 9. Display categories in the Move screen
 
-Edit [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm):
+Edit [engine/pokemon/mon_menu.asm](../blob/master/engine/pokemon/mon_menu.asm) (or [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm) in older versions of pokecrystal):
 
 ```diff
  PlaceMoveData:

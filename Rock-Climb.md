@@ -71,7 +71,7 @@ Rocky walls will prompt to use Rock Climb when talked to, so they need to be `TA
 
 Now we can start to add the field move effect, following [this tutorial](Add-a-new-field-move-effect).
 
-Define `MONMENUITEM_ROCKCLIMB`; associate it with the move `ROCK_CLIMB`; and implement `MonMenu_RockClimb` for its menu action (in [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm)) like this:
+Define `MONMENUITEM_ROCKCLIMB`; associate it with the move `ROCK_CLIMB`; and implement `MonMenu_RockClimb` for its menu action (in [engine/pokemon/mon_menu.asm](../blob/master/engine/pokemon/mon_menu.asm), or [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm) in older versions of pokecrystal) like this:
 
 ```diff
 +MonMenu_RockClimb:

@@ -69,7 +69,7 @@ Edit [data/moves/effects.asm](../blob/master/data/moves/effects.asm):
 +	applydamage
 +	criticaltext
 +	supereffectivetext
-+	checkdestinybond
++	checkfaint
 +	buildopponentrage
 +	kingsrock
 +	endmove

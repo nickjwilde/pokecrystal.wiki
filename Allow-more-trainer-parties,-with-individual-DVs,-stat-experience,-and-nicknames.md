@@ -1342,8 +1342,8 @@ Edit [data/trainers/parties.asm](../blob/master/data/trainers/parties.asm):
 +; - db "NAME@", TRAINERTYPE_* constants |ed together
  ; - 1 to 6 Pokémon:
 -;    * for TRAINERTYPE_NORMAL:     db level, species
--;    * for TRAINERTYPE_ITEM:       db level, species, item
 -;    * for TRAINERTYPE_MOVES:      db level, species, 4 moves
+-;    * for TRAINERTYPE_ITEM:       db level, species, item
 -;    * for TRAINERTYPE_ITEM_MOVES: db level, species, item, 4 moves
 +;    * in all cases:              db level, species
 +;    * with TRAINERTYPE_NICKNAME: db "NICKNAME@"

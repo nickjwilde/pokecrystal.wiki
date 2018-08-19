@@ -9,6 +9,8 @@ This tutorial allows you to give the Old Pokédex mode a different order than th
 
 ## 1. Define the Old Mode order
 
+We're going to define the order in which Pokémon will appear in the Old Mode Pokédex, in the same way as [data/pokemon/dex_order_new.asm](../blob/master/data/pokemon/dex_order_new.asm) does for the New Mode.
+
 Create **data/pokemon/dex_order_old.asm**:
 
 ```diff
@@ -22,9 +24,9 @@ Create **data/pokemon/dex_order_old.asm**:
 +	db CELEBI
 ```
 
-This defines the order in which the Pokémon will appear in the Old Mode Pokédex, in the same way as [data/pokemon/dex_order_new.asm](blob/master/data/pokemon/dex_order_new.asm) does for the New Mode.
+You can leave the order as is, or change it up to your liking.
 
-And include this file in the ROM, such that it gets built.
+We also need to include this new file in the ROM.
 
 Edit [engine/pokedex/pokedex.asm](../blob/master/engine/pokedex/pokedex.asm)
 
@@ -34,16 +36,12 @@ Edit [engine/pokedex/pokedex.asm](../blob/master/engine/pokedex/pokedex.asm)
  INCLUDE "data/pokemon/dex_order_new.asm"
 +
 +INCLUDE "data/pokemon/dex_order_old.asm"
-
- Pokedex_DisplayModeDescription:
 ```
-
-You can leave the order as is, or change it up to your liking.
 
 
 ## 2. Edit how Old Mode is implemented
 
-We're going to reuse the same code that's used for the New Mode Pokédex, but instead of using `NewPokedexOrder`, we're goint to tell it to use `OldPokedexOrder`. This ensures that the Pokémon are displayed in the order we want them to in the Old Mode Pokédex.
+We're going to reuse the same code that's used for the New Mode Pokédex, but instead of using `NewPokedexOrder`, we're going to tell it to use `OldPokedexOrder`. This ensures that the Pokémon are displayed in the order we want them to in the Old Mode Pokédex.
 
 Edit [engine/pokedex/pokedex.asm](../blob/master/engine/pokedex/pokedex.asm):
 

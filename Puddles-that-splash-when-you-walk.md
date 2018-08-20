@@ -496,44 +496,26 @@ Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_obje
 +	db $00, PAL_OW_BLUE, SPRITEMOVEDATA_PUDDLE
 ```
 
+That's it! Now `COLL_PUDDLE` can be used like any other collision type—try assigning it to a block in [data/tilesets/\*_collision.asm](../tree/master/data/tilesets/).
+
+…Although, there aren't any suitable tiles for puddles. So let's make some.
+
 
 ## 7. Add puddles to a map
 
-For example, let's copy HG/SS and add puddles to Route 34.
+Here are some puddle tiles devamped from Gen 3:
 
-Open [maps/Route34.blk](../blob/master/maps/Route34.blk) with [Polished Map](https://github.com/Rangi42/polished-map), using the `johto_modern` tileset, and design some puddle tiles (here I replaced some unused PokéCom Center tiles):
+![Screenshot](screenshots/puddle-tiles.png)
 
-![Screenshot](screenshots/polished-map-puddle-tileset.png)
+Let's say you want to copy HG/SS and add puddles to Route 34. Since [maps/Route34.blk](../blob/master/maps/Route34.blk) uses the `johto_modern` tileset, here's what that would involve:
 
-Then assemble a block using those tiles (again, I replaced an unused PokéCom Center block):
+1. Add the puddle tiles to [gfx/tilesets/johto_modern.png](../blob/master/gfx/tilesets/johto_modern.png) (you can replace some unused PokéCom Center tiles, or [expand the tilesets](Expand-tilesets-from-192-to-255-tiles))
+2. Assign the `WATER` color to those tiles in [gfx/tilesets/johto_modern_palette_map.asm](../blob/master/gfx/tilesets/johto_modern_palette_map.asm)
+3. Design a puddle block in [data/tilesets/johto_modern_metatiles.bin](../blob/master/data/tilesets/johto_modern_metatiles.bin)
+4. Assign the `PUDDLE` collision type to that block in [data/tilesets/johto_modern_collision.asm](../blob/master/data/tilesets/johto_modern_collision.asm)
+5. Redesign [maps/Route34.blk](../blob/master/maps/Route34.blk) to use the puddle block
 
-![Screenshot](screenshots/polished-map-puddle-block.png)
-
-And use the block somewhere in the map:
-
-[![Screenshot](screenshots/polished-map-puddles.png)](screenshots/polished-map-puddles.png)
-
-Then save the changes. Polished Map will update the relevant tileset and map files:
-
-- [gfx/tilesets/johto_modern.png](../blob/master/gfx/tilesets/johto_modern.png)
-- [gfx/tilesets/johto_modern_palette_map.asm](../blob/master/gfx/tilesets/johto_modern_palette_map.asm)
-- [data/tilesets/johto_modern_metatiles.bin](../blob/master/data/tilesets/johto_modern_metatiles.bin)
-- [maps/Route34.blk](../blob/master/maps/Route34.blk)
-
-If you want to use those exact tiles, here they are:
-
-![gfx/tilesets/johto_modern.png](screenshots/gfx-tilesets-johto_modern.png)
-
-Anyway, Polished Map does *not* update collision data, so edit [data/tilesets/johto_modern_collision.asm](../blob/master/data/tilesets/johto_modern_collision.asm):
-
-```diff
- 	...
- 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 5e
--	tilecoll WALL, WALL, WALL, WALL ; 5f
-+	tilecoll PUDDLE, PUDDLE, PUDDLE, PUDDLE ; 5f
- 	tilecoll WATER, WATER, WALL, WALL ; 60
- 	...
-```
+You can use [Polished Map](https://github.com/Rangi42/polished-map) to edit maps and tilesets; refer to the [new map](Add-a-new-map-and-landmark) and [new tileset](Add-a-new-tileset) tutorials for more information.
 
 Now we can walk around Route 34, and see and hear puddles in action!
 

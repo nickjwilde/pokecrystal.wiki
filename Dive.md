@@ -14,9 +14,9 @@ TODO
 
 ## 1. Start to prepare the Dive move
 
-First, we have to add the move Rock Climb, following [this tutorial](Add-a-new-move).
+First, we have to add the move Dive, following [this tutorial](Add-a-new-move).
 
-Replace `MOVE_OR_ANIM_FC` with `ROCK_CLIMB`; give it a name, description, and battle properties (`DIVE, EFFECT_FLY, 80, WATER, 100, 10, 0`); and add it to Pokémon learnsets (Seel and Dewgong learn it by level-up).
+Replace `MOVE_OR_ANIM_FC` with `DIVE`; give it a name, description, and battle properties (`DIVE, EFFECT_FLY, 80, WATER, 100, 10, 0`); and add it to Pokémon learnsets (Seel and Dewgong learn it by level-up).
 
 We still have to implement the move animation, so let's do that next.
 
@@ -51,15 +51,6 @@ We still have to implement the move animation, so let's do that next.
 
 
 ## 5. Prepare the HM08 item
-
-Refer to [this tutorial](Add-a-new-TM-or-HM).
-
-- constants/item_constants.asm
-- data/items/names.asm
-- data/items/attributes.asm
-- data/moves/tmhm_moves.asm
-- home/hm_moves.asm
-- data/pokemon/base_stats/\*.asm
 
 We also have to add the item HM08, following [this tutorial](Add-a-new-TM-or-HM).
 
@@ -128,12 +119,13 @@ We still have to implement `DiveFunction`; but first, let's define some more com
 
 ## 13. Design a sprite for swimming underwater
 
-Refer to [this tutorial](Add-a-new-overworld-sprite).
+Let's add a unique sprite for the player being underwater, following [this tutorial](Add-a-new-overworld-sprite).
 
-- gfx/sprites/dive.png
-- constants/sprite_constants.asm
-- data/sprites/sprites.asm
-- gfx/sprites.asm
+Define `SPRITE_DIVE` as a regular sprite constant; give it properties (`DiveSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE`); and create `DiveSpriteGFX` as **gfx/sprites/dive.png**:
+
+![gfx/sprites/dive.png](screenshots/gfx-sprites-dive.png)
+
+Note that this is the Surfing sprite from Gen 1, which resembles a Seel. It's appropriate for Dive since Seel learns Dive by level-up.
 
 
 ## 14. Use the sprite for the player when underwater

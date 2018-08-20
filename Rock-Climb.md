@@ -357,7 +357,7 @@ That's it! Now `COLL_ROCKY_WALL` can be used like any other collision type—try
 …Although, there aren't any suitable tiles for rocky walls. So let's make some.
 
 
-## 10. Add rocky walls to a map
+## 9. Add rocky walls to a map
 
 Here are some rocky wall tiles edited from [Pokémon Orange](https://github.com/PiaCarrot/pokeorange/):
 

@@ -341,7 +341,7 @@ Edit [data/pokemon/dex_order_new.asm](../blob/master/data/pokemon/dex_order_new.
  	db CELEBI
 ```
 
-Then edit [data/pokemon/dex_order_new.asm](../blob/master/data/pokemon/dex_order_new.asm):
+Then edit [data/pokemon/dex_order_alpha.asm](../blob/master/data/pokemon/dex_order_alpha.asm):
 
 ```diff
  AlphabeticalPokedexOrder:

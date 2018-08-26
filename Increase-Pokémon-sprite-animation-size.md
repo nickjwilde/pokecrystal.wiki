@@ -95,11 +95,11 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
  	ld [wCurSpecies], a
  	call IsAPokemon
  	ret c
- 	ld a, [rSVBK]
+ 	ldh a, [rSVBK]
  	push af
  	call _GetFrontpic
  	pop af
- 	ld [rSVBK], a
+ 	ldh [rSVBK], a
 -	ret
 +	jp CloseSRAM
 ```
@@ -110,18 +110,18 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
  	ld [wCurSpecies], a
  	call IsAPokemon
  	ret c
- 	ld a, [rSVBK]
+ 	ldh a, [rSVBK]
  	push af
  	xor a
- 	ld [hBGMapMode], a
+ 	ldh [hBGMapMode], a
  	call _GetFrontpic
 +	ld a, BANK(vTiles3)
-+	ld [rVBK], a
++	ldh [rVBK], a
  	call GetAnimatedEnemyFrontpic
 +	xor a
-+	ld [rVBK], a
++	ldh [rVBK], a
  	pop af
- 	ld [rSVBK], a
+ 	ldh [rSVBK], a
 -	ret
 +	jp CloseSRAM
 ```
@@ -139,7 +139,7 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
  	call GetFrontpicPointer
 -	ld a, BANK(wDecompressEnemyFrontpic)
 +	ld a, BANK(wDecompressScratch)
- 	ld [rSVBK], a
+ 	ldh [rSVBK], a
  	ld a, b
 -	ld de, wDecompressEnemyFrontpic
 +	ld de, wDecompressScratch
@@ -162,7 +162,7 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
 -	ld de, wDecompressScratch
 +	ld de, sPaddedEnemyFrontpic
  	ld c, 7 * 7
- 	ld a, [hROMBank]
+ 	ldh a, [hROMBank]
  	ld b, a
  	call Get2bpp
  	pop hl
@@ -172,12 +172,12 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
 ```diff
  GetAnimatedEnemyFrontpic:
 -	ld a, BANK(vTiles3)
--	ld [rVBK], a
+-	ldh [rVBK], a
  	push hl
 -	ld de, wDecompressScratch
 +	ld de, sPaddedEnemyFrontpic
  	ld c, 7 * 7
- 	ld a, [hROMBank]
+ 	ldh a, [hROMBank]
  	ld b, a
  	call Get2bpp
  	pop hl
@@ -214,7 +214,7 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
  	pop bc
  	pop hl
  	ld de, wDecompressScratch
- 	ld a, [hROMBank]
+ 	ldh a, [hROMBank]
  	ld b, a
 +	; If we can load it in a single pass, just do it
 +	ld a, c
@@ -226,12 +226,12 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
 +	ld c, 127 - 7 * 7
  	call Get2bpp
 -	xor a
--	ld [rVBK], a
+-	ldh [rVBK], a
 -	ret
 +	; ...then load the rest into vTiles4
 +	ld de, wDecompressScratch + (127 - 7 * 7) tiles
 +	ld hl, vTiles4
-+	ld a, [hROMBank]
++	ldh a, [hROMBank]
 +	ld b, a
 +	ld a, [sEnemyFrontpicTileCount]
 +	ld c, a

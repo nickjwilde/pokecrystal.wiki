@@ -408,7 +408,7 @@ Edit [engine/pokemon/mon_menu.asm](../blob/master/engine/pokemon/mon_menu.asm) (
 ```diff
  PlaceMoveData:
  	xor a
- 	ld [hBGMapMode], a
+ 	ldh [hBGMapMode], a
  	hlcoord 0, 10
  	ld de, String_MoveType_Top
  	call PlaceString

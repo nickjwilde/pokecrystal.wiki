@@ -77,7 +77,7 @@ Edit [engine/battle/used_move_text.asm](../blob/master/engine/battle/used_move_t
  ; this is a stream of text and asm from 105db9 to 105ef6
  	text_jump _ActorNameText
  	start_asm
- 	ld a, [hBattleTurn]
+ 	ldh a, [hBattleTurn]
  	and a
  	jr nz, .start
  

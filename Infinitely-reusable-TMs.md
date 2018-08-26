@@ -161,11 +161,11 @@ Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
 +	farcall BuySell_MultiplyPrice
 +	push hl
 +	ld hl, hMoneyTemp
-+	ld a, [hProduct + 1]
++	ldh a, [hProduct + 1]
 +	ld [hli], a
-+	ld a, [hProduct + 2]
++	ldh a, [hProduct + 2]
 +	ld [hli], a
-+	ld a, [hProduct + 3]
++	ldh a, [hProduct + 3]
 +	ld [hl], a
 +	pop hl
 +	ret

@@ -345,10 +345,10 @@ Edit [engine/pokemon/move_mon.asm](../blob/master/engine/pokemon/move_mon.asm):
  .loop
  	inc c
  	call CalcMonStatC
- 	ld a, [hMultiplicand + 1]
+ 	ldh a, [hMultiplicand + 1]
  	ld [de], a
  	inc de
- 	ld a, [hMultiplicand + 2]
+ 	ldh a, [hMultiplicand + 2]
  	ld [de], a
  	inc de
  	ld a, c

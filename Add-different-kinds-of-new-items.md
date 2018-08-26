@@ -463,7 +463,7 @@ Now fix the effect. Edit [engine/items/item_effects.asm](../blob/master/engine/i
 +	farcall _TownMap
 +	call Call_ExitMenu
 +	xor a
-+	ld [hBGMapMode], a
++	ldh [hBGMapMode], a
 +	farcall Pack_InitGFX
 +	farcall WaitBGMap_DrawPackGFX
 +	farcall Pack_InitColors
@@ -507,7 +507,7 @@ Anyway, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/ef
 +; get the defender's species
 +	ld a, MON_SPECIES
 +	call BattlePartyAttr
-+	ld a, [hBattleTurn]
++	ldh a, [hBattleTurn]
 +	and a
 +	ld a, [hl]
 +	jr nz, .Unevolved

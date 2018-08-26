@@ -43,15 +43,15 @@ Anyway, just edit one file, [engine/battle/core.asm](../blob/master/engine/battl
 +	jp nc, .skip_stats
 +	push bc
  	xor a
- 	ld [hMultiplicand + 0], a
- 	ld [hMultiplicand + 1], a
+ 	ldh [hMultiplicand + 0], a
+ 	ldh [hMultiplicand + 1], a
  	ld a, [wEnemyMonBaseExp]
- 	ld [hMultiplicand + 2], a
+ 	ldh [hMultiplicand + 2], a
  	ld a, [wEnemyMonLevel]
- 	ld [hMultiplier], a
+ 	ldh [hMultiplier], a
  	call Multiply
  	ld a, 7
- 	ld [hDivisor], a
+ 	ldh [hDivisor], a
  	ld b, 4
  	call Divide
 

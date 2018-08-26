@@ -133,7 +133,7 @@ Edit [engine/battle_anims/bg_effects.asm](../blob/master/engine/battle_anims/bg_
  BGEffect_CheckFlyDigStatus:
  	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
  	add hl, bc
- 	ld a, [hBattleTurn]
+ 	ldh a, [hBattleTurn]
  	and $1
  	xor [hl]
  	jr nz, .player

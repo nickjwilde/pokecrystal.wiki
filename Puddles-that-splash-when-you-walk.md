@@ -452,7 +452,7 @@ Edit [engine/overworld/movement.asm](../blob/master/engine/overworld/movement.as
 
  .skip_grass
  	ld hl, wCenteredObject
- 	ld a, [hMapObjectIndexBuffer]
+ 	ldh a, [hMapObjectIndexBuffer]
  	cp [hl]
  	jr z, .player
 

@@ -374,7 +374,7 @@ OverworldTextModeSwitch::
 +	; fallthrough
 
  LoadMapPart::
- 	ld a, [hROMBank]
+ 	ldh a, [hROMBank]
  	push af
  
  	ld a, [wTilesetBlocksBank]
@@ -550,10 +550,10 @@ Two, tile IDs in \*_metatiles.bin have their high bit masked out. That used to b
 +	adc h
 +	ld h, a
 +
-+	ld a, [rSVBK]
++	ldh a, [rSVBK]
 +	push af
 +	ld a, BANK(wSurroundingAttributes)
-+	ld [rSVBK], a
++	ldh [rSVBK], a
 +
 +	; copy the 4x4 metatile
 +rept METATILE_WIDTH + -1
@@ -576,7 +576,7 @@ Two, tile IDs in \*_metatiles.bin have their high bit masked out. That used to b
 +endr
 +
 +	pop af
-+	ld [rSVBK], a
++	ldh [rSVBK], a
 +
 +	; Next metatile
 +	pop hl
@@ -694,13 +694,13 @@ One more thing: edit [engine/overworld/load_map_part.asm](../blob/master/engine/
 +
 +.left_column2
 +	decoord 0, 0, wAttrMap
-+	ld a, [rSVBK]
++	ldh a, [rSVBK]
 +	push af
 +	ld a, BANK(wSurroundingAttributes)
-+	ld [rSVBK], a
++	ldh [rSVBK], a
 +	call .copy
 +	pop af
-+	ld [rSVBK], a
++	ldh [rSVBK], a
 +	ret
 +
 +.copy:
@@ -804,11 +804,11 @@ Edit [home/fade.asm](../blob/master/home/fade.asm):
 -
 -.okay
 -	ld a, [hli]
--	ld [rBGP], a
+-	ldh [rBGP], a
 -	ld a, [hli]
--	ld [rOBP0], a
+-	ldh [rOBP0], a
 -	ld a, [hli]
--	ld [rOBP1], a
+-	ldh [rOBP1], a
 -	ret
 ```
 
@@ -816,7 +816,7 @@ Edit [home/lcd.asm](../blob/master/home/lcd.asm):
 
 ```diff
 -Unreferenced_Function547::
--	ld a, [hLCDCPointer]
+-	ldh a, [hLCDCPointer]
 -	cp rSCX - $ff00
 -	ret nz
 -	ld c, a
@@ -876,7 +876,7 @@ Edit [home/mobile.asm](../blob/master/home/mobile.asm):
 ```diff
 -Unreferenced_Function3ed7::
 -	ld [$dc02], a
--	ld a, [hROMBank]
+-	ldh a, [hROMBank]
 -	push af
 -	ld a, BANK(Function114243)
 -	rst Bankswitch
@@ -972,13 +972,13 @@ Edit [home/serial.asm](../blob/master/home/serial.asm):
 -	and a
 -	ret nz
 -	ld a, USING_INTERNAL_CLOCK
--	ld [rSB], a
+-	ldh [rSB], a
 -	xor a
--	ld [hSerialReceive], a
+-	ldh [hSerialReceive], a
 -	ld a, 0 << rSC_ON
--	ld [rSC], a
+-	ldh [rSC], a
 -	ld a, 1 << rSC_ON
--	ld [rSC], a
+-	ldh [rSC], a
 -	ret
 ```
 
@@ -1006,7 +1006,7 @@ Finally, edit [home.asm](../blob/master/home.asm):
 -	bit 1, a
 -	ret z
 -
--	ld a, [hJoyDown]
+-	ldh a, [hJoyDown]
 -	bit B_BUTTON_F, a
 -	ret
 

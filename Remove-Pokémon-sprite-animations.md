@@ -145,14 +145,14 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
  	ld [wCurSpecies], a
  	call IsAPokemon
  	ret c
- 	ld a, [rSVBK]
+ 	ldh a, [rSVBK]
  	push af
  	xor a
- 	ld [hBGMapMode], a
+ 	ldh [hBGMapMode], a
  	call _GetFrontpic
 -	call GetAnimatedEnemyFrontpic
  	pop af
- 	ld [rSVBK], a
+ 	ldh [rSVBK], a
  	ret
 
 ...
@@ -276,7 +276,7 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
  .skip_cry
  	call UpdateEnemyHUD
  	ld a, $1
- 	ld [hBGMapMode], a
+ 	ldh [hBGMapMode], a
  	ret
 
  ...
@@ -413,7 +413,7 @@ Finally, edit [mobile/mobile_5f.asm](../blob/master/mobile/mobile_5f.asm):
 -	farcall HOF_AnimateFrontpic
 +	farcall HOF_PlayCry
  	pop af
- 	ld [rSVBK], a
+ 	ldh [rSVBK], a
  	call Function17e349
  	ret
 ```

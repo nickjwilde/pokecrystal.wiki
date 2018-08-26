@@ -24,7 +24,7 @@ When the AI uses stat-lowering or status-inflicting moves, like Screech or Sleep
 
 -.ComputerMiss:
 -; Computer opponents have a 25% chance of failing.
--	ld a, [hBattleTurn]
+-	ldh a, [hBattleTurn]
 -	and a
 -	jr z, .DidntMiss
 -
@@ -71,7 +71,7 @@ When the AI uses stat-lowering or status-inflicting moves, like Screech or Sleep
 
 -.CheckAIRandomFail:
 -	; Enemy turn
--	ld a, [hBattleTurn]
+-	ldh a, [hBattleTurn]
 -	and a
 -	jr z, .dont_fail
 -
@@ -102,7 +102,7 @@ When the AI uses stat-lowering or status-inflicting moves, like Screech or Sleep
 ## 3. `BattleCommand_Poison`
 
 ```diff
--	ld a, [hBattleTurn]
+-	ldh a, [hBattleTurn]
 -	and a
 -	jr z, .dont_sample_failure
 -
@@ -131,7 +131,7 @@ When the AI uses stat-lowering or status-inflicting moves, like Screech or Sleep
 
 ```diff
  .no_item_protection
--	ld a, [hBattleTurn]
+-	ldh a, [hBattleTurn]
 -	and a
 -	jr z, .dont_sample_failure
 -

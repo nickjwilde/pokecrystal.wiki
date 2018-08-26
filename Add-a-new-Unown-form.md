@@ -282,20 +282,20 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
 
 -; Divide by 10 to get 0-25
 +; Divide by 9 to get 0-28
- 	ld [hDividend + 3], a
+ 	ldh [hDividend + 3], a
  	xor a
- 	ld [hDividend], a
- 	ld [hDividend + 1], a
- 	ld [hDividend + 2], a
+ 	ldh [hDividend], a
+ 	ldh [hDividend + 1], a
+ 	ldh [hDividend + 2], a
 -	ld a, $ff / NUM_UNOWN + 1
 +	ld a, 9
- 	ld [hDivisor], a
+ 	ldh [hDivisor], a
  	ld b, 4
  	call Divide
 
 -; Increment to get 1-26
 +; Increment to get 1-29
- 	ld a, [hQuotient + 2]
+ 	ldh a, [hQuotient + 2]
  	inc a
 +; The valid range is 1-28, so use UNOWN_E (5) instead of 29
 +	cp NUM_UNOWN + 1

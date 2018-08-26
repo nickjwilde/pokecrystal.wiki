@@ -182,7 +182,7 @@ Edit [engine/gfx/load_font.asm](../blob/master/engine/gfx/load_font.asm):
 -	ld de, Font
 -	ld hl, vTiles1
 -	lb bc, BANK(Font), 128 ; "A" to "9"
--	ld a, [rLCDC]
+-	ldh a, [rLCDC]
 -	bit rLCDC_ENABLE, a
 -	jp z, Copy1bpp
 -
@@ -371,17 +371,17 @@ Edit [home/map.asm](../blob/master/home/map.asm).
 +	ld bc, $7f tiles
  	call CopyBytes
 
- 	ld a, [rVBK]
+ 	ldh a, [rVBK]
  	push af
  	ld a, $1
- 	ld [rVBK], a
+ 	ldh [rVBK], a
 
  ...
 
- 	ld a, [rVBK]
+ 	ldh a, [rVBK]
  	push af
  	ld a, $1
- 	ld [rVBK], a
+ 	ldh [rVBK], a
 
 -	ld hl, wDecompressScratch + $60 tiles
 +	ld hl, wDecompressScratch + $80 tiles
@@ -391,7 +391,7 @@ Edit [home/map.asm](../blob/master/home/map.asm).
  	call CopyBytes
 
  	pop af
- 	ld [rVBK], a
+ 	ldh [rVBK], a
 ```
 
 Now instead of loading tileset graphics into tiles $00–$5F and $80–$DF, they'll be loaded into $00–$7E and $80–$FF. That's nearly four more rows, or 63 more tiles, usable for maps. (Note that only the first $7F tiles are loaded instead of the full $80; tile $7F, is not loaded because the space character goes there.)
@@ -458,7 +458,7 @@ Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_obje
 ```diff
  Function56cd:
  	...
- 	ld a, [hUsedSpriteIndex]
+ 	ldh a, [hUsedSpriteIndex]
  	add d
  	dec a
  	cp SCREEN_WIDTH

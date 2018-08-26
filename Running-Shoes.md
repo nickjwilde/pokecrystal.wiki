@@ -40,7 +40,7 @@ This is easy to do, as discovered by [Victoria Lacroix](https://github.com/Victo
 +	ld a, [wPlayerState]
 +	cp PLAYER_NORMAL
 +	ret nz
-+	ld a, [hJoypadDown]
++	ldh a, [hJoypadDown]
 +	and B_BUTTON
 +	cp B_BUTTON
 +	ret

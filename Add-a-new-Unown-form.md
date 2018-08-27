@@ -295,7 +295,7 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
 
 -; Increment to get 1-26
 +; Increment to get 1-29
- 	ldh a, [hQuotient + 2]
+ 	ldh a, [hQuotient + 3]
  	inc a
 +; The valid range is 1-28, so use UNOWN_E (5) instead of 29
 +	cp NUM_UNOWN + 1

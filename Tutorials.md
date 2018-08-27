@@ -86,6 +86,7 @@ Tutorials may use diff syntax to show edits:
 - Fourth stats page for caught data
 - Colored party menu icons
 - Option to show shiny colors in Pokédex
+- Add 255 moves, not just 254
 - Automatic rain/sun/sandstorm on certain maps
 - Implement dynamic overhead+underfoot bridges
 - Sideways stairs, with step types for diagonal movement and collisions to trigger it

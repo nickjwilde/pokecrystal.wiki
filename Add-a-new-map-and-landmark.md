@@ -428,8 +428,6 @@ Writing event scripts is beyond the scope of this tutorial, but you can refer to
 
 You'll probably want a variety of NPCs in the Global Terminal, some from regions beyond Johto and Kanto, maybe with unique items and Pokémon to trade. It's a tall building, with room for more floors than just the one in this example. Or, of course, design your own map. :P
 
-TODO: Explain `warp_event`.
-
 
 ## 9. Include the block and script data
 

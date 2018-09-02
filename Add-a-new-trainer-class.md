@@ -221,16 +221,21 @@ Anyway, edit [data/trainers/palettes.asm](../blob/master/data/trainers/palettes.
  TrainerPalettes:
  ; entries correspond to trainer classes
 
+ ; Each .gbcpal is generated from the corresponding .png, and
+ ; only the middle two colors are included, not black or white.
+
  PlayerPalette: ; Chris uses the same colors as Cal
- INCLUDE "gfx/trainers/cal.pal"
+ INCBIN "gfx/trainers/cal.gbcpal", middle_colors
  KrisPalette: ; Kris shares Falkner's palette
- INCLUDE "gfx/trainers/falkner.pal"
+ INCBIN "gfx/trainers/falkner.gbcpal", middle_colors
  ...
- INCLUDE "gfx/trainers/mysticalman.pal"
-+INCLUDE "gfx/trainers/parasol_lady.pal"
+ INCBIN "gfx/trainers/mysticalman.gbcpal", middle_colors
++INCBIN "gfx/trainers/mysticalman.parasol_lady", middle_colors
 ```
 
-parasol_lady.2bpp.lz and parasol_lady.pal will be automatically generated from parasol_lady.png when you run `make`.
+parasol_lady.2bpp.lz and parasol_lady.gbcpal will be automatically generated from parasol_lady.png when you run `make`.
+
+(Older versions of pokecrystal would `INCLUDE "parasol_lady.pal"` instead of `INCBIN "parasol_lady.gbcpal"`. This is because they generated .pal files instead of .gbcpal, but this was redundant work and could mislead users into editing .pal files directly, so as of September 2018 they were removed.)
 
 
 ## 7. Define their individual parties
@@ -367,7 +372,7 @@ Edit [gfx/pics.asm](../blob/master/gfx/pics.asm) again:
 
 ```diff
  SECTION "Pics 3", ROMX
- 
+
  SteelixFrontpic:     INCBIN "gfx/pokemon/steelix/front.animated.2bpp.lz"
  AlakazamFrontpic:    INCBIN "gfx/pokemon/alakazam/front.animated.2bpp.lz"
  GyaradosFrontpic:    INCBIN "gfx/pokemon/gyarados/front.animated.2bpp.lz"
@@ -386,11 +391,11 @@ Edit [gfx/pics.asm](../blob/master/gfx/pics.asm) again:
  RaichuFrontpic:      INCBIN "gfx/pokemon/raichu/front.animated.2bpp.lz"
  PrimeapeFrontpic:    INCBIN "gfx/pokemon/primeape/front.animated.2bpp.lz"
 -OmastarBackpic:      INCBIN "gfx/pokemon/omastar/back.2bpp.lz"
- 
+
  ...
- 
+
  SECTION "Pics 19", ROMX
- 
+
  ParasolLadyPic:      INCBIN "gfx/trainers/parasol_lady.2bpp.lz"
 +OmastarBackpic:      INCBIN "gfx/pokemon/omastar/back.2bpp.lz"
 ```

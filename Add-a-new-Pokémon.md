@@ -330,7 +330,7 @@ Now the Pokédex entry exists, and will be listed correctly in "Old Pokédex Mod
 Edit [data/pokemon/dex_order_new.asm](../blob/master/data/pokemon/dex_order_new.asm):
 
 ```diff
- NewPokedexOrder: 
+ NewPokedexOrder:
  	db CHIKORITA
  	...
  	db AERODACTYL
@@ -370,13 +370,13 @@ Then edit [gfx/footprints.asm](../blob/master/gfx/footprints.asm):
  ; (32 rows of 8 footprints per row).
  ; That means there's a row of the top two tiles for eight footprints,
  ; then a row of the bottom two tiles for those eight footprints.
- 
+
  ; These macros help extract the first and the last two tiles, respectively.
  footprint_top    EQUS "0,                 2 * LEN_1BPP_TILE"
  footprint_bottom EQUS "2 * LEN_1BPP_TILE, 2 * LEN_1BPP_TILE"
- 
+
  ; Entries correspond to Pokémon species, two apiece, 8 tops then 8 bottoms
- 
+
  ...
  ; 249-256 top halves
  INCBIN "gfx/footprints/lugia.1bpp",      footprint_top
@@ -458,13 +458,15 @@ This Munchlax animation was designed by SCMidna. But you're more likely to have 
 
 When you `make` the ROM, a number of sprite-related files will be automatically generated for you:
 
-- **normal.pal:** Like shiny.pal, but with the normal colors, derived from front.png.
+- **front.gbcpal:** Like shiny.pal, but for the normal colors; derived from front.png.
 - **front.dimensions:** The size of the still sprite from front.png.
 - **front.animated.2bpp.lz:** The compressed tiles needed to animate the sprite. Animation frames tend to have lots of duplicate tiles, since only parts of a Pokémon move at a time, so each unique tile only exists once.
 - **bitmask.asm:** A sequence of masks that define which spots in each frame are changed from the still sprite.
 - **frames.asm:** A sequence of lists that declare the tile IDs with which to fill in the changed spots in each frame.
 
-There are two main reasons to pay attention to these auto-generated files. One, you want to make sure that normal.pal got its colors in the right order, and have shiny.pal match it. Two, if your animation appears corrupt, you want to make sure that frames.asm isn't using too high tile IDs. A 40x40 sprite can use IDs $00 to $31; a 48x48 sprite can use up to $47; a 56x56 sprite can use up to $61. If you see IDs above those limits, edit your front.png frames so they use fewer unique tiles.
+There are two main reasons to pay attention to these auto-generated files. One, you want to make sure that front.gbcpal got its colors in the right order, and have shiny.pal match it. Two, if your animation appears corrupt, you want to make sure that frames.asm isn't using too high tile IDs. A 40x40 sprite can use IDs $00 to $31; a 48x48 sprite can use up to $47; a 56x56 sprite can use up to $61. If you see IDs above those limits, edit your front.png frames so they use fewer unique tiles.
+
+(Older versions of pokecrystal generated normal.pal and normal.gbcpal files instead of front.gbcpal, but this was redundant work and could mislead users into editing normal.pal directly, so as of September 2018 they were removed.)
 
 Anyway, all that's left is to `INCLUDE` and point to to the new data!
 
@@ -512,39 +514,43 @@ Anyway, edit [data/pokemon/palettes.asm](../blob/master/data/pokemon/palettes.as
 ```diff
  PokemonPalettes:
  ; entries correspond to Pokémon species, two apiece
- 
+
+ ; Each front.gbcpal is generated from the corresponding .png, and
+ ; only the middle two colors are included, not black or white.
+ ; Shiny palettes are defined directly, not generated.
+
  ; 000
  	RGB 30, 22, 17
  	RGB 16, 14, 19
  ; 000 shiny
  	RGB 30, 22, 17
  	RGB 16, 14, 19
- 
- INCLUDE "gfx/pokemon/bulbasaur/normal.pal"
+
+ INCBIN "gfx/pokemon/bulbasaur/front.gbcpal", middle_colors
  INCLUDE "gfx/pokemon/bulbasaur/shiny.pal"
  ...
- INCLUDE "gfx/pokemon/celebi/normal.pal"
+ INCBIN "gfx/pokemon/celebi/front.gbcpal", middle_colors
  INCLUDE "gfx/pokemon/celebi/shiny.pal"
- 
+
 -; 252
 -	RGB 30, 26, 11
 -	RGB 23, 16, 00
 -; 252 shiny
 -	RGB 30, 26, 11
 -	RGB 23, 16, 00
-+INCLUDE "gfx/pokemon/munchlax/normal.pal"
++INCBIN "gfx/pokemon/munchlax/front.gbcpal", middle_colors
 +INCLUDE "gfx/pokemon/munchlax/shiny.pal"
- 
- INCLUDE "gfx/pokemon/egg/normal.pal"
+
+ INCBIN "gfx/pokemon/egg/front.gbcpal", middle_colors
  INCLUDE "gfx/pokemon/egg/shiny.pal"
- 
+
  ; 254
  	RGB 30, 26, 11
  	RGB 23, 16, 00
  ; 254 shiny
  	RGB 30, 26, 11
  	RGB 23, 16, 00
- 
+
  ; 255
  	RGB 23, 23, 23
  	RGB 17, 17, 17
@@ -552,6 +558,8 @@ Anyway, edit [data/pokemon/palettes.asm](../blob/master/data/pokemon/palettes.as
  	RGB 23, 23, 23
  	RGB 17, 17, 17
 ```
+
+(Older versions of pokecrystal would `INCLUDE "normal.pal"` instead of `INCBIN "front.gbcpal"`, as discussed earlier.)
 
 Edit [gfx/pokemon/anim_pointers.asm](../blob/master/gfx/pokemon/anim_pointers.asm):
 

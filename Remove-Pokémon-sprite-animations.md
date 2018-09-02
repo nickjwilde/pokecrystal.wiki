@@ -556,6 +556,19 @@ mv $temp_file $1
 Then edit the [Makefile](../blob/master/Makefile):
 
 ```diff
+ ### Pokemon pic animation rules
+
+ gfx/pokemon/%/front.animated.2bpp: gfx/pokemon/%/front.2bpp gfx/pokemon/%/front.dimensions
+ 	tools/pokemon_animation_graphics -o $@ $^
++	tools/trim_animation.sh $@ $(word 2,$^)
+-gfx/pokemon/%/front.animated.tilemap: gfx/pokemon/%/front.2bpp gfx/pokemon/%/front.dimensions
+-	tools/pokemon_animation_graphics -t $@ $^
+-gfx/pokemon/%/bitmask.asm: gfx/pokemon/%/front.animated.tilemap gfx/pokemon/%/front.dimensions
+-	tools/pokemon_animation -b $^ > $@
+-gfx/pokemon/%/frames.asm: gfx/pokemon/%/front.animated.tilemap gfx/pokemon/%/front.dimensions
+-	tools/pokemon_animation -f $^ > $@
+-
+-
 -### Terrible hacks to match animations. Delete these rules if you don't care about matching.
 -
 -# Dewgong has an unused tile id in its last frame. The tile itself is missing.
@@ -574,30 +587,11 @@ Then edit the [Makefile](../blob/master/Makefile):
 -	tools/pokemon_animation_graphics --girafarig -o $@ $^
 -gfx/pokemon/girafarig/front.animated.tilemap: gfx/pokemon/girafarig/front.2bpp gfx/pokemon/girafarig/front.dimensions
 -	tools/pokemon_animation_graphics --girafarig -t $@ $^
--
-
- ### Pokemon pic graphics rules
-
- gfx/pokemon/%/front.dimensions: gfx/pokemon/%/front.png
- 	tools/png_dimensions $< $@
- gfx/pokemon/%/normal.pal: gfx/pokemon/%/normal.gbcpal
- 	tools/palette -p $< > $@
- gfx/pokemon/%/normal.gbcpal: gfx/pokemon/%/front.png
- 	$(RGBGFX) -p $@ $<
- gfx/pokemon/%/back.2bpp: gfx/pokemon/%/back.png
- 	$(RGBGFX) -h -o $@ $<
--gfx/pokemon/%/bitmask.asm: gfx/pokemon/%/front.animated.tilemap gfx/pokemon/%/front.dimensions
--	tools/pokemon_animation -b $^ > $@
--gfx/pokemon/%/frames.asm: gfx/pokemon/%/front.animated.tilemap gfx/pokemon/%/front.dimensions
--	tools/pokemon_animation -f $^ > $@
- gfx/pokemon/%/front.animated.2bpp: gfx/pokemon/%/front.2bpp gfx/pokemon/%/front.dimensions
- 	tools/pokemon_animation_graphics -o $@ $^
-+	tools/trim_animation.sh $@ $(word 2,$^)
--gfx/pokemon/%/front.animated.tilemap: gfx/pokemon/%/front.2bpp gfx/pokemon/%/front.dimensions
--	tools/pokemon_animation_graphics -t $@ $^
 ```
 
 (Be sure to use tabs, not spaces, for indenting commands in the Makefile!)
+
+(Older versions of pokecrystal also had rules to build `gfx/pokemon/%/normal.pal`, `gfx/pokemon/%/normal.gbcpal`, and `gfx/pokemon/%/back.2bpp`, but as of September 2018 they were removed. They do not need to be changed for this tutorial.)
 
 Let's go over what trim_animation.sh is doing. Before, this was the workflow when building the ROM:
 

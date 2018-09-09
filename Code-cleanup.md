@@ -51,7 +51,6 @@ The convention that should be used is as follows:
 
 ### WRAM label style
 
-- `Curr` -> `Cur`
 - `wMapObjects` and friends to be re-formatted to `wObjectEvents`
 - `wObjectStructs` and friends to be re-formatted to `wMapObjects`
 - Removal of struct macros which include only a partial label definition (e.g. `wNorthMapConnection:: map_connection_struct wNorth`)

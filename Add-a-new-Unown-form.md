@@ -379,7 +379,7 @@ Edit [engine/pokedex/pokedex.asm](../blob/master/engine/pokedex/pokedex.asm):
 
 ```diff
  Pokedex_UnownModePlaceCursor:
- 	ld a, [wDexCurrentUnownIndex]
+ 	ld a, [wDexCurUnownIndex]
 -	ld c, $5a ; diamond cursor
 +	ld c, $5c ; diamond cursor
 

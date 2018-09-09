@@ -442,7 +442,7 @@ Here's the first jumptable corresponding to those constants. It's the "core" jum
 
  .InitBallsPocket:
  	ld a, BALL_POCKET
- 	ld [wCurrPocket], a
+ 	ld [wCurPocket], a
  	call ClearPocketList
  	call DrawPocketName
  	call WaitBGMap_DrawPackGFX
@@ -471,7 +471,7 @@ Here's the first jumptable corresponding to those constants. It's the "core" jum
 +
 +.InitBerryPocket:
 +	ld a, BERRY_POCKET
-+	ld [wCurrPocket], a
++	ld [wCurPocket], a
 +	call ClearPocketList
 +	call DrawPocketName
 +	call WaitBGMap_DrawPackGFX
@@ -542,7 +542,7 @@ This is another jumptable, but for using the Pack during battle. Again, we add p
 
  .InitBallsPocket:
  	ld a, BALL_POCKET
- 	ld [wCurrPocket], a
+ 	ld [wCurPocket], a
  	call ClearPocketList
  	call DrawPocketName
  	call WaitBGMap_DrawPackGFX
@@ -571,7 +571,7 @@ This is another jumptable, but for using the Pack during battle. Again, we add p
 +
 +.InitBerryPocket:
 +	ld a, BERRY_POCKET
-+	ld [wCurrPocket], a
++	ld [wCurPocket], a
 +	call ClearPocketList
 +	call DrawPocketName
 +	call WaitBGMap_DrawPackGFX

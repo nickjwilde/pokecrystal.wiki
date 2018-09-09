@@ -117,7 +117,7 @@ Continue to edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/p
 ```diff
  LoadStation_UnownRadio:
  	ld a, UNOWN_RADIO
- 	ld [wCurrentRadioLine], a
+ 	ld [wCurRadioLine], a
  	xor a
  	ld [wNumRadioLinesPrinted], a
  	ld a, BANK(PlayRadioShow)
@@ -128,7 +128,7 @@ Continue to edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/p
 +
 +LoadStation_NationalPark:
 +	ld a, NATIONAL_PARK_RADIO
-+	ld [wCurrentRadioLine], a
++	ld [wCurRadioLine], a
 +	xor a
 +	ld [wNumRadioLinesPrinted], a
 +	ld a, BANK(PlayRadioShow)

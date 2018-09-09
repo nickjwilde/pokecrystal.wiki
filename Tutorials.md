@@ -29,6 +29,7 @@ Tutorials may use diff syntax to show edits:
 - [Wild Pokémon slot](Add-a-new-wild-Pokémon-slot)
 - [Unown form](Add-a-new-Unown-form)
 - [Fishing rod](Add-a-new-fishing-rod)
+- [Battle transition](Add-a-new-battle-transition)
 
 **How to edit the…**
 

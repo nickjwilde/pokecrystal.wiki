@@ -18,7 +18,7 @@ As of 0.3.7, we have these features that are little-used:
 The next release, presumably 0.3.8, will have even more features:
 
 - [PR #277](https://github.com/rednex/rgbds/pull/277) supports the aliases `ldh [c], a` for `ld [$ff00+c], a` and `ldh a, [c]` for `ld a, [$ff00+c]`. These will be easier to read and pair better with other uses of `ldh`.
-- [PR #295](https://github.com/rednex/rgbds/pull/277) supports charmaps in constant expressions, so we can use simplify like `TIMESET_DOWN_ARROW EQUS "\"♀\"` to just `TIMESET_DOWN_ARROW EQU "♀"`.
+- [PR #295](https://github.com/rednex/rgbds/pull/277) supports charmaps in constant expressions, so we can simplify cases like `TIMESET_DOWN_ARROW EQUS "\"♀\"` to just `TIMESET_DOWN_ARROW EQU "♀"`.
 
 
 ### Meaningless temporary labels

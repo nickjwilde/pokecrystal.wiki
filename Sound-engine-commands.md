@@ -7,7 +7,7 @@ db $d8 - (\1)
 * usage:  
   * octave 2  
   
-Sets the octave for the folloing notes  
+Sets the octave for the following notes  
   
 # $d8: notetype byte (byte)  
 \1: Note length (# frames per 16th note, shouldn't be greater than 16)  

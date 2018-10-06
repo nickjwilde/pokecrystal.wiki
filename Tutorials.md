@@ -28,6 +28,7 @@ Tutorials may use diff syntax to show edits:
 - [Radio channel](Add-a-new-radio-channel)
 - [Wild Pokémon slot](Add-a-new-wild-Pokémon-slot)
 - [Unown form](Add-a-new-Unown-form)
+- [Unown puzzle chamber](Add-a-new-Unown-puzzle-chamber)
 - [Fishing rod](Add-a-new-fishing-rod)
 - [Battle transition](Add-a-new-battle-transition)
 
@@ -85,7 +86,7 @@ Tutorials may use diff syntax to show edits:
 - More daily and weekly events
 - Third trainer card page for Kanto badges
 - Fourth stats page for caught data
-- Colored party menu icons
+- Colored party menu icons (overworld or battle sprite colors)
 - Option to show shiny colors in Pokédex
 - Add 255 moves, not just 254
 - Automatic rain/sun/sandstorm on certain maps

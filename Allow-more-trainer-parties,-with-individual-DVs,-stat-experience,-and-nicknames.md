@@ -439,29 +439,13 @@ Finally, edit [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wi
 
 Now you can give nicknames to enemy Pokémon. Be sure to keep the data in order: level, species, nickname, held item, moves.
 
-For example, these are parties for your rival that give him nicknames, held items, and a new Pokémon:
+For example, here's a party for your rival that give him nicknames, held items, and a new Pokémon:
 
 ```
-Rival1Group:
-	; RIVAL1 (1)
-	db "?@", TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM
-	db  3, RATTATA,    "RATTATA@", NO_ITEM
-	db  5, CHIKORITA,  "ROOT@",    BERRY
-	db -1 ; end
-
-	; RIVAL1 (2)
-	db "?@", TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM
-	db  3, RATTATA,    "RATTATA@", NO_ITEM
-	db  5, CYNDAQUIL,  "BLAZE@",   BERRY
-	db -1 ; end
-
-	; RIVAL1 (3)
-	db "?@", TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM
+	db "RIVAL@", TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM
 	db  3, RATTATA,    "RATTATA@", NO_ITEM
 	db  5, TOTODILE,   "JAWS@",    BERRY
 	db -1 ; end
-
-	...
 ```
 
 Which successfully loads in battle:
@@ -645,36 +629,20 @@ Now you can give custom DVs to enemy Pokémon. Be sure to keep the data in order
 
 DVs are specified as `$AD, $SP`, where *A* = attack, *D* = defense, *S* = speed, and *P* = special, with each one going from $0 to $F (15).
 
-For example, these are parties for your rival that give him custom DVs and held items:
+For example, here's a party with custom DVs:
 
 ```
-Rival1Group:
-	; RIVAL1 (1)
-	db "?@", TRAINERTYPE_DVS | TRAINERTYPE_ITEM
-	db  3, RATTATA,    PERFECT_DV, PERFECT_DV, NO_ITEM ; top percentage
-	db  5, CHIKORITA,  ATKDEFDV_SHINY, SPDSPCDV_SHINY, BERRY
-	db -1 ; end
-
-	; RIVAL1 (2)
-	db "?@", TRAINERTYPE_DVS | TRAINERTYPE_ITEM
-	db  3, RATTATA,    PERFECT_DV, PERFECT_DV, NO_ITEM ; top percentage
-	db  5, CYNDAQUIL,  ATKDEFDV_SHINY, SPDSPCDV_SHINY, BERRY
-	db -1 ; end
-
-	; RIVAL1 (3)
-	db "?@", TRAINERTYPE_DVS | TRAINERTYPE_ITEM
-	db  3, RATTATA,    PERFECT_DV, PERFECT_DV, NO_ITEM ; top percentage
+	db "RIVAL@", TRAINERTYPE_DVS | TRAINERTYPE_ITEM
+	db  3, RATTATA,    $87, $77, NO_ITEM
 	db  5, TOTODILE,   ATKDEFDV_SHINY, SPDSPCDV_SHINY, BERRY
 	db -1 ; end
-
-	...
 ```
 
 Which successfully loads in battle:
 
 ![Screenshot](screenshots/enemy-dvs.png)
 
-Note that since −1 ($FF) is the end-of-party marker, you can't use $FF for any DVs. That's why `PERFECT_DV` gets turned into $FF, as explained in the comments. It's defined as $11 since you're unlikely to want those specific DVs, but you can use any value for it. If you want to use $00, you should also replace the two `cp PERFECT_DV` lines with `and a` since that's a more efficient way to check for zero.
+Note that since −1 ($FF) is the end-of-party marker, you can't use $FF for any DVs. That's why `PERFECT_DV` gets turned into $FF, as explained in the comments. It's defined as $11 since you're unlikely to want those specific DVs, but you can use any value for it. If you want to do `PERFECT_DV EQU $00`, you should also replace the two `cp PERFECT_DV` lines with `and a` since that's a more efficient way to check for zero.
 
 
 ## 4. Add a trainer type flag for stat experience
@@ -848,58 +816,26 @@ Now you can give custom stat experience to enemy Pokémon. Be sure to keep the d
 
 Stat experience is specified as five *words*, not bytes, because each of the five stats (HP, Attack, Defense, Speed, and Special) has two-byte experience going from $0000 to $FFFF (65,535).
 
-For example, these are parties for your rival that give him custom DVs, stat experience, held items, and moves:
+For example, here's a party with custom DVs, stat experience, held items, and moves:
 
 ```
-Rival1Group:
-	; RIVAL1 (1)
-	db "?@", TRAINERTYPE_DVS | TRAINERTYPE_STAT_EXP | TRAINERTYPE_ITEM | TRAINERTYPE_MOVES
+	db "RIVAL@", TRAINERTYPE_DVS | TRAINERTYPE_STAT_EXP | TRAINERTYPE_ITEM | TRAINERTYPE_MOVES
 	db  3, RATTATA
-		db PERFECT_DV, PERFECT_DV ; atk|def, spd|spc
-		dw PERFECT_STAT_EXP, PERFECT_STAT_EXP, PERFECT_STAT_EXP, PERFECT_STAT_EXP, PERFECT_STAT_EXP ; hp, atk, def, spd, spc
-		db NO_ITEM
-		db TACKLE, TAIL_WHIP, BITE, NO_MOVE ; Bite is an egg move
-	db  5, CHIKORITA
-		db ATKDEFDV_SHINY, SPDSPCDV_SHINY ; atk|def, spd|spc
-		dw $0000, $0000, $0000, $0000, $0000 ; hp, atk, def, spd, spc
-		db BERRY
-		db TACKLE, GROWL, NO_MOVE, NO_MOVE
-	db -1 ; end
-
-	; RIVAL1 (2)
-	db "?@", TRAINERTYPE_DVS | TRAINERTYPE_STAT_EXP | TRAINERTYPE_ITEM | TRAINERTYPE_MOVES
-	db  3, RATTATA
-		db PERFECT_DV, PERFECT_DV ; atk|def, spd|spc
-		dw PERFECT_STAT_EXP, PERFECT_STAT_EXP, PERFECT_STAT_EXP, PERFECT_STAT_EXP, PERFECT_STAT_EXP ; hp, atk, def, spd, spc
-		db NO_ITEM
-		db TACKLE, TAIL_WHIP, BITE, NO_MOVE ; Bite is an egg move
-	db  5, CYNDAQUIL
-		db ATKDEFDV_SHINY, SPDSPCDV_SHINY ; atk|def, spd|spc
-		dw $0000, $0000, $0000, $0000, $0000 ; hp, atk, def, spd, spc
-		db BERRY
-		db TACKLE, LEER, NO_MOVE, NO_MOVE
-	db -1 ; end
-
-	; RIVAL1 (3)
-	db "?@", TRAINERTYPE_DVS | TRAINERTYPE_STAT_EXP | TRAINERTYPE_ITEM | TRAINERTYPE_MOVES
-	db  3, RATTATA
-		db PERFECT_DV, PERFECT_DV ; atk|def, spd|spc
-		dw PERFECT_STAT_EXP, PERFECT_STAT_EXP, PERFECT_STAT_EXP, PERFECT_STAT_EXP, PERFECT_STAT_EXP ; hp, atk, def, spd, spc
+		db PERFECT_DV, $de ; atk|def, spd|spc
+		dw $0040, $0060, $0020, $0040, $0000 ; hp, atk, def, spd, spc
 		db NO_ITEM
 		db TACKLE, TAIL_WHIP, BITE, NO_MOVE ; Bite is an egg move
 	db  5, TOTODILE
 		db ATKDEFDV_SHINY, SPDSPCDV_SHINY ; atk|def, spd|spc
-		dw $0000, $0000, $0000, $0000, $0000 ; hp, atk, def, spd, spc
+		dw $0000, PERFECT_STAT_EXP, $0000, PERFECT_STAT_EXP, $0000 ; hp, atk, def, spd, spc
 		db BERRY
 		db SCRATCH, LEER, NO_MOVE, NO_MOVE
 	db -1 ; end
-
-	...
 ```
 
 Which successfully loads in battle (no screenshot because stat experience isn't visible).
 
-Again, since −1 ($FF) is the end-of-party marker, you can't use stat experience values with $FF in them. That's why `PERFECT_STAT_EXP` gets turned into $FFFF, as explained in the comments. It's defined as $1337 since you're unlikely to want that specific value, but you can use any value for it. If you want to use $0000, you should also replace the `cp LOW(PERFECT_STAT_EXP)` and `cp HIGH(PERFECT_STAT_EXP)` lines with `and a` since that's a more efficient way to check for zero.
+Again, since −1 ($FF) is the end-of-party marker, you can't use stat experience values with $FF in them. That's why `PERFECT_STAT_EXP` gets turned into $FFFF, as explained in the comments. It's defined as $1337 since you're unlikely to want that specific value, but you can use any value for it. If you want to do `PERFECT_STAT_EXP EQU $0000`, you should also replace the `cp LOW(PERFECT_STAT_EXP)` and `cp HIGH(PERFECT_STAT_EXP)` lines with `and a` since that's a more efficient way to check for zero.
 
 
 ## 5. Allow trainer data to be stored in multiple banks

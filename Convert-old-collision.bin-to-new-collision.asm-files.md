@@ -48,7 +48,7 @@ Delete the leftover collision.bin files after they're converted.
 
 ## 2. Replace `INCBIN "*_collision.bin"` with `INCLUDE "*_collision.asm"`
 
-Edit **tilesets/data_\*.asm** (combined in modern pokecrystal as [gfx/tilesets.asm](../blob/master/gfx/tilesets.asm). Replace every instance of `INCBIN "*_collision.bin"` with `INCLUDE "*_collision.asm"`.
+Edit **tilesets/data_\*.asm** (combined in modern pokecrystal as [gfx/tilesets.asm](../blob/master/gfx/tilesets.asm)). Replace every instance of `INCBIN "*_collision.bin"` with `INCLUDE "*_collision.asm"`.
 
 
 ## 3. Define the `tilecoll` macro

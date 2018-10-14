@@ -55,7 +55,7 @@ Edit **tilesets/data_\*.asm** (combined in modern pokecrystal as [gfx/tilesets.a
 
 Edit **macros/pals.asm**:
 
-```
+```diff
  tilepal: MACRO
  ; vram bank, pals
  x = \1 << 3

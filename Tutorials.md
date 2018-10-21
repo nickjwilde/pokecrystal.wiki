@@ -17,7 +17,7 @@ Tutorials may use diff syntax to show edits:
 - [Move (up to 254)](Add-a-new-move)
 - [Move effect](Add-a-new-move-effect)
 - [Field move effect](Add-a-new-field-move-effect)
-- [Item (up to 254)](Add-different-kinds-of-new-items)
+- [Item (up to 254, with various effects)](Add-a-new-item)
 - [TM or HM (up to 120)](Add-a-new-TM-or-HM)
 - [Party menu icon (up to 254)](Add-a-new-party-menu-icon)
 - [Overworld sprite](Add-a-new-overworld-sprite)

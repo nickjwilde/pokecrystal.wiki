@@ -35,6 +35,7 @@ Tutorials may use diff syntax to show edits:
 **How to edit the…**
 
 - [Town Map](Edit-the-Town-Map)
+- [Battle HUD](Edit-the-battle-HUD) (*TODO*)
 - [Male and female player colors](Recolor-the-male-and-female-players) (*TODO*)
 
 **Upgrades to existing features:**

@@ -119,8 +119,7 @@ Now sprites will be loaded into VRAM in whatever order the list specifies. So if
 
 If you're replacing all of Crystal's maps with your own, you won't need these exact sets; but they're a good reference anyway for how the new sets work.
 
-<details>
-<summary>Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.asm): (click to expand)</summary>
+Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.asm):
 
 ```diff
 -PalletGroupSprites:
@@ -399,7 +398,6 @@ If you're replacing all of Crystal's maps with your own, you won't need these ex
 +	; 0 of max 9 walking sprites
 +	db 0 ; end
 ```
-</details>
 
 Now we're done! These new sets are easier to define and debug than before. For example, here's the one for Olivine City's map group:
 

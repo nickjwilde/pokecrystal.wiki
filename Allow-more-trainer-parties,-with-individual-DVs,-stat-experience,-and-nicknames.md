@@ -71,8 +71,7 @@ Edit [wram.asm](../blob/master/wram.asm):
 
 The `wOtherTrainerType` byte will store the trainer type while their data is being read.
 
-<details>
-<summary>Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm): (click to expand)</summary>
+Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm):
 
 ```diff
  ReadTrainerParty:
@@ -255,7 +254,6 @@ The `wOtherTrainerType` byte will store the trainer type while their data is bei
 +
 +	jp .loop
 ```
-</details>
 
 We've replaced the four routines `TrainerType1`, `TrainerType2`, `TrainerType3`, and `TrainerType4` with a single `ReadTrainerPartyPieces` routine. If you compare them all side by side, you'll notice how the chunks of `ReadTrainerPartyPieces` are all taken from the old routines, but now they don't need repeating.
 
@@ -336,8 +334,7 @@ Edit [constants/trainer_data_constants.asm](../blob/master/constants/trainer_dat
 
 I'm not bothering to define new `TRAINERTYPE_*` constants for every combination of {moves, item, nickname}. You can just combine flag values, like `TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM` for a trainer with Pokémon that have nicknames and held items.
 
-<details>
-<summary>Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) again: (click to expand)</summary>
+Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) again:
 
 ```diff
  ; add to party
@@ -381,7 +378,6 @@ I'm not bothering to define new `TRAINERTYPE_*` constants for every combination 
  ; item?
  	...
 ```
-</details>
 
 Then edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
@@ -486,8 +482,7 @@ Edit [constants/trainer_data_constants.asm](../blob/master/constants/trainer_dat
 
 Again, I'm not bothering to define new `TRAINERTYPE_*` constants for every combination of {moves, item, nickname, DVs}. You can just combine individual flag values.
 
-<details>
-<summary>Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) again: (click to expand)</summary>
+Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) again:
 
 ```diff
  ; add to party
@@ -579,7 +574,6 @@ Again, I'm not bothering to define new `TRAINERTYPE_*` constants for every combi
 
  	jp .loop
 ```
-</details>
 
 Then edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
 
@@ -679,8 +673,7 @@ Edit [constants/trainer_data_constants.asm](../blob/master/constants/trainer_dat
 +PERFECT_STAT_EXP EQU $1337 ; treated as $FFFF in enemy party data
 ```
 
-<details>
-<summary>Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) again: (click to expand)</summary>
+Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) again:
 
 ```diff
  ; add to party
@@ -765,7 +758,6 @@ Edit [constants/trainer_data_constants.asm](../blob/master/constants/trainer_dat
 
  	jp .loop
 ```
-</details>
 
 (If you're using an older version of pokecrystal where `NUM_EXP_STATS` is not defined, then replace `ld c, NUM_EXP_STATS` with `ld c, 5`.)
 
@@ -877,8 +869,7 @@ Edit [data/trainers/party_pointers.asm](../blob/master/data/trainers/party_point
 
 We're just replacing `dw` with `dba` everywhere. Each table entry now has a third byte to declare which bank it's in, instead of expecting all the entries to be in `BANK(Trainers)`.
 
-<details>
-<summary>Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) again: (click to expand)</summary>
+Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) again:
 
 ```diff
 +GetNextTrainerDataByte:
@@ -1185,7 +1176,6 @@ We're just replacing `dw` with `dba` everywhere. Each table entry now has a thir
 -INCLUDE "data/trainers/parties.asm"
 +INCLUDE "data/trainers/party_pointers.asm"
 ```
-</details>
 
 That's a long series of edits, but they're all basically the same: instead of getting data directly from `[hl]` in the current ROM bank (i.e. the bank that this code is in), we call `GetNextTrainerDataByte` to switch banks while reading party data. We also have to account for the new bank byte in each `TrainerGroups` table entry.
 

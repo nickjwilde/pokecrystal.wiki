@@ -128,8 +128,7 @@ If you followed [the `PRIORITY` color tutorial](Allow-map-tiles-to-appear-above-
 
 Now that all the \*_attributes.bin files are created, delete all the \*_palette_map.asm files. Also delete [gfx/tileset_palette_maps.asm](../blob/master/gfx/tileset_palette_maps.asm).
 
-<details>
-<summary>Edit [gfx/tilesets.asm](../blob/master/gfx/tilesets.asm): (click to expand)</summary>
+Edit [gfx/tilesets.asm](../blob/master/gfx/tilesets.asm):
 
 ```diff
 +SECTION "Tileset Data 8", ROMX
@@ -262,7 +261,6 @@ Now that all the \*_attributes.bin files are created, delete all the \*_palette_
 +TilesetAerodactylWordRoomAttr:
 +INCBIN "data/tilesets/aerodactyl_word_room_attributes.bin"
 ```
-</details>
 
 All we're doing here is `INCBIN`-ing each of the \*_attributes.bin files with an appropriate label. Of course, if you've added or removed any tilesets, they'll need their own labels and `INCBIN` statements. It doesn't matter which section any of them go in, or whether you create new sections.
 
@@ -405,9 +403,6 @@ We deleted `FarCallSwapTextboxPalettes`, so now `OverworldTextModeSwitch` just c
 
 Anyway, `LoadMapPart` calls `LoadMetatiles` to load certain data from the \*_metatiles.bin files, and we're going to define a `LoadMetatileAttributes` routine that does the same thing with the \*_attributes.bin files, so this is where it will be called.
 
-<details>
-<summary>(Click to expand the edits to `LoadMetatiles`.)</summary>
-
 ```diff
  LoadMetatiles::
  	; de <- wOverworldMapAnchor
@@ -500,7 +495,6 @@ Anyway, `LoadMapPart` calls `LoadMetatiles` to load certain data from the \*_met
  	jp nz, .row
  	ret
 ```
-</details>
 
 This routine copies data from \*_metatiles.bin (pointed to by `[wTilesetBlocksAddress]`) into `wSurroundingTiles`. We've made two small changes to it.
 
@@ -509,9 +503,6 @@ One, [the bug that only allowed 128 blocks](../blob/master/docs/bugs_and_glitche
 Two, tile IDs in \*_metatiles.bin have their high bit masked out. That used to be done with `res 7` in `SwapTextboxPalettes` and `ScrollBGMapPalettes`, but we deleted those.
 
 (Strictly speaking, we could just store values $00–$7F in \*_metatiles.bin to begin with, and rely on bit 3 of the values in \*_attributes.asm to indicate which tile range is being used ($00–$7F or $80–$FF, VRAM bank 0 or 1). But that would break compatibility with Polished Map even worse than it already is, and it would necessitate editing the \*_metatiles.bin files too.)
-
-<details>
-<summary>(Click to expand the edits to `LoadMetatileAttributes`.)</summary>
 
 ```diff
  LoadMetatiles::
@@ -611,7 +602,6 @@ Two, tile IDs in \*_metatiles.bin have their high bit masked out. That used to b
 +	jp nz, .row
 +	ret
 ```
-</details>
 
 `LoadMetatileAttributes` is very similar to `LoadMetatiles`: it copies data from \*_attributes.bin (pointed to by `[wTilesetAttributesAddress]`) into `wSurroundingAttributes`. However, `wSurroundingAttributes` is not in the same RAM bank as `wTilesetAttributesAddress` (whereas `wSurroundingTiles` is), so we have to switch banks at one point.
 

@@ -213,7 +213,8 @@ That will format all the base data files correctly, but with zero EV yields. You
 
 ## 3. Gain EVs from winning battles
 
-Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
+<details>
+<summary>Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm): (click to expand)</summary>
 
 ```diff
 GiveExperiencePoints:
@@ -323,6 +324,7 @@ GiveExperiencePoints:
 +	jr .ev_loop
 +.evs_done
 ```
+</details>
 
 Now instead of gaining the enemy's base stats toward your stat experience, you'll gain their base EV yields toward your EV totals. Having Pokérus will double EV gain.
 

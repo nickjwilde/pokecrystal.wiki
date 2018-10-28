@@ -128,7 +128,8 @@ If you followed [the `PRIORITY` color tutorial](Allow-map-tiles-to-appear-above-
 
 Now that all the \*_attributes.bin files are created, delete all the \*_palette_map.asm files. Also delete [gfx/tileset_palette_maps.asm](../blob/master/gfx/tileset_palette_maps.asm).
 
-Edit [gfx/tilesets.asm](../blob/master/gfx/tilesets.asm):
+<details>
+<summary>Edit [gfx/tilesets.asm](../blob/master/gfx/tilesets.asm): (click to expand)</summary>
 
 ```diff
 +SECTION "Tileset Data 8", ROMX
@@ -261,6 +262,7 @@ Edit [gfx/tilesets.asm](../blob/master/gfx/tilesets.asm):
 +TilesetAerodactylWordRoomAttr:
 +INCBIN "data/tilesets/aerodactyl_word_room_attributes.bin"
 ```
+</details>
 
 All we're doing here is `INCBIN`-ing each of the \*_attributes.bin files with an appropriate label. Of course, if you've added or removed any tilesets, they'll need their own labels and `INCBIN` statements. It doesn't matter which section any of them go in, or whether you create new sections.
 
@@ -403,6 +405,9 @@ We deleted `FarCallSwapTextboxPalettes`, so now `OverworldTextModeSwitch` just c
 
 Anyway, `LoadMapPart` calls `LoadMetatiles` to load certain data from the \*_metatiles.bin files, and we're going to define a `LoadMetatileAttributes` routine that does the same thing with the \*_attributes.bin files, so this is where it will be called.
 
+<details>
+<summary>(Click to expand the edits to `LoadMetatiles`.)</summary>
+
 ```diff
  LoadMetatiles::
  	; de <- wOverworldMapAnchor
@@ -495,6 +500,7 @@ Anyway, `LoadMapPart` calls `LoadMetatiles` to load certain data from the \*_met
  	jp nz, .row
  	ret
 ```
+</details>
 
 This routine copies data from \*_metatiles.bin (pointed to by `[wTilesetBlocksAddress]`) into `wSurroundingTiles`. We've made two small changes to it.
 
@@ -503,6 +509,9 @@ One, [the bug that only allowed 128 blocks](../blob/master/docs/bugs_and_glitche
 Two, tile IDs in \*_metatiles.bin have their high bit masked out. That used to be done with `res 7` in `SwapTextboxPalettes` and `ScrollBGMapPalettes`, but we deleted those.
 
 (Strictly speaking, we could just store values $00–$7F in \*_metatiles.bin to begin with, and rely on bit 3 of the values in \*_attributes.asm to indicate which tile range is being used ($00–$7F or $80–$FF, VRAM bank 0 or 1). But that would break compatibility with Polished Map even worse than it already is, and it would necessitate editing the \*_metatiles.bin files too.)
+
+<details>
+<summary>(Click to expand the edits to `LoadMetatileAttributes`.)</summary>
 
 ```diff
  LoadMetatiles::
@@ -602,6 +611,7 @@ Two, tile IDs in \*_metatiles.bin have their high bit masked out. That used to b
 +	jp nz, .row
 +	ret
 ```
+</details>
 
 `LoadMetatileAttributes` is very similar to `LoadMetatiles`: it copies data from \*_attributes.bin (pointed to by `[wTilesetAttributesAddress]`) into `wSurroundingAttributes`. However, `wSurroundingAttributes` is not in the same RAM bank as `wTilesetAttributesAddress` (whereas `wSurroundingTiles` is), so we have to switch banks at one point.
 
@@ -738,296 +748,18 @@ error: Unable to place 'Home' (ROM0 section) at $150
 
 Turns out that `LoadMetatileAttributes` was too large to fit in ROM0. We'll need to remove something else from that bank to make room. Luckily, Game Freak left some unused code here and there, and it's all been labeled as `Unreferenced`.
 
-Edit [home/map.asm](../blob/master/home/map.asm) again:
-
-```diff
--Unreferenced_Function2816::
--	ld hl, wBGMapBuffer
--	ld bc, wBGMapBufferEnd - wBGMapBuffer
--	xor a
--	call ByteFill
--	ret
-```
-
-Edit [home/audio.asm](../blob/master/home/audio.asm):
-
-```diff
--Unreferenced_Function3d9f::
--; Places a BCD number at the
--; upper center of the screen.
--	ld a, 4 * TILE_WIDTH
--	ld [wVirtualOAMSprite38YCoord], a
--	ld [wVirtualOAMSprite39YCoord], a
--	ld a, 10 * TILE_WIDTH
--	ld [wVirtualOAMSprite38XCoord], a
--	ld a, 11 * TILE_WIDTH
--	ld [wVirtualOAMSprite39XCoord], a
--	xor a
--	ld [wVirtualOAMSprite38Attributes], a
--	ld [wVirtualOAMSprite39Attributes], a
--	ld a, [wc296]
--	cp 100
--	jr nc, .max
--	add 1
--	daa
--	ld b, a
--	swap a
--	and $f
--	add "0"
--	ld [wVirtualOAMSprite38TileID], a
--	ld a, b
--	and $f
--	add "0"
--	ld [wVirtualOAMSprite39TileID], a
--	ret
--
--.max
--	ld a, "9"
--	ld [wVirtualOAMSprite38TileID], a
--	ld [wVirtualOAMSprite39TileID], a
--	ret
-```
-
-Edit [home/fade.asm](../blob/master/home/fade.asm):
-
-```diff
--Unreferenced_Function48c::
--; TimeOfDayFade
--	ld a, [wTimeOfDayPal]
--	ld b, a
--	ld hl, IncGradGBPalTable_11
--	ld a, l
--	sub b
--	ld l, a
--	jr nc, .okay
--	dec h
--
--.okay
--	ld a, [hli]
--	ldh [rBGP], a
--	ld a, [hli]
--	ldh [rOBP0], a
--	ld a, [hli]
--	ldh [rOBP1], a
--	ret
-```
-
-Edit [home/lcd.asm](../blob/master/home/lcd.asm):
-
-```diff
--Unreferenced_Function547::
--	ldh a, [hLCDCPointer]
--	cp rSCX - $ff00
--	ret nz
--	ld c, a
--	ld a, [wLYOverrides]
--	ld [$ff00+c], a
--	ret
-```
-
-Edit [home/map_objects.asm](../blob/master/home/map_objects.asm):
-
-```diff
--Unreferenced_Function19b8:
--	call GetMapObject
--	ld hl, MAPOBJECT_OBJECT_STRUCT_ID
--	add hl, bc
--	ld a, [hl]
--	push af
--	ld [hl], -1
--	inc hl
--	ld bc, OBJECT_LENGTH - 1
--	xor a
--	call ByteFill
--	pop af
--	cp -1
--	ret z
--	cp $d
--	ret nc
--	ld b, a
--	ld a, [wObjectFollow_Leader]
--	cp b
--	jr nz, .ok
--	ld a, -1
--	ld [wObjectFollow_Leader], a
--
--.ok
--	ld a, b
--	call GetObjectStruct
--	farcall DeleteMapObject
--	ret
-```
-
-Edit [home/menu.asm](../blob/master/home/menu.asm):
-
-```diff
--Unreferenced_Function1f9e::
--	call GetMenuDataPointerTableEntry
--	inc hl
--	inc hl
--	ld a, [hli]
--	ld d, [hl]
--	ld e, a
--	ret
-```
-
-Edit [home/mobile.asm](../blob/master/home/mobile.asm):
-
-```diff
--Unreferenced_Function3ed7::
--	ld [$dc02], a
--	ldh a, [hROMBank]
--	push af
--	ld a, BANK(Function114243)
--	rst Bankswitch
--
--	call Function114243
--	pop bc
--	ld a, b
--	rst Bankswitch
--
--	ld a, [$dc02]
--	ret
-
- Function3eea::
- 	push hl
- 	push bc
- 	ld de, wAttrMap - wTileMap
- 	add hl, de
- 	inc b
- 	inc b
- 	inc c
- 	inc c
- 	call Function3f35
- 	pop bc
- 	pop hl
- 	call MobileHome_PlaceBox
- 	ret
-
--Unreferenced_Function3efd::
--	push hl
--	hlcoord 0, 12
--	ld b, 4
--	ld c, 18
--	call .fill_attr
--	pop hl
--	call PrintTextBoxText
--	ret
--
--.fill_attr
--	push hl
--	push bc
--	ld de, wAttrMap - wTileMap
--	add hl, de
--	inc b
--	inc b
--	inc c
--	inc c
--	call Function3f35
--	pop bc
--	pop hl
--	call TextBoxBorder
--	ret
-```
-
-Edit [home/mon_data.asm](../blob/master/home/mon_data.asm):
-
-```diff
--Unreferenced_GetNthMove::
--	ld hl, wListMoves_MoveIndicesBuffer
--	ld c, a
--	ld b, 0
--	add hl, bc
--	ld a, [hl]
--	ret
-```
-
-Edit [home/mon_data_2.asm](../blob/master/home/mon_data_2.asm):
-
-```diff
--Unreferenced_GetDexNumber::
--; Probably used in gen 1 to convert index number to dex number
--; Not required in gen 2 because index number == dex number
--	push hl
--	ld a, b
--	dec a
--	ld b, 0
--	add hl, bc
--	ld hl, BaseData + BASE_DEX_NO
--	ld bc, BASE_DATA_SIZE
--	call AddNTimes
--	ld a, BANK(BaseData)
--	call GetFarHalfword
--	ld b, l
--	ld c, h
--	pop hl
--	ret
-```
-
-Edit [home/serial.asm](../blob/master/home/serial.asm):
-
-```diff
--Unreferenced_Function919::
--	ld a, [wLinkMode]
--	and a
--	ret nz
--	ld a, USING_INTERNAL_CLOCK
--	ldh [rSB], a
--	xor a
--	ldh [hSerialReceive], a
--	ld a, 0 << rSC_ON
--	ldh [rSC], a
--	ld a, 1 << rSC_ON
--	ldh [rSC], a
--	ret
-```
-
-Edit [home/text.asm](../blob/master/home/text.asm):
-
-```diff
--Unreferenced_Function1522::
--; TX_CRY
--	push de
--	ld e, [hl]
--	inc hl
--	ld d, [hl]
--	call PlayMonCry
--	pop de
--	pop hl
--	pop bc
--	ret
-```
-
-Finally, edit [home.asm](../blob/master/home.asm):
-
-```diff
--Unreferenced_CheckBPressedDebug::
--; Used in debug ROMs to walk through walls and avoid encounters.
--
--	ld a, [wDebugFlags]
--	bit DEBUG_FIELD_F, a
--	ret z
--
--	ldh a, [hJoyDown]
--	bit B_BUTTON_F, a
--	ret
-
- xor_a::
- 	xor a
- 	ret
-
- xor_a_dec_a::
- 	xor a
- 	dec a
- 	ret
-
--Unreferenced_CheckFieldDebug::
--	push hl
--	ld hl, wDebugFlags
--	bit DEBUG_FIELD_F, [hl]
--	pop hl
--	ret
-```
+- `Unreferenced_Function2816` in [home/map.asm](../blob/master/home/map.asm) (again)
+- `Unreferenced_Function3d9f` in [home/audio.asm](../blob/master/home/audio.asm)
+- `Unreferenced_Function48c` in [home/fade.asm](../blob/master/home/fade.asm)
+- `Unreferenced_Function547` in [home/lcd.asm](../blob/master/home/lcd.asm)
+- `Unreferenced_Function19b8` in [home/map_objects.asm](../blob/master/home/map_objects.asm)
+- `Unreferenced_Function1f9e` in [home/menu.asm](../blob/master/home/menu.asm)
+- `Unreferenced_Function3ed7` and `Unreferenced_Function3efd` in [home/mobile.asm](../blob/master/home/mobile.asm)
+- `Unreferenced_GetNthMove` in [home/mon_data.asm](../blob/master/home/mon_data.asm)
+- `Unreferenced_GetDexNumber` in [home/mon_data_2.asm](../blob/master/home/mon_data_2.asm)
+- `Unreferenced_Function919` in [home/serial.asm](../blob/master/home/serial.asm)
+- `Unreferenced_Function1522` in [home/text.asm](../blob/master/home/text.asm)
+- `Unreferenced_CheckBPressedDebug` and `Unreferenced_CheckFieldDebug` in [home.asm](../blob/master/home.asm)
 
 *Now* we're done! `make` works, and all the maps look the same as before—but now they're capable of looking very different.
 

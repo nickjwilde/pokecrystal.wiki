@@ -51,7 +51,8 @@ Note that the textbox frames aren't present in these graphics. That's because th
 
 ## 2. Update the character set
 
-Edit [charmap.asm](../blob/master/charmap.asm):
+<details>
+<summary>Edit [charmap.asm](../blob/master/charmap.asm): (click to expand)</summary>
 
 ```diff
 -; Actual characters (from gfx/font/font_extra.png)
@@ -171,6 +172,7 @@ Edit [charmap.asm](../blob/master/charmap.asm):
  	charmap ",",         $f4
  	charmap "♀",         $f5
 ```
+</details>
 
 
 ## 3. Load the updated font graphics

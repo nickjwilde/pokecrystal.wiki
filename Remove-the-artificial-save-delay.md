@@ -341,7 +341,11 @@ Making a final edit to `SavedTheGame` achieves this goal:
 +	done
 ```
 
-[sec-1]:
-[sec-1]:
-[sec-1]:
-[sec-1]:
+[sec-1]: #1-understanding-the-saving-process
+[sec-2]: #2-removing-the-slow-text-printing-function
+[sec-3]: #3-renaming-functions
+[sec-4]: #4-removing-delays-in-save-function
+[sec-5]: #5-removing-the-extra-prompt
+[sec-6]: #6-removing-the-delays-on-bills-pc
+[sec-7]: #7-removing-the-remaining-delays
+[sec-8]: #8-adding-a-message-without-delays

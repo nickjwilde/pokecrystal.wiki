@@ -52,6 +52,7 @@ Tutorials may use diff syntax to show edits:
 - [Print text when you lose a trainer battle](Print-text-when-you-lose-a-trainer-battle)
 - [Correct grammar for plural trainers like Twins](Correct-grammar-for-plural-trainers-like-Twins)
 - [Custom order for the Old Pokédex mode](Custom-order-for-the-Old-Pokédex-mode)
+- [Remove the artificial save delay](Remove-the-artificial-save-delay)
 
 **Removing features:**
 
@@ -104,7 +105,6 @@ Tutorials may use diff syntax to show edits:
 - Trainer dialog and music change for their last Pokémon
 - TM/HM item balls say the move name
 - Items that act like overworld moves
-- Remove the artificial save delay
 - Safari Game
 - Ghost and Silph Scope
 - Nuzlocke mode (an in-game enforced [Nuzlocke Challenge](https://bulbapedia.bulbagarden.net/wiki/Nuzlocke_Challenge))

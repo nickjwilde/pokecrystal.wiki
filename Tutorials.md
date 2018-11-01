@@ -94,6 +94,7 @@ Tutorials may use diff syntax to show edits:
 - More daily and weekly events
 - Third trainer card page for Kanto badges
 - Fourth stats page for caught data
+- Gen 3+ experience growth rates ([Fluctuating and Erratic](https://bulbapedia.bulbagarden.net/wiki/Experience))
 - Colored party menu icons (overworld or battle sprite colors)
 - Option to show shiny colors in Pokédex
 - Add 255 moves, not just 254

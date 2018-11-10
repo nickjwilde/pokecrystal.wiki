@@ -12,3 +12,7 @@ FacingStepDown3: ; walking down 2
 	db  8,  8, RELATIVE_ATTRIBUTES | X_FLIP, $82
 	db  8,  0, RELATIVE_ATTRIBUTES | X_FLIP, $83
 ```
+
+- ToDo: 
+- The bike sprite could do without this effect so it moves side to side as usual
+- The player sprite in the naming screen and the pokegear map are unaffected by this

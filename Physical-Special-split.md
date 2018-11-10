@@ -441,6 +441,18 @@ Edit [engine/pokemon/mon_menu.asm](../blob/master/engine/pokemon/mon_menu.asm) (
 +	db "│        └@"
 ```
 
+```diff
+.moving_move
+	ld a, " "
+	hlcoord 1, 11
+-	ld bc, 5
++	ld bc, 8
+	call ByteFill
+	hlcoord 1, 12
+	lb bc, 5, SCREEN_WIDTH - 2
+	call ClearBox
+```
+
 Again, instead of printing "TYPE/" in the move property box, we print the move's category. There's no room for the "/" after the category, so here it goes before the type.
 
 Now we're done!

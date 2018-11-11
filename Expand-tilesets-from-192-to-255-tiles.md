@@ -570,7 +570,7 @@ Edit [engine/pokemon/correct_nick_errors.asm](../blob/master/engine/pokemon/corr
  ; table defining which characters are actually text commands
  ; format:
  	;      ≥           <
- 	db TX_START,   TX_BOX    + 1
+ 	db "<NULL>",   "ガ"
  	db "<PLAY_G>", "<JP_18>" + 1
  	db "<NI>",     "<NO>"    + 1
  	db "<ROUTE>",  "<GREEN>" + 1

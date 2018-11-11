@@ -293,15 +293,15 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 +	step_end
 +
 +AskRockClimbText:
-+	text_jump _AskRockClimbText
++	text_far _AskRockClimbText
 +	db "@"
 +
 +UsedRockClimbText:
-+	text_jump _UsedRockClimbText
++	text_far _UsedRockClimbText
 +	db "@"
 +
 +CantRockClimbText:
-+	text_jump _CantRockClimbText
++	text_far _CantRockClimbText
 +	db "@"
 ```
 

@@ -224,31 +224,31 @@ Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
  ...
 +
 +Text_ShadyShop_Intro:
-+	text_jump ShadyShop_IntroText
++	text_far ShadyShop_IntroText
 +	db "@"
 +
 +Text_ShadyShop_ComeAgain:
-+	text_jump ShadyShop_ComeAgainText
++	text_far ShadyShop_ComeAgainText
 +	db "@"
 +
 +Text_ShadyShop_HowMany:
-+	text_jump ShadyShop_HowManyText
++	text_far ShadyShop_HowManyText
 +	db "@"
 +
 +Text_ShadyShop_CostsThisMuch:
-+	text_jump ShadyShop_CostsThisMuchText
++	text_far ShadyShop_CostsThisMuchText
 +	db "@"
 +
 +Text_ShadyShop_InsufficientFunds:
-+	text_jump ShadyShop_InsufficientFundsText
++	text_far ShadyShop_InsufficientFundsText
 +	db "@"
 +
 +Text_ShadyShop_BagFull:
-+	text_jump ShadyShop_BagFullText
++	text_far ShadyShop_BagFullText
 +	db "@"
 +
 +Text_ShadyShop_HereYouGo:
-+	text_jump ShadyShop_HereYouGoText
++	text_far ShadyShop_HereYouGoText
 +	db "@"
 ```
 

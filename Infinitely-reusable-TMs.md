@@ -178,7 +178,7 @@ Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
 +	ret
 +
 +.AlreadyHaveTMText:
-+	text_jump AlreadyHaveTMText
++	text_far AlreadyHaveTMText
 +	db "@"
 ```
 

@@ -99,6 +99,7 @@ Tutorials may use diff syntax to show edits:
 - Option to show shiny colors in Pokédex
 - Add 255 moves, not just 254
 - Automatic rain/sun/sandstorm on certain maps
+- SGB-style colors for overworld maps and sprites
 - Implement dynamic overhead+underfoot bridges
 - Sideways stairs, with step types for diagonal movement and collisions to trigger it
 - Pan the camera for cutscenes by making the player invisible

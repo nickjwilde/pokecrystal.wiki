@@ -47,7 +47,7 @@ Edit [data/text/battle.asm](../blob/master/data/text/battle.asm):
  	text "<ENEMY>"
  	line "is about to use"
  	cont "@"
- 	text_from_ram wEnemyMonNick
+ 	text_ram wEnemyMonNick
  	text "."
 
  	para "Will <PLAYER>"
@@ -58,7 +58,7 @@ Edit [data/text/battle.asm](../blob/master/data/text/battle.asm):
 +	text "<ENEMY>"
 +	line "are about to use"
 +	cont "@"
-+	text_from_ram wEnemyMonNick
++	text_ram wEnemyMonNick
 +	text "."
 +
 +	para "Will <PLAYER>"

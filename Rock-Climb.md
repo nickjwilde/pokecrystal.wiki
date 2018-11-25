@@ -123,7 +123,7 @@ Edit [data/text/common_2.asm](../blob/master/data/text/common_2.asm):
 +	done
 +
 +_UsedRockClimbText::
-+	text_from_ram wStringBuffer2
++	text_ram wStringBuffer2
 +	text " used"
 +	line "ROCK CLIMB!"
 +	prompt

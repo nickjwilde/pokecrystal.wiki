@@ -176,7 +176,7 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 +	jumptext TheGroundShookText
 +
 +UsedEarthquakeText:
-+	text_from_ram wStringBuffer3
++	text_ram wStringBuffer3
 +	text " used"
 +	line "EARTHQUAKE!"
 +	done

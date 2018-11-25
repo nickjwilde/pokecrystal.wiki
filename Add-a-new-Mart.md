@@ -278,7 +278,7 @@ And edit [data/text/common_3.asm](../blob/master/data/text/common_3.asm):
 +ShadyShop_CostsThisMuchText::
 +	text "That'll cost ya"
 +	line "¥@"
-+	deciram hMoneyTemp, 3, 6
++	text_decimal hMoneyTemp, 3, 6
 +	text ". 'Kay?"
 +	done
 +

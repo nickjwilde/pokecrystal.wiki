@@ -47,7 +47,7 @@ _UsedInsteadText::
 	text_end
 
 _MoveNameText::
-	text_from_ram wStringBuffer2
+	text_ram wStringBuffer2
 -	text_end
 -
 -	text_end ; unused
@@ -82,7 +82,7 @@ Edit [engine/battle/used_move_text.asm](../blob/master/engine/battle/used_move_t
  UsedMoveText:
  ; this is a stream of text and asm from 105db9 to 105ef6
  	text_far _ActorNameText
- 	start_asm
+ 	text_asm
  	ldh a, [hBattleTurn]
  	and a
  	jr nz, .start
@@ -140,14 +140,14 @@ Edit [engine/battle/used_move_text.asm](../blob/master/engine/battle/used_move_t
 
 -UsedMove1Text:
 -	text_far _UsedMove1Text
--	start_asm
+-	text_asm
 -	jr UsedMoveText_CheckObedience
 -
 -UsedMove2Text:
 -	text_far _UsedMove2Text
 +UsedMoveInsteadText:
 +	text_far _UsedMoveText
-	start_asm
+	text_asm
 -UsedMoveText_CheckObedience:
  ; check obedience
  	ld a, [wAlreadyDisobeyed]
@@ -159,63 +159,19 @@ Edit [engine/battle/used_move_text.asm](../blob/master/engine/battle/used_move_t
  
  .UsedInsteadText:
  	text_far _UsedInsteadText
- 	start_asm
+ 	text_asm
  .GetMoveNameText:
  	ld hl, MoveNameText
  	ret
  
  MoveNameText:
  	text_far _MoveNameText
--	start_asm
++	text_end
+-	text_asm
 -; get start address
 -	ld hl, .endusedmovetexts
 -
--; get move id
--	ld a, [wMoveGrammar]
--
--; 2-byte pointer
--	add a
--
--; seek
--	push bc
--	ld b, $0
--	ld c, a
--	add hl, bc
--	pop bc
--
--; get pointer to usedmovetext ender
--	ld a, [hli]
--	ld h, [hl]
--	ld l, a
--	ret
--
--.endusedmovetexts
--; entries correspond to MoveGrammar sets
--	dw EndUsedMove1Text
--	dw EndUsedMove2Text
--	dw EndUsedMove3Text
--	dw EndUsedMove4Text
--	dw EndUsedMove5Text
--
--EndUsedMove1Text:
--	text_far _EndUsedMove1Text
--	text_end
--
--EndUsedMove2Text:
--	text_far _EndUsedMove2Text
--	text_end
--
--EndUsedMove3Text:
--	text_far _EndUsedMove3Text
--	text_end
--
--EndUsedMove4Text:
--	text_far _EndUsedMove4Text
--	text_end
--
--EndUsedMove5Text:
--	text_far _EndUsedMove5Text
-	text_end
+-	...
 -
 -GetMoveGrammar:
 -	...

@@ -27,24 +27,30 @@ Edit [data/text/common_2.asm](../blob/master/data/text/common_2.asm):
 
 ```diff
  _ActorNameText::
- 	text "<USER>@@"
+ 	text "<USER>@"
+ 	text_end
 
 -_UsedMove1Text::
 +_UsedMoveText::
  	text_start
- 	line "used @@"
+ 	line "used @"
+ 	text_end
 -
 -_UsedMove2Text::
 -	text_start
--	line "used @@"
+-	line "used @"
+-	text_end
 
 _UsedInsteadText::
 	text "instead,"
-	cont "@@"
+	cont "@"
+	text_end
 
 _MoveNameText::
 	text_from_ram wStringBuffer2
--	db "@@"
+-	text_end
+-
+-	text_end ; unused
 -
 -_EndUsedMove1Text::
 -	text "!"
@@ -193,59 +199,32 @@ Edit [engine/battle/used_move_text.asm](../blob/master/engine/battle/used_move_t
 -
 -EndUsedMove1Text:
 -	text_far _EndUsedMove1Text
--	db "@"
+-	text_end
+-
 -EndUsedMove2Text:
 -	text_far _EndUsedMove2Text
--	db "@"
+-	text_end
+-
 -EndUsedMove3Text:
 -	text_far _EndUsedMove3Text
--	db "@"
+-	text_end
+-
 -EndUsedMove4Text:
 -	text_far _EndUsedMove4Text
--	db "@"
+-	text_end
+-
 -EndUsedMove5Text:
 -	text_far _EndUsedMove5Text
-	db "@"
+	text_end
 -
 -GetMoveGrammar:
--; store move grammar type in wMoveGrammar
--
--	push bc
--; wMoveGrammar contains move id
--	ld a, [wMoveGrammar]
--	ld c, a ; move id
--	ld b, 0 ; grammar index
--
--; read grammar table
--	ld hl, MoveGrammar
--.loop
--	ld a, [hli]
--; end of table?
--	cp -1
--	jr z, .end
--; match?
--	cp c
--	jr z, .end
--; advance grammar type at 0
--	and a
--	jr nz, .loop
--; next grammar type
--	inc b
--	jr .loop
--
--.end
--; wMoveGrammar now contains move grammar
--	ld a, b
--	ld [wMoveGrammar], a
--
--; we're done
--	pop bc
+-	...
 -	ret
 -
 -INCLUDE "data/moves/grammar.asm"
 ```
 
-(If you're using an older version of pokecrystal that has `wd265` instead of `wMoveGrammar`, you don't need to replace `wd265` with `wTempByteValue`, but do need to make the other changes.)
+(If you're using an older version of pokecrystal that has `wd265` instead of `wMoveGrammar`, you don't need to replace `wd265` with `wTempByteValue`, but do need to make the other changes. Older versions also use `db "@"` instead of `text_end`.)
 
 Now moves will still print correctly, but without wasting time and space on using certain grammar.
 

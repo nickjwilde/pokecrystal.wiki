@@ -294,15 +294,15 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 +
 +AskRockClimbText:
 +	text_far _AskRockClimbText
-+	db "@"
++	text_end
 +
 +UsedRockClimbText:
 +	text_far _UsedRockClimbText
-+	db "@"
++	text_end
 +
 +CantRockClimbText:
 +	text_far _CantRockClimbText
-+	db "@"
++	text_end
 ```
 
 You can study how this routine works; it's similar to other field moves. Just like in HG/SS, you need the Earth Badge to use it. (If you don't want that, remove the two checks for `ENGINE_EARTHBADGE`.) When you're facing up or down toward a rocky wall, you can climb it. Just like waterfalls, you'll continue moving until you reach a different type of tile.

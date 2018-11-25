@@ -179,7 +179,7 @@ Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
 +
 +.AlreadyHaveTMText:
 +	text_far AlreadyHaveTMText
-+	db "@"
++	text_end
 ```
 
 And edit [data/text/common_3.asm](../blob/master/data/text/common_3.asm):

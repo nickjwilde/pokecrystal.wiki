@@ -73,10 +73,6 @@ Tutorials may use diff syntax to show edits:
 - [Dive](Dive)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 
-**Code cleanup and refactoring:**
-
-- [Convert old collision.bin to new collision.asm files](Convert-old-collision.bin-to-new-collision.asm-files)
-
 **To do:** *(feel free to contribute one of these!)*
 
 - Decoration for your room

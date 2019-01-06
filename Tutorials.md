@@ -98,6 +98,7 @@ Tutorials may use diff syntax to show edits:
 - Implement dynamic overhead+underfoot bridges
 - Sideways stairs, with step types for diagonal movement and collisions to trigger it
 - Pan the camera for cutscenes by making the player invisible
+- Short beeping for low HP
 - Gain experience from catching Pokémon
 - Trainer dialog and music change for their last Pokémon
 - TM/HM item balls say the move name

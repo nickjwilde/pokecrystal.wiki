@@ -332,7 +332,7 @@ Edit [engine/pokemon/correct_party_errors.asm](../blob/master/engine/pokemon/cor
  	...
 ```
 
-And edit [engine/mobile/mobile_5c.asm](../blob/master/engine/mobile/mobile_5c.asm):
+And edit [mobile/mobile_5c.asm](../blob/master/mobile/mobile_5c.asm):
 
 ```diff
  CheckBTMonMovesForErrors:

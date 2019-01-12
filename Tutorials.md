@@ -14,7 +14,7 @@ Tutorials may use diff syntax to show edits:
 - [Pokémon species (up to 253)](Add-a-new-Pokémon)
 - [Trainer class](Add-a-new-trainer-class)
 - [Type (Fairy)](Add-a-new-type)
-- [Move (up to 254)](Add-a-new-move)
+- [Move (up to 255)](Add-a-new-move)
 - [Move effect](Add-a-new-move-effect)
 - [Field move effect](Add-a-new-field-move-effect)
 - [Item (up to 254, with various effects)](Add-a-new-item)
@@ -92,7 +92,6 @@ Tutorials may use diff syntax to show edits:
 - Gen 3+ experience growth rates ([Fluctuating and Erratic](https://bulbapedia.bulbagarden.net/wiki/Experience))
 - Colored party menu icons (overworld or battle sprite colors)
 - Option to show shiny colors in Pokédex
-- Add 255 moves, not just 254
 - Automatic rain/sun/sandstorm on certain maps
 - SGB-style colors for overworld maps and sprites
 - Implement dynamic overhead+underfoot bridges

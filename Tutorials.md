@@ -65,6 +65,7 @@ Tutorials may use diff syntax to show edits:
 - [Physical/Special split](Physical-Special-split)
 - [Replace stat experience with EVs](Replace-stat-experience-with-EVs)
 - [Don't gain experience at level 100](Don't-gain-experience-at-level-100)
+- [Erratic and Fluctuating experience growth rates](Erratic-and-Fluctuating-experience-growth-rates)
 - [Infinitely reusable TMs](Infinitely-reusable-TMs)
 - [Automatically reuse Repel](Automatically-reuse-Repel)
 - [Evolution moves](Evolution-moves)
@@ -89,7 +90,6 @@ Tutorials may use diff syntax to show edits:
 - More daily and weekly events
 - Third trainer card page for Kanto badges
 - Fourth stats page for caught data
-- Gen 3+ experience growth rates ([Fluctuating and Erratic](https://bulbapedia.bulbagarden.net/wiki/Experience))
 - Colored party menu icons (overworld or battle sprite colors)
 - Option to show shiny colors in Pokédex
 - Automatic rain/sun/sandstorm on certain maps

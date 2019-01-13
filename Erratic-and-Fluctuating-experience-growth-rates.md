@@ -293,14 +293,14 @@ Edit [engine/pokemon/experience.asm](../blob/master/engine/pokemon/experience.as
 +	add hl, bc
 +	add hl, bc
 +	add hl, bc
-+	ld bc, hProduct
 +	xor a
-+rept 3
-+	ld [bc], a
-+	inc bc
++	ldh [hProduct + 0], a
 +	ld a, [hli]
-+endr
-+	ld [bc], a
++	ldh [hProduct + 1], a
++	ld a, [hli]
++	ldh [hProduct + 2], a
++	ld a, [hli]
++	ldh [hProduct + 3], a
 +	ret
 
  INCLUDE "data/growth_rates.asm"

@@ -60,7 +60,7 @@ Tutorials may use diff syntax to show edits:
 - [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
 - [Remove the redundant move grammar table](Remove-the-redundant-move-grammar-table)
 
-**Features from later generations:**
+**Features from different generations:**
 
 - [Physical/Special split](Physical-Special-split)
 - [Replace stat experience with EVs](Replace-stat-experience-with-EVs)
@@ -73,6 +73,7 @@ Tutorials may use diff syntax to show edits:
 - [Rock Climb](Rock-Climb)
 - [Dive](Dive)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
+- [Use G/S SGB palettes for maps](Use-GS-SGB-palettes-for-maps)
 
 **To do:** *(feel free to contribute one of these!)*
 
@@ -93,7 +94,6 @@ Tutorials may use diff syntax to show edits:
 - Colored party menu icons (overworld or battle sprite colors)
 - Option to show shiny colors in Pokédex
 - Automatic rain/sun/sandstorm on certain maps
-- SGB-style colors for overworld maps and sprites
 - Implement dynamic overhead+underfoot bridges
 - Sideways stairs, with step types for diagonal movement and collisions to trigger it
 - Pan the camera for cutscenes by making the player invisible

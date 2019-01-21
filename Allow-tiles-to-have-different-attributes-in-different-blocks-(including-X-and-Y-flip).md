@@ -526,11 +526,11 @@ Anyway, `LoadMapPart` calls `LoadMetatiles` to load certain data from the \*_met
  	add hl, hl
  	add hl, hl
 -	ld a, [wTilesetBlocksAddress]
--	ld a, [wTilesetDataAddress]
++	ld a, [wTilesetDataAddress]
  	add l
  	ld l, a
 -	ld a, [wTilesetBlocksAddress + 1]
--	ld a, [wTilesetDataAddress + 1]
++	ld a, [wTilesetDataAddress + 1]
  	adc h
  	ld h, a
 +

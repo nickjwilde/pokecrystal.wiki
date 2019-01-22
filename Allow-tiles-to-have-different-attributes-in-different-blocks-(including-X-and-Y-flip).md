@@ -133,8 +133,7 @@ for palette_map_name in palette_map_names:
 	print('... and modify', metatiles_name.split('/')[-1], '!')
 
 	with open(metatiles_name, 'wb') as metatiles:
-		for t in metatile_bytes:
-			metatiles.write(t & 0x7f)
+		metatiles.write(bytes(t & 0x7f for t in metatile_bytes))
 ```
 
 Then run `python3 palmap2attr.py`, just like running `make`. It should output:

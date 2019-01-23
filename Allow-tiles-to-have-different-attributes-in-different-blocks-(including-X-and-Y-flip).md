@@ -50,7 +50,7 @@ For example, the attribute byte $A9 = $80 + $20 + $08 + $01. It has the priority
 
 Let's take a closer look at the tile bank bit. We can understand it better by looking at [BGB](http://bgb.bircd.org/)'s VRAM viewer:
 
-![VRAM](screenshots/192-tiles-vram.png)
+![VRAM](screenshots/255-tiles-vram.png)
 
 VRAM is divided into six areas, each 128 tiles large. The top and middle four can be used by sprites, and the bottom and middle four can be used by background tiles.
 

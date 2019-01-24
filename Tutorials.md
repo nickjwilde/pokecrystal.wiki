@@ -72,6 +72,7 @@ Tutorials may use diff syntax to show edits:
 - [Running Shoes](Running-Shoes)
 - [Rock Climb](Rock-Climb)
 - [Dive](Dive)
+- [Automatic battle weather on certain maps](Automatic-battle-weather-on-certain-maps)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 - [Use G/S SGB palettes for maps](Use-GS-SGB-palettes-for-maps)
 
@@ -93,7 +94,6 @@ Tutorials may use diff syntax to show edits:
 - Fourth stats page for caught data
 - Colored party menu icons (overworld or battle sprite colors)
 - Option to show shiny colors in Pokédex
-- Automatic rain/sun/sandstorm on certain maps
 - Implement dynamic overhead+underfoot bridges
 - Sideways stairs, with step types for diagonal movement and collisions to trigger it
 - Pan the camera for cutscenes by making the player invisible

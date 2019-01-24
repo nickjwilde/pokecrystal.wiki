@@ -66,6 +66,7 @@ Tutorials may use diff syntax to show edits:
 - [Replace stat experience with EVs](Replace-stat-experience-with-EVs)
 - [Don't gain experience at level 100](Don't-gain-experience-at-level-100)
 - [Erratic and Fluctuating experience growth rates](Erratic-and-Fluctuating-experience-growth-rates)
+- [Show move names when you receive a TM or HM](Show-move-names-when-you-receive-a-TM-or-HM)
 - [Infinitely reusable TMs](Infinitely-reusable-TMs)
 - [Automatically reuse Repel](Automatically-reuse-Repel)
 - [Evolution moves](Evolution-moves)
@@ -100,7 +101,6 @@ Tutorials may use diff syntax to show edits:
 - Short beeping for low HP
 - Gain experience from catching Pokémon
 - Trainer dialog and music change for their last Pokémon
-- TM/HM item balls say the move name
 - Items that act like overworld moves
 - Safari Game
 - Ghost and Silph Scope

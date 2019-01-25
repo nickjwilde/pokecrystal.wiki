@@ -57,7 +57,7 @@ Edit [engine/overworld/scripting.asm](../blob/master/engine/overworld/scripting.
  	call Script_giveitem
  	call CurItemName
  	ld de, wStringBuffer1
- 	ld a, MEM_BUFFER_0
+ 	ld a, MEM_BUFFER_1
  	call CopyConvertedText
 +	ld de, wStringBuffer4 + STRLEN("TM##")
 +	call AppendTMHMMoveName
@@ -90,7 +90,7 @@ Edit [engine/overworld/scripting.asm](../blob/master/engine/overworld/scripting.
  	ld [wScriptVar], a
  	call CurItemName
  	ld de, wStringBuffer1
- 	ld a, MEM_BUFFER_0
+ 	ld a, MEM_BUFFER_1
  	call CopyConvertedText
 +	ld de, wStringBuffer4 + STRLEN("TM##")
 +	call AppendTMHMMoveName

@@ -24,7 +24,7 @@ Edit [audio/engine.asm](../blob/master/audio/engine.asm):
 +	cp $ff
 +	ret z
 
--	; Don't do anything if SFX is being played
+ 	; Don't do anything if SFX is being played
 -	and $ff ^ (1 << DANGER_ON_F)
  	ld d, a
  	call _CheckSFX

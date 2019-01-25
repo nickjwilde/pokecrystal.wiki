@@ -3,6 +3,7 @@ Welcome to the pokecrystal wiki!
 ## Pages
 
 - **[Code cleanup](Code-cleanup):** Guidelines for what needs doing if you're helping to refactor the pokecrystal code.
+- **[Code documentation](../tree/master/docs):** Most of the documentation of the code itself is kept in the repository.
 - **[Tutorials](Tutorials):** Lots of how-to guides for making custom games: change the GSC content, port features from newer generations, and overcome some limitations of the pokecrystal engine.
 - **[Hard-coded logic](Hard-coded-logic):** Things you'll want to know for making a game that aren't abstracted out into data tables.
 - **[Game Freak devs](Game-Freak-devs):** Trivia about the GSC development process.

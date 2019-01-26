@@ -4,7 +4,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 ## Contents
 
 - [How to change shiny odds](#how-to-change-shiny-odds)
-- [How to stop the white hue of the outdoor blue palette from animating](#how-to-stop-the-white-hue-of-the-outdoor-blue-palette-from-animating)
+- [How to stop the white hue of the blue palette from animating](#how-to-stop-the-white-hue-of-the-blue-palette-from-animating)
 - [Lowercasing Pokémon names cuts off their first letter](#lowercasing-pokémon-names-cuts-off-their-first-letter)
 
 

@@ -1,7 +1,7 @@
 # Tips, Hints, and Common Pitfalls
 
 ## Table of Contents
-* [Pokémon Name Errors After Changing to Lowercase](https://github.com/pret/pokecrystal/wiki/#pok%C3%A9mon-name-errors-after-changing-to-lowercase)
+* [Pokémon Name Errors After Changing to Lowercase](https://github.com/pret/pokecrystal/wiki/Tips,-Hints,-and-Common-Pitfalls#pok%C3%A9mon-name-errors-after-changing-to-lowercase)
 
 ### Pokémon Name Errors After Changing to Lowercase
 

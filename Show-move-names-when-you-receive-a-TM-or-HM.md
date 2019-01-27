@@ -185,3 +185,5 @@ And edit [maps/DragonsDenB1F.asm](../blob/master/maps/DragonsDenB1F.asm):
 Now we'll see the move name along with the TM/HM number when it's first acquired.
 
 ![Screenshot](screenshots/tm-move-names.png)
+
+TODO: Show move names when buying TMs.

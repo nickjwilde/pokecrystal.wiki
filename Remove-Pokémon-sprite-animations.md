@@ -208,8 +208,8 @@ Edit [engine/gfx/trademon_frontpic.asm](../blob/master/engine/gfx/trademon_front
 -	ld d, $0
 -	ld e, ANIM_MON_TRADE
 -	predef AnimateFrontpic
-+	call PlayMonCry
- 	ret
+-	ret
++	jp PlayMonCry
 ```
 
 Edit [engine/movie/evolution_animation.asm](../blob/master/engine/movie/evolution_animation.asm):
@@ -382,8 +382,8 @@ Edit [mobile/mobile_42.asm](../blob/master/mobile/mobile_42.asm):
 -	ld d, $0
 -	ld e, ANIM_MON_TRADE
 -	predef AnimateFrontpic
-+	call PlayMonCry
- 	ret
+-	ret
++	jp PlayMonCry
 
  Function108229:
  	ld [wCurPartySpecies], a

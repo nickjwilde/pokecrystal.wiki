@@ -6,7 +6,7 @@ This page is for pointing out unused data or routines that were left over in the
 - [NPC sprites](#npc-sprites)
 - [Pink overworld sprite color](#pink-overworld-sprite-color)
 - [Map environment for outdoor dungeons](#map-environment-for-outdoor-dungeons)
-- [Tile collision behavior](#tile-collision-behavior)
+- [Tile collision behavior (including water currents)](#tile-collision-behavior-including-water-currents)
 - [Held item effects to prevent status conditions](#held-item-effects-to-prevent-status-conditions)
 - [Experience growth rates](#experience-growth-rates)
 - [NPCs that trade for a male Pokémon](#npcs-that-trade-for-a-male-pokémon)
@@ -38,7 +38,7 @@ From [constants/map_data_constants.asm](../blob/master/constants/map_data_consta
 Use it in [data/maps/maps.asm](../blob/master/data/maps/maps.asm).
 
 
-## Tile collision behavior
+## Tile collision behavior (including water currents)
 
 From [constants/collision_constants.asm](../blob/master/constants/collision_constants.asm):
 

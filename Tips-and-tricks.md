@@ -91,7 +91,7 @@ If you simply lowercase all the names in [data/pokemon/names.asm](../blob/master
 
 When NPCs walk up or down, they flip horizontally every other frame to create the alternating left-right step animation. But for NPCs with asymmetrical faces, this can look awkward when they walk down.
 
-To disable this flipping for all overworld sprites, edit [data\sprites\facings.asm](../blob/master/data/sprites/facings.asm):
+To disable this flipping for all overworld sprites, edit [data/sprites/facings.asm](../blob/master/data/sprites/facings.asm):
 
 ```diff
  FacingStepDown3: ; walking down 2

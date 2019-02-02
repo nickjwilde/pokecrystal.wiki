@@ -1,5 +1,7 @@
 This page is for pointing out unused data or routines that were left over in the pokecrystal ROM.
 
+([The Cutting Room Floor (TCRF)](https://tcrf.net/Pok%C3%A9mon_Crystal) has documented a lot more unused content, but some of it is incomplete leftovers: for example, the maps in [maps/unused/](../tree/master/maps/unused/), or text for unimplemented events like [data/text/unused_sweet_honey.asm](../blob/master/data/text/unused_sweet_honey.asm).)
+
 
 ## Contents
 

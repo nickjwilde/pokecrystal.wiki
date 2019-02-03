@@ -1,4 +1,4 @@
-In Gen 1 and 2, if you lost a battle you would simply lose half of your money. Starting in Gen 3, you lose an amount proportional to how many badges you have and the maximul level of your party Pokémon. This tutorial ports that feature to pokecrystal.
+In RBY, GSC, and RSE, if you lost a battle you would simply lose half of your money. Starting in FRLG, you lose an amount proportional to how many badges you have and the maximum level of your party Pokémon. This tutorial ports that feature to pokecrystal.
 
 (The code for this feature was adapted from [Twitch Plays Pokémon: Anniversary Crystal](https://github.com/TwitchPlaysPokemon/tppcrystal251pub/).)
 

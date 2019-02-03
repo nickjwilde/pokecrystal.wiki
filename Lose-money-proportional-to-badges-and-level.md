@@ -3,7 +3,11 @@ In Gen 1 and 2, if you lost a battle you would simply lose half of your money. S
 (The code for this feature was adapted from [Twitch Plays Pokémon: Anniversary Crystal](https://github.com/TwitchPlaysPokemon/tppcrystal251pub/).)
 
 
-## TOC
+## Contents
+
+1. [Prepare to print how much money you lost in wild and trainer battles](#1-prepare-to-print-how-much-money-you-lost-in-wild-and-trainer-battles)
+2. [Save whether the battle was with a trainer or a wild Pokémon](#2-save-whether-the-battle-was-with-a-trainer-or-a-wild-pokémon)
+3. [Implement the Gen 3+ money loss formula](#3-implement-the-gen-3-money-loss-formula)
 
 
 ## 1. Prepare to print how much money you lost in wild and trainer battles

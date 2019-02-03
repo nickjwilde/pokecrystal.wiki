@@ -89,6 +89,7 @@ Tutorials may use diff syntax to show edits:
 - [Don't gain experience at level 100](Don't-gain-experience-at-level-100)
 - [Erratic and Fluctuating experience growth rates](Erratic-and-Fluctuating-experience-growth-rates)
 - [Lose money proportional to badges and level](Lose-money-proportional-to-badges-and-level)
+- [Survive poisoning with 1 HP](Survive-poisoning-with-1-HP)
 - [Show move names when you receive a TM or HM](Show-move-names-when-you-receive-a-TM-or-HM)
 - [Infinitely reusable TMs](Infinitely-reusable-TMs)
 - [Automatically reuse Repel](Automatically-reuse-Repel)
@@ -129,7 +130,6 @@ Feel free to contribute one of these!
 - Items that act like overworld moves
 - Safari Game
 - Ghost and Silph Scope
-- Cure poison when it reaches 1 HP outside a battle
 - Bill calls to switch boxes when one is full
 - Show quantity already in Pack in Marts
 - Instant text option

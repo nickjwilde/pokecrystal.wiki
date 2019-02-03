@@ -88,6 +88,7 @@ Tutorials may use diff syntax to show edits:
 - [Replace stat experience with EVs](Replace-stat-experience-with-EVs)
 - [Don't gain experience at level 100](Don't-gain-experience-at-level-100)
 - [Erratic and Fluctuating experience growth rates](Erratic-and-Fluctuating-experience-growth-rates)
+- [Lose money proportional to badges and level](Lose-money-proportional-to-badges-and-level)
 - [Show move names when you receive a TM or HM](Show-move-names-when-you-receive-a-TM-or-HM)
 - [Infinitely reusable TMs](Infinitely-reusable-TMs)
 - [Automatically reuse Repel](Automatically-reuse-Repel)
@@ -128,7 +129,6 @@ Feel free to contribute one of these!
 - Items that act like overworld moves
 - Safari Game
 - Ghost and Silph Scope
-- Money loss formula from Gen V
 - Cure poison when it reaches 1 HP outside a battle
 - Bill calls to switch boxes when one is full
 - Show quantity already in Pack in Marts

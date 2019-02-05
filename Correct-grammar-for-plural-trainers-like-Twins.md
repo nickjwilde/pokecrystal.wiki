@@ -124,12 +124,16 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
 ```diff
  BattleStartMessage:
  	...
+	farcall Battle_GetTrainerName
 
 +	ld hl, WantToBattlePluralText
 +	call IsPluralTrainer
 +	jr z, .PlaceBattleStartText
  	ld hl, WantsToBattleText
  	jr .PlaceBattleStartText
+
+ .wild
+ 	...
 ```
 
 
@@ -140,6 +144,7 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
 ```diff
  WinTrainerBattle:
  	...
+ 	callfar Battle_GetTrainerName
 +	ld hl, BattleText_PluralEnemyWereDefeated
 +	call IsPluralTrainer
 +	jr z, .got_defeat_phrase
@@ -155,7 +160,9 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
 
 ```diff
  OfferSwitch:
- 	...
+ 	ld a, [wCurPartyMon]
+ 	push af
+ 	callfar Battle_GetTrainerName
 +	ld hl, BattleText_PluralEnemyAreAboutToUseWillPlayerChangeMon
 +	call IsPluralTrainer
 +	jr z, .got_switch_phrase

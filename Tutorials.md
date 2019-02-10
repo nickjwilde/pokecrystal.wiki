@@ -134,4 +134,3 @@ Feel free to contribute one of these!
 - Show quantity already in Pack in Marts
 - Instant text option
 - Nuzlocke mode (an in-game enforced [Nuzlocke Challenge](https://bulbapedia.bulbagarden.net/wiki/Nuzlocke_Challenge))
-- Pan the camera for cutscenes by making the player invisible

@@ -297,7 +297,7 @@ Pretty self-explanatory.
 
 If TMs are untossable and infinite-use, it's wasteful to have multiple ways of getting the same TM.
 
-Ten TMs can be acquired more than once in Pokémon Crystal:
+Eleven TMs can be acquired more than once in Pokémon Crystal:
 
 - TM02 Headbutt: Ilex Forest (gift); Goldenrod Dept. Store (¥2000 after receiving the gift)
 - TM08 Rock Smash: Route 36 (gift); Goldenrod Dept. Store (¥2000 after receiving the gift)
@@ -307,10 +307,29 @@ Ten TMs can be acquired more than once in Pokémon Crystal:
 - TM18 Rain Dance: Slowpoke Well (item ball); Celadon Dept. Store (¥2000)
 - TM21 Frustration: Goldenrod Dept. Store (weekly gift)
 - TM27 Return: Goldenrod Dept. Store (weekly gift)
+- TM29 Psychic: Mr Psychic (gift); Celadon Game Corner Prize (3500 coins)
 - TM37 Sandstorm: Route 27 (gift); Celadon Dept. Store (¥2000)
 - TM47 Steel Wing: Route 28 (gift); Rock Tunnel (item ball)
 
-First, edit [maps/DarkCaveBlackthornEntrance.asm](../blob/master/maps/DarkCaveBlackthornEntrance.asm):
+First, edit [maps/MrPsychicsHouse.asm](..blobs/master/maps/MrPsychicsHouse.asm):
+
+```diff
+MrPsychic:
+	faceplayer
+	opentext
+-	checkevent EVENT_GOT_TM29_PSYCHIC
++	checkitem TM_PSYCHIC_M
+	iftrue .AlreadyGotItem
+	writetext MrPsychicText1
+	buttonsound
+	verbosegiveitem TM_PSYCHIC_M
+	iffalse .Done
+-	setevent EVENT_GOT_TM29_PSYCHIC
+```
+
+This change just makes the check an item check instead of event check so that if TM29 has been purchased from the Celadon Game Corner Mr. Psychic doesn't give the player another one.
+
+Now edit [maps/DarkCaveBlackthornEntrance.asm](../blob/master/maps/DarkCaveBlackthornEntrance.asm):
 
 ```diff
  DarkCaveBlackthornEntranceTMSnore:

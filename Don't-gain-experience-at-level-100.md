@@ -30,17 +30,17 @@ Anyway, just edit one file, [engine/battle/core.asm](../blob/master/engine/battl
  
  	...
 
- .skip
+ .stat_exp_awarded
  	inc de
  	inc de
  	dec c
- 	jr nz, .loop1
+ 	jr nz, .stat_exp_loop
 +	pop bc
 +	ld hl, MON_LEVEL
 +	add hl, bc
 +	ld a, [hl]
 +	cp MAX_LEVEL
-+	jp nc, .skip_stats
++	jp nc, .next_mon
 +	push bc
  	xor a
  	ldh [hMultiplicand + 0], a
@@ -57,7 +57,7 @@ Anyway, just edit one file, [engine/battle/core.asm](../blob/master/engine/battl
 
  	...
 
- .skip_stats
+ .next_mon
  	ld a, [wPartyCount]
  	ld b, a
  	ld a, [wCurPartyMon]

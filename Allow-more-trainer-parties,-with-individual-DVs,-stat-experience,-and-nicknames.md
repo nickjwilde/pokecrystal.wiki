@@ -1324,3 +1324,7 @@ Anyway, we're done now. Just like [step 1](#1-refactor-trainer-types-to-use-bit-
 ## 6. Add a trainer type flag for variable parties
 
 [TODO](https://hax.iimarckus.org/topic/7137/)
+
+## 7. Change the Stat Exp code to EVs for those who've done [this](https://github.com/pret/pokecrystal/wiki/Replace-stat-experience-with-EVs) tutorial.
+
+TODO

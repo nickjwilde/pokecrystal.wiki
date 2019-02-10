@@ -27,6 +27,8 @@ edit constants/collision_constants.asm
  HI_NYBBLE_UNUSED_C0  EQU $c0
 +HI_NYBBLE_DIAGONAL_STAIRS EQU $d0
 ```
+the collision constants will let us apply the diagonal step to the player once it is programmed
+
 edit constants/map_object_constants.asm
 ```diff
 ; StepTypesJumptable indexes (see engine/overworld/map_objects.asm)

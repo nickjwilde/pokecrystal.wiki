@@ -315,19 +315,20 @@ First, edit [maps/MrPsychicsHouse.asm](..blobs/master/maps/MrPsychicsHouse.asm):
 
 ```diff
 MrPsychic:
-	faceplayer
-	opentext
+ 	faceplayer
+ 	opentext
 -	checkevent EVENT_GOT_TM29_PSYCHIC
 +	checkitem TM_PSYCHIC_M
-	iftrue .AlreadyGotItem
-	writetext MrPsychicText1
-	buttonsound
-	verbosegiveitem TM_PSYCHIC_M
-	iffalse .Done
+ 	iftrue .AlreadyGotItem
+ 	writetext MrPsychicText1
+ 	buttonsound
+ 	verbosegiveitem TM_PSYCHIC_M
+ 	iffalse .Done
 -	setevent EVENT_GOT_TM29_PSYCHIC
+ 	...
 ```
 
-This change just makes the check an item check instead of event check so that if TM29 has been purchased from the Celadon Game Corner Mr. Psychic doesn't give the player another one.
+This change just makes the check an item check instead of event check, so that if TM29 has been purchased from the Celadon Game Corner, Mr. Psychic won't give the player another one.
 
 Now edit [maps/DarkCaveBlackthornEntrance.asm](../blob/master/maps/DarkCaveBlackthornEntrance.asm):
 

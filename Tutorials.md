@@ -97,7 +97,7 @@ Tutorials may use diff syntax to show edits:
 - [Running Shoes](Running-Shoes)
 - [Rock Climb](Rock-Climb)
 - [Dive](Dive)
-- [Diagonal stairs](Diagonal-stairs)
+- [Sideways stairs with diagonal movement](Sideways-stairs-with-diagonal-movement)
 - [Automatic battle weather on certain maps](Automatic-battle-weather-on-certain-maps)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 - [Use G/S SGB palettes for maps](Use-GS-SGB-palettes-for-maps)

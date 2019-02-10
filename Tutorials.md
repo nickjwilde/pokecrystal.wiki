@@ -97,6 +97,7 @@ Tutorials may use diff syntax to show edits:
 - [Running Shoes](Running-Shoes)
 - [Rock Climb](Rock-Climb)
 - [Dive](Dive)
+- [Diagonal stairs](Diagonal-stairs)
 - [Automatic battle weather on certain maps](Automatic-battle-weather-on-certain-maps)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 - [Use G/S SGB palettes for maps](Use-GS-SGB-palettes-for-maps)
@@ -124,7 +125,6 @@ Feel free to contribute one of these!
 - Colored party menu icons (overworld or battle sprite colors)
 - Option to show shiny colors in Pokédex
 - Implement dynamic overhead+underfoot bridges
-- Sideways stairs, with step types for diagonal movement and collisions to trigger it
 - Gain experience from catching Pokémon
 - Trainer dialog and music change for their last Pokémon
 - Items that act like overworld moves

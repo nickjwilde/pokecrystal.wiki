@@ -284,3 +284,5 @@ That's all it takes to make the overworld maps look like an SGB game:
 ![Screenshot](screenshots/sgb-map-palettes.png)
 
 Adapting more SGB palettes—the Pokédex, slot machines, Pokégear, trainer card, and so on—is left as an exercise for the reader. ;)
+
+TODO: apply other overworld SGB palettes (heal machine anim, battle transition, poision step, etc)

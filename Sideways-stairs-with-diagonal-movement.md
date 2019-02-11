@@ -34,6 +34,7 @@ Edit [constants/collision_constants.asm](../blob/master/constants/collision_cons
  HI_NYBBLE_UNUSED_C0  EQU $c0
 +HI_NYBBLE_DIAGONAL_STAIRS EQU $d0
 ```
+Diagonal stairs 
 
 And edit [data/collision_permissions.asm](../blob/master/data/collision_permissions.asm):
 

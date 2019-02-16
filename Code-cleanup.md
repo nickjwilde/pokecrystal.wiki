@@ -15,11 +15,6 @@ As of 0.3.7, we have these features that are little-used:
 - `BANK(@)` gets the current bank; `BANK("Section Name")` is also valid (some labels can thus be removed)
 - `\` continues lines, like in C or Python, which could help clean up long macros (`trainer`, `npctrade`) and implement new ones (like for data/trainers/attributes.asm or data/pokemon/base_stats/\*.asm)
 
-The next release, presumably 0.3.8, will have even more features:
-
-- [PR #277](https://github.com/rednex/rgbds/pull/277) supports the aliases `ldh [c], a` for `ld [$ff00+c], a` and `ldh a, [c]` for `ld a, [$ff00+c]`. These will be easier to read and pair better with other uses of `ldh`.
-- [PR #295](https://github.com/rednex/rgbds/pull/295) supports charmaps in constant expressions, so we can simplify cases like `TIMESET_DOWN_ARROW EQUS "\"♀\"` to just `TIMESET_DOWN_ARROW EQU "♀"`.
-
 
 ### Meaningless temporary labels
 

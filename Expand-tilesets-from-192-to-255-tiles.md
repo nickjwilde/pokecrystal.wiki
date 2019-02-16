@@ -501,11 +501,11 @@ Edit [mobile/mobile_41.asm](../blob/master/mobile/mobile_41.asm) again:
 Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.asm):
 
 ```diff
--NAMINGSCREEN_BORDER     EQUS "\"■\"" ; $60
-+NAMINGSCREEN_BORDER     EQUS "\"■\"" ; $d7
- NAMINGSCREEN_MIDDLELINE EQUS "\"→\"" ; $eb
--NAMINGSCREEN_UNDERLINE  EQUS "\"<DOT>\"" ; $f2
-+NAMINGSCREEN_UNDERLINE  EQUS "\"☎\"" ; $d9
+-NAMINGSCREEN_BORDER     EQU "■" ; $60
++NAMINGSCREEN_BORDER     EQU "■" ; $d7
+ NAMINGSCREEN_MIDDLELINE EQU "→" ; $eb
+-NAMINGSCREEN_UNDERLINE  EQU "<DOT>" ; $f2
++NAMINGSCREEN_UNDERLINE  EQU "☎" ; $d9
 
  LoadNamingScreenGFX:
  	...
@@ -517,6 +517,8 @@ Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.
  	ld a, BANK(NamingScreenGFX_Border)
  	call FarCopyBytes
 ```
+
+(Older versions of pokecrystal before rgbds 0.3.8 can't understand constants like `X_VALUE EQU "X"`, so they have to use `X_VALUE EQUS "\"X\""` instead.)
 
 Edit [engine/events/map_name_sign.asm](../blob/master/engine/events/map_name_sign.asm):
 

@@ -20,6 +20,7 @@ Tutorials may use diff syntax to show edits:
 
 ## Miscellaneous
 
+- [Assembly programming](Assembly-programming)
 - [Tips and tricks](Tips-and-tricks)
 - [Useful unused data and routines](Useful-unused-data-and-routines)
 

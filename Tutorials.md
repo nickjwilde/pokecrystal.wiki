@@ -15,12 +15,12 @@ Tutorials may use diff syntax to show edits:
 - [Upgrades to existing features](#upgrades-to-existing-features)
 - [Removing features](#removing-features)
 - [Features from different generations](#features-from-different-generations)
+- [Assembly programming](#assembly-programming)
 - [To do](#to-do)
 
 
 ## Miscellaneous
 
-- [Assembly programming](Assembly-programming)
 - [Tips and tricks](Tips-and-tricks)
 - [Useful unused data and routines](Useful-unused-data-and-routines)
 
@@ -102,6 +102,12 @@ Tutorials may use diff syntax to show edits:
 - [Automatic battle weather on certain maps](Automatic-battle-weather-on-certain-maps)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 - [Use G/S SGB palettes for maps](Use-GS-SGB-palettes-for-maps)
+
+
+## Assembly programming
+
+- [Optimizing assembly code](Optimizing-assembly-code)
+- [Relevant links](Assembly-programming)
 
 
 ## To do

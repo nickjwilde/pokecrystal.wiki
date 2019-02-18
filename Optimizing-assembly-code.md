@@ -14,8 +14,8 @@ Most tricks come from either [Jeff's GB Assembly Code Tips v1.0](http://www.devr
 
 ### Set A to some constant subtracted by A
 ```asm
-	ld b,a ; 4 bytes, 4 cycles
-	ld a,CONST
+	ld b, a ; 4 bytes, 4 cycles
+	ld a, CONST
 	sub b
 
 ;;;
@@ -30,7 +30,7 @@ Most tricks come from either [Jeff's GB Assembly Code Tips v1.0](http://www.devr
 	ld l, a
 	ld a, 0
 	adc h
-	ld h,a
+	ld h, a
 
 ;;;
 
@@ -59,18 +59,18 @@ Most tricks come from either [Jeff's GB Assembly Code Tips v1.0](http://www.devr
 
 ### Exchanging HE and DL
 ```asm
-	ld a,d ; 6 bytes, 6 cycles
-	ld d,h
-	ld h,a
-	ld a,e
-	ld e,l
-	ld l,a
+	ld a, d ; 6 bytes, 6 cycles
+	ld d, h
+	ld h, a
+	ld a, e
+	ld e, l
+	ld l, a
 
 ;;;
 
 	push de ; 4 bytes, 9 cycles
-	ld d,h
-	ld e,l
+	ld d, h
+	ld e, l
 	pop hl
 ```
 

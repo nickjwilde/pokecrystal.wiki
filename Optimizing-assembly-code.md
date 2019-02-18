@@ -107,7 +107,7 @@ Most tricks come from either [Jeff's GB Assembly Code Tips v1.0](http://www.devr
 	jp Function ; 3 bytes, 4 cycles
 ```
 
-## Executing subroutines
+### Executing subroutines
 ```asm
 	ld hl, param1
 	call Function1

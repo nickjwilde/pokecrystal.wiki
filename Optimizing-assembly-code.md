@@ -14,8 +14,8 @@ Most of these tricks come from either [Jeff's GB Assembly Code Tips v1.0](http:/
   - [Increment a 16-bit register](#increment-decrement-a-16-bit-register)
   - [Load from an address to `hl`](#load-from-an-address-to-hl)
   - [Exchange two 16-bit registers](#exchange-two-16-bit-registers)
-  - [Load a constant into `[hl]`](#load-a-constant-into-hl)
   - [Load two constants into a register pair](#load-two-constants-into-a-register-pair)
+  - [Load a constant into `[hl]`](#load-a-constant-into-hl)
   - [Load a constant into `[hl]` and increment or decrement `hl`](#load-a-constant-into-hl-and-increment-or-decrement-hl)
   - [Increment or decrement `[hl]`](#increment-or-decrement-hl)
 - [Branching (control flow)](#branching-control-flow)
@@ -238,24 +238,6 @@ If you care about size:
 ```
 
 
-### Load a constant into `[hl]`
-
-Don't do:
-
-```asm
-	; 3 bytes, 4 cycles
-	ld a, CONST
-	ld [hl], a
-```
-
-But do:
-
-```asm
-	; 2 bytes, 3 cycles
-	ld [hl], CONST
-```
-
-
 ### Load two constants into a register pair
 
 (The example uses `bc`, but `hl` or `de` would also work.)
@@ -280,6 +262,24 @@ Or better, use the `lb` macro in [macros/code.asm](../blob/master/macros/code.as
 ```asm
 	; 3 bytes, 3 cycles
 	lb bc, ONE, TWO
+```
+
+
+### Load a constant into `[hl]`
+
+Don't do:
+
+```asm
+	; 3 bytes, 4 cycles
+	ld a, CONST
+	ld [hl], a
+```
+
+But do:
+
+```asm
+	; 2 bytes, 3 cycles
+	ld [hl], CONST
 ```
 
 

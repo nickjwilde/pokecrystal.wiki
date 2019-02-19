@@ -16,8 +16,8 @@ Most of these tricks come from either [Jeff's GB Assembly Code Tips v1.0](http:/
   - [Exchange two 16-bit registers](#exchange-two-16-bit-registers)
   - [Load two constants into a register pair](#load-two-constants-into-a-register-pair)
   - [Load a constant into `[hl]`](#load-a-constant-into-hl)
-  - [Load a constant into `[hl]` and incrementing or decrementing `hl`](#load-a-constant-into-hl-and-incrementing-or-decrementing-hl)
   - [Increment or decrement `[hl]`](#increment-or-decrement-hl)
+  - [Load a constant into `[hl]` and increment or decrement `hl`](#load-a-constant-into-hl-and-increment-or-decrement-hl)
 - [Branching (control flow)](#branching-control-flow)
   - [Relative jumps](#relative-jumps)
   - [Compare `a` to 0](#compare-a-to-0)
@@ -297,39 +297,6 @@ But do:
 ```
 
 
-### Load a constant into `[hl]` and incrementing or decrementing `hl`
-
-Don't do:
-
-```asm
-	; 2 bytes, 4 cycles
-	ld [hl], a
-	inc hl
-```
-
-But do:
-
-```asm
-	; 1 bytes, 2 cycles
-	ld [hli], a
-```
-
-And don't do:
-
-```asm
-	; 2 bytes, 4 cycles
-	ld [hl], a
-	dec hl
-```
-
-But do:
-
-```asm
-	; 1 bytes, 2 cycles
-	ld [hld], a
-```
-
-
 ### Increment or decrement `[hl]`
 
 Don't do:
@@ -340,15 +307,6 @@ Don't do:
 	inc a
 	ld [hl], a
 ```
-
-But do:
-
-```asm
-	; 1 bytes, 3 cycles
-	inc [hl]
-```
-
-And don't do:
 
 ```asm
 	; 3 bytes, 5 cycles
@@ -361,7 +319,41 @@ But do:
 
 ```asm
 	; 1 bytes, 3 cycles
+	inc [hl]
+```
+
+```asm
+	; 1 bytes, 3 cycles
 	dec [hl]
+```
+
+
+### Load a constant into `[hl]` and increment or decrement `hl`
+
+Don't do:
+
+```asm
+	; 2 bytes, 4 cycles
+	ld [hl], a
+	inc hl
+```
+
+```asm
+	; 2 bytes, 4 cycles
+	ld [hl], a
+	dec hl
+```
+
+But do:
+
+```asm
+	; 1 bytes, 2 cycles
+	ld [hli], a
+```
+
+```asm
+	; 1 bytes, 2 cycles
+	ld [hld], a
 ```
 
 

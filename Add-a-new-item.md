@@ -119,7 +119,7 @@ Edit [data/items/attributes.asm](../blob/master/data/items/attributes.asm):
 +	item_attribute 20000, HELD_NONE, 0, CANT_SELECT, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
 ```
 
-Edit [data/items/item_effects.asm](../blob/master/engine/items/item_effects.asm):
+Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm):
 
 ```diff
  	dw EvoStoneEffect      ; WATER_STONE

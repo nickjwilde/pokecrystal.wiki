@@ -6,6 +6,7 @@
 - [**GB ASM Tutorial**][gb-asm-tutorial]: A newer but still in-progress asm tutorial.
 - [**Pan Docs**][pan-docs]: Everything You Always Wanted To Know About GAMEBOY (but were afraid to ask).
 - [**GameBoy Programming Manual**][gb-manual]: The official GameBoy programming and hardware manual by Nintendo.
+- [**Game Boy Opcode Table**][optable]: A table of all opcodes supported by the GB CPU, including durations and effects on flags.
 - [**GameBoy Memory Map**][gb-memory-map]: Describes the GameBoy's address space.
 - [**awesome-gbdev**][awesome-gbdev]: A curated list of Game Boy development resources such as tools, docs, emulators, related projects and open-source ROMs.
 
@@ -17,5 +18,6 @@
 [gb-asm-tutorial]: https://eldred.fr/gb-asm-tutorial/
 [pan-docs]: http://gbdev.gg8.se/wiki/articles/Pan_Docs
 [gb-manual]: https://ia801906.us.archive.org/19/items/GameBoyProgManVer1.1/GameBoyProgManVer1.1.pdf
+[optable]: https://max-m.github.io/gb-docs/optables/
 [gb-memory-map]: http://gameboy.mongenel.com/dmg/asmmemmap.html
 [awesome-gbdev]: https://github.com/avivace/awesome-gbdev

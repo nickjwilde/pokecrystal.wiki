@@ -15,7 +15,7 @@
 [gbz80-instructions]: https://rednex.github.io/rgbds/gbz80.7.html
 [asmschool]: http://gameboy.mongenel.com/asmschool.html
 [gb-asm-tutorial]: https://eldred.fr/gb-asm-tutorial/
-[pan-docs]: http://bgb.bircd.org/pandocs.htm
+[pan-docs]: http://gbdev.gg8.se/wiki/articles/Pan_Docs
 [gb-manual]: https://ia801906.us.archive.org/19/items/GameBoyProgManVer1.1/GameBoyProgManVer1.1.pdf
 [gb-memory-map]: http://gameboy.mongenel.com/dmg/asmmemmap.html
 [awesome-gbdev]: https://github.com/avivace/awesome-gbdev

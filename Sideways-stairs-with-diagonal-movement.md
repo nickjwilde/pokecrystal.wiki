@@ -21,7 +21,6 @@ Edit [constants/collision_constants.asm](../blob/master/constants/collision_cons
  ; TileCollisionTable indexes (see data/collision_permissions.asm)
  COLL_FLOOR             EQU $00
  ...
- COLL_DOWN_WALL         EQU $b3 ; unused
 +COLL_DIAGONAL_STAIRS_RIGHT EQU $d0
 +COLL_DIAGONAL_STAIRS_LEFT  EQU $d1
  COLL_FF                EQU $ff ; garbage
@@ -29,7 +28,6 @@ Edit [constants/collision_constants.asm](../blob/master/constants/collision_cons
 ; collision data type nybbles
  LO_NYBBLE_GRASS      EQU $07
  ...
- HI_NYBBLE_UNUSED_C0  EQU $c0
 +HI_NYBBLE_DIAGONAL_STAIRS EQU $d0
 ```
 

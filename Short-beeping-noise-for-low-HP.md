@@ -106,6 +106,35 @@ Edit [audio/engine.asm](../blob/master/audio/engine.asm):
  	db $86 ; restart sound
 ```
 
+And edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
+
+```diff
+ CheckDanger:
+ 	ld hl, wBattleMonHP
+ 	ld a, [hli]
+ 	or [hl]
+ 	jr z, .no_danger
+ 	ld a, [wBattleLowHealthAlarm]
+ 	and a
+ 	jr nz, .done
+ 	ld a, [wPlayerHPPal]
+ 	cp HP_RED
+ 	jr z, .danger
+
+ .no_danger
+ 	ld hl, wLowHealthAlarm
++	ld [hl], 0
+-	res DANGER_ON_F, [hl]
+ 	jr .done
+
+ .danger
+ 	ld hl, wLowHealthAlarm
+ 	set DANGER_ON_F, [hl]
+
+ .done
+ 	ret
+```
+
 TODO: Explain changes.
 
 With this short edit, the noise will stop after just four beeps. It plays when your HP first turns red, and when you send out a Pokémon with low HP.

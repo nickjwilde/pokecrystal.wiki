@@ -14,7 +14,7 @@ IntroScenes:
 This is the section in which Crystal loads sections of the intro (i.e. Unown appearing, Suicune running). IT should be fairly obvious what to do here: just remove lines IntroScene1 through IntroScene28.
 
 ```
-IntroScenes:
+ IntroScenes:
 -dw IntroScene1
 -dw IntroScene2
 -dw IntroScene3
@@ -42,7 +42,7 @@ IntroScenes:
 -dw IntroScene25
 -dw IntroScene26
 -dw IntroScene27
-dw IntroScene28
+ dw IntroScene28
 ```
 
 Compile and load the ROM. It should now do exactly as described above, with no errors. 

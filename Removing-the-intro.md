@@ -11,7 +11,7 @@ IntroScenes:
 	dw IntroScene28
 ```
 
-This is the section in which Crystal loads sections of the intro (i.e. Unown appearing, Suicune running). IT should be fairly obvious what to do here: just remove lines IntroScene1 through IntroScene27.
+This is the section in which Crystal loads sections of the intro (i.e. Unown appearing, Suicune running). It should be fairly obvious what to do here: just remove lines IntroScene1 through IntroScene27.
 
 It should now look like this:
 

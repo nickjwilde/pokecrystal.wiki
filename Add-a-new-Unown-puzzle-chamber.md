@@ -19,7 +19,7 @@ Create **gfx/unown_puzzle/relicanth.png**:
 Then edit [constants/script_constants.asm](../blob/master/constants/script_constants.asm):
 
 ```diff
- ; UnownPuzzle writebyte arguments
+ ; UnownPuzzle setval arguments
  ; LoadUnownPuzzlePiecesGFX.LZPointers indexes (see engine/games/unown_puzzle.asm)
  	const_def
  	const UNOWNPUZZLE_KABUTO     ; 0
@@ -71,7 +71,7 @@ Now you can create a map with a script like this:
 ```
 RuinsOfAlphRelicanthChamberPuzzle:
 	refreshscreen
-	writebyte UNOWNPUZZLE_RELICANTH
+	setval UNOWNPUZZLE_RELICANTH
 	special UnownPuzzle
 	closetext
 	iftrue .PuzzleComplete
@@ -91,7 +91,7 @@ And it will work the way you expect.
 Edit [constants/script_constants.asm](../blob/master/constants/script_constants.asm) again:
 
 ```diff
- ; DisplayUnownWords writebyte arguments
+ ; DisplayUnownWords setval arguments
  ; UnownWalls and MenuHeaders_UnownWalls indexes (see data/events/unown_walls.asm)
  	const_def
  	const UNOWNWORDS_ESCAPE ; 0
@@ -146,7 +146,7 @@ Now you can create a map with a script like this:
 RuinsOfAlphRelicanthChamberWallPatternLeft:
 	opentext
 	writetext RuinsOfAlphRelicanthChamberWallPatternLeftText
-	writebyte UNOWNWORDS_WHIRL
+	setval UNOWNWORDS_WHIRL
 	special DisplayUnownWords
 	closetext
 	end

@@ -247,7 +247,7 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 +	closetext
 +	waitsfx
 +	playsound SFX_STRENGTH
-+	checkcode VAR_FACING
++	readvar VAR_FACING
 +	if_equal DOWN, .Down
 +.loop_up
 +	applymovement PLAYER, .RockClimbUpStep

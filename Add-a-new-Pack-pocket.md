@@ -190,7 +190,7 @@ Edit [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm):
 +	ld hl, wNumBerries
 +	call .InitList
 
- 	ld hl, wPCItems
+ 	ld hl, wNumPCItems
  	call .InitList
 ```
 
@@ -355,10 +355,10 @@ And edit `GetPocketCapacity`:
  .not_bag
  	ld c, MAX_PC_ITEMS
  	ld a, e
- 	cp LOW(wPCItems)
+ 	cp LOW(wNumPCItems)
  	jr nz, .not_pc
  	ld a, d
- 	cp HIGH(wPCItems)
+ 	cp HIGH(wNumPCItems)
  	ret z
 
  .not_pc

@@ -57,7 +57,7 @@ Edit [engine/overworld/scripting.asm](../blob/master/engine/overworld/scripting.
  	call Script_giveitem
  	call CurItemName
  	ld de, wStringBuffer1
- 	ld a, MEM_BUFFER_1
+ 	ld a, STRING_BUFFER_4
  	call CopyConvertedText
 +	ld de, wStringBuffer4 + STRLEN("TM##")
 +	call AppendTMHMMoveName
@@ -67,7 +67,7 @@ Edit [engine/overworld/scripting.asm](../blob/master/engine/overworld/scripting.
 ```
 
 ```diff
- Script_verbosegiveitem2:
+ Script_verbosegiveitemvar:
  ; script command 0x9f
  ; parameters: item, var
 
@@ -90,7 +90,7 @@ Edit [engine/overworld/scripting.asm](../blob/master/engine/overworld/scripting.
  	ld [wScriptVar], a
  	call CurItemName
  	ld de, wStringBuffer1
- 	ld a, MEM_BUFFER_1
+ 	ld a, STRING_BUFFER_4
  	call CopyConvertedText
 +	ld de, wStringBuffer4 + STRLEN("TM##")
 +	call AppendTMHMMoveName
@@ -133,8 +133,8 @@ Edit [engine/events/misc_scripts_2.asm](../blob/master/engine/events/misc_script
 ```diff
  HiddenItemScript::
  	opentext
- 	copybytetovar wEngineBuffer3
- 	itemtotext USE_SCRIPT_VAR, MEM_BUFFER_0
+ 	readmem wEngineBuffer3
+ 	getitemname STRING_BUFFER_3, USE_SCRIPT_VAR
 +	callasm .append_tmhm_move_name
  	writetext .found_text
  	giveitem ITEM_FROM_MEM
@@ -142,7 +142,7 @@ Edit [engine/events/misc_scripts_2.asm](../blob/master/engine/events/misc_script
  	callasm SetMemEvent
  	specialsound
  	itemnotify
- 	jump .finish
+ 	sjump .finish
 
  .bag_full
  	buttonsound

@@ -105,10 +105,10 @@ Edit [engine/events/whiteout.asm](../blob/master/engine/events/whiteout.asm):
 +	callasm CheckWildBattlePanic
 +	iffalse .wild_whiteout_text
 +	writetext .WhitedOutToTrainerText
-+	jump .text_done
++	sjump .text_done
 +.wild_whiteout_text
 +	writetext .WhitedOutToWildMonText
-+	jump .text_done
++	sjump .text_done
 +.plain_whiteout_text
  	writetext .WhitedOutText
 +.text_done

@@ -568,7 +568,7 @@ Finally, edit [maps/RuinsOfAlphInnerChamber.asm](../blob/master/maps/RuinsOfAlph
  RuinsOfAlphInnerChamberStatue:
 +	checkflag ENGINE_UNLOCKED_UNOWNS_EXCLAMATION_QUESTION
 +	iftrue .already_unlocked
-+	checkcode VAR_UNOWNCOUNT
++	readvar VAR_UNOWNCOUNT
 +	ifless 26, .dont_unlock
 +	opentext
 +	writetext RuinsOfAlphInnerChamberStatueText

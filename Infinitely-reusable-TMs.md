@@ -227,12 +227,12 @@ Edit [maps/GoldenrodGameCorner.asm](../blob/master/maps/GoldenrodGameCorner.asm)
  	playsound SFX_TRANSACTION
  	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
  	waitbutton
- 	jump GoldenrodGameCornerTMVendor_LoopScript
+ 	sjump GoldenrodGameCornerTMVendor_LoopScript
 +
 +GoldenrodGameCornerPrizeVendor_AlreadyHaveTMScript:
 +	writetext GoldenrodGameCornerPrizeVendorAlreadyHaveTMText
 +	waitbutton
-+	jump GoldenrodGameCornerTMVendor_LoopScript
++	sjump GoldenrodGameCornerTMVendor_LoopScript
 
  ...
 
@@ -271,12 +271,12 @@ And edit [maps/CeladonGameCornerPrizeRoom.asm](../blob/master/maps/CeladonGameCo
  	playsound SFX_TRANSACTION
  	writetext CeladonPrizeRoom_HereYouGoText
  	waitbutton
- 	jump CeladonPrizeRoom_tmcounterloop
+ 	sjump CeladonPrizeRoom_tmcounterloop
 +
 +CeladonPrizeRoom_alreadyhavetm:
 +	writetext CeladonPrizeRoom_AlreadyHaveTMText
 +	waitbutton
-+	jump CeladonPrizeRoom_tmcounterloop
++	sjump CeladonPrizeRoom_tmcounterloop
 
  ...
 
@@ -358,12 +358,12 @@ Now edit [maps/GoldenrodDeptStore5F.asm](../blob/master/maps/GoldenrodDeptStore5
 -	iftrue .headbutt
 -	checkevent EVENT_GOT_TM08_ROCK_SMASH
 -	iftrue .onlyrocksmash
--	jump .neither
+-	sjump .neither
 -
 -.headbutt
 -	checkevent EVENT_GOT_TM08_ROCK_SMASH
 -	iftrue .both
--	jump .onlyheadbutt
+-	sjump .onlyheadbutt
 -
 -.neither
 -	pokemart MARTTYPE_STANDARD, MART_GOLDENROD_5F_1

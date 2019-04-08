@@ -65,7 +65,7 @@ Edit [engine/events/poisonstep.asm](../blob/master/engine/events/poisonstep.asm)
  	end
 -
 -.whiteout
--	farjump Script_OverworldWhiteout
+-	farsjump Script_OverworldWhiteout
 
 -.CheckWhitedOut:
 +.CheckRecovered:

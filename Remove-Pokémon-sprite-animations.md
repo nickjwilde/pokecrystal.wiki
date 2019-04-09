@@ -538,7 +538,7 @@ Another way is to crop the sprites *after* they've been converted from .png to .
 
 (If you're replacing the 251 Gen 2 Pokémon with your own set, then skip this step. And of course when you're drawing front sprites, just draw them as square still sprites, without any animated frames.)
 
-Create **tools/trim_animation.sh**:
+Create **tools/trim_animation.sh** (make sure to save it with [unix line endings](https://stackoverflow.com/a/8195860)):
 
 ```sh
 #!/bin/sh

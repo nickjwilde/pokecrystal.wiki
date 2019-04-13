@@ -538,7 +538,7 @@ Another way is to crop the sprites *after* they've been converted from .png to .
 
 (If you're replacing the 251 Gen 2 Pokémon with your own set, then skip this step. And of course when you're drawing front sprites, just draw them as square still sprites, without any animated frames.)
 
-Create **tools/trim_animation.sh** (make sure to save it with [unix line endings](https://stackoverflow.com/a/8195860)):
+Create **tools/trim_animation.sh**:
 
 ```sh
 #!/bin/sh
@@ -555,6 +555,8 @@ temp_file=$(mktemp)
 head -c $bytes $1 > $temp_file
 mv $temp_file $1
 ```
+
+(Be sure to use [Unix line endings](https://blog.codinghorror.com/the-great-newline-schism/), not DOS/Windows, just like all the other text files in pokecrystal!)
 
 Then edit the [Makefile](../blob/master/Makefile):
 

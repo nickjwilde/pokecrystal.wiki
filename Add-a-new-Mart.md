@@ -174,20 +174,20 @@ Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
  	call FarReadMart
  	call LoadStandardMenuHeader
  	ld hl, Text_Pharmacist_Intro
- 	call MartTextBox
+ 	call MartTextbox
  	call BuyMenu
  	ld hl, Text_Pharmacist_ComeAgain
- 	call MartTextBox
+ 	call MartTextbox
  	ret
 +
 +ShadyShop:
 +	call FarReadMart
 +	call LoadStandardMenuHeader
 +	ld hl, Text_ShadyShop_Intro
-+	call MartTextBox
++	call MartTextbox
 +	call BuyMenu
 +	ld hl, Text_ShadyShop_ComeAgain
-+	call MartTextBox
++	call MartTextbox
 +	ret
 
  ...

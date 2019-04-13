@@ -456,7 +456,7 @@ Edit [engine/gfx/load_font.asm](../blob/master/engine/gfx/load_font.asm) again:
 
 ```diff
  LoadFrame:
- 	ld a, [wTextBoxFrame]
+ 	ld a, [wTextboxFrame]
  	maskbits NUM_FRAMES
  	ld bc, 6 * LEN_1BPP_TILE
  	ld hl, Frames
@@ -468,8 +468,8 @@ Edit [engine/gfx/load_font.asm](../blob/master/engine/gfx/load_font.asm) again:
  	lb bc, BANK(Frames), 6 ; "┌" to "┘"
  	call Get1bpp_2
  	ld hl, vTiles2 tile " " ; $7f
- 	ld de, TextBoxSpaceGFX
- 	lb bc, BANK(TextBoxSpaceGFX), 1
+ 	ld de, TextboxSpaceGFX
+ 	lb bc, BANK(TextboxSpaceGFX), 1
  	call Get1bpp_2
  	ret
 ```
@@ -478,7 +478,7 @@ Edit [mobile/mobile_41.asm](../blob/master/mobile/mobile_41.asm) again:
 
 ```diff
  Function10649b:
- 	ld a, [wTextBoxFrame]
+ 	ld a, [wTextboxFrame]
  	maskbits NUM_FRAMES
  	ld bc, 6 * LEN_1BPP_TILE
  	ld hl, Frames
@@ -491,9 +491,9 @@ Edit [mobile/mobile_41.asm](../blob/master/mobile/mobile_41.asm) again:
  	ld b, BANK(Frames)
  	call Function1064c3
  	ld hl, vTiles2 tile " " ; $7f
- 	ld de, TextBoxSpaceGFX
+ 	ld de, TextboxSpaceGFX
  	ld c, 1
- 	ld b, BANK(TextBoxSpaceGFX)
+ 	ld b, BANK(TextboxSpaceGFX)
  	call Function1064c3
  	ret
 ```
@@ -592,7 +592,7 @@ Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm)
  	push de
  	hlcoord 0, 12
  	lb bc, 4, 18
- 	call TextBox
+ 	call Textbox
  	hlcoord 1, 14
 -	ld [hl], $72
 +	ld [hl], "“"

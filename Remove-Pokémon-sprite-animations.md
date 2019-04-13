@@ -465,7 +465,7 @@ Edit [engine/pokemon/stats_screen.asm](../blob/master/engine/pokemon/stats_scree
  	ld a, [wCurPartySpecies]
  	call IsAPokemon
  	ret c
- 	call StatsScreen_LoadTextBoxSpaceGFX
+ 	call StatsScreen_LoadTextboxSpaceGFX
  	ld de, vTiles2 tile $00
  	predef GetAnimatedFrontpic
 -	hlcoord 0, 0

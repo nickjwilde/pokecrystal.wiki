@@ -319,7 +319,7 @@ Edit [engine/overworld/events.asm](../blob/master/engine/overworld/events.asm):
  	...
 
  .headbutt
- 	ld a, [wEngineBuffer1]
+ 	ld a, [wFacingTileID]
  	call CheckHeadbuttTreeTile
 -	jr nz, .surf
 +	jr nz, .rock_climb
@@ -328,7 +328,7 @@ Edit [engine/overworld/events.asm](../blob/master/engine/overworld/events.asm):
 	jr .noevent
 +
 +.rock_climb
-+	ld a, [wEngineBuffer1]
++	ld a, [wFacingTileID]
 +	call CheckRockyWallTile
 +	jr nz, .surf
 +	farcall TryRockClimbOW

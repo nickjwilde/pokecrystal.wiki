@@ -150,7 +150,7 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
 +	jr z, .got_defeat_phrase
  	ld hl, BattleText_EnemyWasDefeated
 +.got_defeat_phrase:
- 	call StdBattleTextBox
+ 	call StdBattleTextbox
 ```
 
 
@@ -168,7 +168,7 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
 +	jr z, .got_switch_phrase
 	ld hl, BattleText_EnemyIsAboutToUseWillPlayerChangeMon
 +.got_switch_phrase:
- 	call StdBattleTextBox
+ 	call StdBattleTextbox
  	...
 ```
 

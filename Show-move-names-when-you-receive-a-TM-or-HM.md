@@ -109,16 +109,16 @@ Edit [engine/events/misc_scripts.asm](../blob/master/engine/events/misc_scripts.
  .TryReceiveItem:
  	xor a
  	ld [wScriptVar], a
- 	ld a, [wEngineBuffer1]
+ 	ld a, [wItemBallItemID]
  	ld [wNamedObjectIndexBuffer], a
  	call GetItemName
  	ld hl, wStringBuffer3
  	call CopyName2
 +	ld de, wStringBuffer3 + STRLEN("TM##")
 +	farcall AppendTMHMMoveName
- 	ld a, [wEngineBuffer1]
+ 	ld a, [wItemBallItemID]
  	ld [wCurItem], a
- 	ld a, [wCurFruit]
+ 	ld a, [wItemBallQuantity]
  	ld [wItemQuantityChangeBuffer], a
  	ld hl, wNumItems
  	call ReceiveItem
@@ -133,7 +133,7 @@ Edit [engine/events/misc_scripts_2.asm](../blob/master/engine/events/misc_script
 ```diff
  HiddenItemScript::
  	opentext
- 	readmem wEngineBuffer3
+ 	readmem wHiddenItemID
  	getitemname STRING_BUFFER_3, USE_SCRIPT_VAR
 +	callasm .append_tmhm_move_name
  	writetext .found_text

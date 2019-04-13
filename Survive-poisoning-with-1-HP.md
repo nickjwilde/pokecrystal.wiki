@@ -71,7 +71,7 @@ Edit [engine/events/poisonstep.asm](../blob/master/engine/events/poisonstep.asm)
 +.CheckRecovered:
  	xor a
  	ld [wCurPartyMon], a
- 	ld de, wEngineBuffer2
+ 	ld de, wPoisonStepPartyFlags
  .party_loop
  	push de
  	ld a, [de]

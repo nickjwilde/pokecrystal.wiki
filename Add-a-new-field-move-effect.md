@@ -153,13 +153,13 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 +
 +.FailEarthquake_Bike:
 +	ld hl, CantEarthquakeOnBikeText
-+	call MenuTextBoxBackup
++	call MenuTextboxBackup
 +	ld a, $80
 +	ret
 +
 +.FailEarthquake_Surf:
 +	ld hl, CantEarthquakeOnWaterText
-+	call MenuTextBoxBackup
++	call MenuTextboxBackup
 +	ld a, $80
 +	ret
 +

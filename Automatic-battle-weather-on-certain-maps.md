@@ -96,8 +96,8 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 +	push hl
 +	call Call_PlayBattleAnim ; uses de
 +	pop hl
-+	call StdBattleTextBox ; uses hl
-+	jp EmptyBattleTextBox
++	call StdBattleTextbox ; uses hl
++	jp EmptyBattleTextbox
 +
 +GetAutomaticBattleWeather:
 +	ld hl, AutomaticWeatherMaps
@@ -133,7 +133,7 @@ Here we define two routines, `StartAutomaticBattleWeather` and `GetAutomaticBatt
 1. Set `[wBattleWeather]` to the right weather ID
 2. Set `[wWeatherCount]` to 255 turns (the maximum possible in one byte)
 3. Call `Call_PlayBattleAnim` to play the right animation, stored in `de`
-4. Call `StdBattleTextBox` to show the right starting text, stored in `hl`
+4. Call `StdBattleTextbox` to show the right starting text, stored in `hl`
 5. Clear the text it just printed so the player's turn can start
 
 These steps are adapted from the individual weather move effects in [engine/battle/move_effects/sunny_day.asm](../blob/master/engine/battle/move_effects/sunny_day.asm), [rain_dance.asm](../blob/master/engine/battle/move_effects/rain_dance.asm), and [sandstorm.asm](../blob/master/engine/battle/move_effects/sandstorm.asm). The relevant data values are read from `AutomaticWeatherEffects`.

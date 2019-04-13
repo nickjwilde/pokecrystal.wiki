@@ -81,6 +81,7 @@ Tutorials may use diff syntax to show edits:
 - [Remove Pokémon sprite animations](Remove-Pokémon-sprite-animations)
 - [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
 - [Remove the redundant move grammar table](Remove-the-redundant-move-grammar-table)
+- [Remove the opening intro](Removing-the-intro)
 
 
 ## Features from different generations

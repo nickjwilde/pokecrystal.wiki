@@ -49,7 +49,7 @@ From [constants/sprite_data_constants.asm](../blob/master/constants/sprite_data_
 
 - `PAL_NPC_PINK`: A counterpart to the other `PAL_NPC_*` constants. Pink looks very similar to red.
 
-The actual color can be changed oin [gfx/overworld/npc_sprites.pal](../blob/master/gfx/overworld/npc_sprites.pal).
+The actual color can be changed in [gfx/overworld/npc_sprites.pal](../blob/master/gfx/overworld/npc_sprites.pal).
 
 
 ## Map environment for outdoor dungeons

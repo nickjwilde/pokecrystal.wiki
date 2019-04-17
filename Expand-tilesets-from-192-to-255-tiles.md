@@ -364,6 +364,8 @@ Edit all the [gfx/tilesets/\*.png](../tree/master/gfx/tilesets/) files with more
 
 ![gfx/tilesets/johto_modern.png](screenshots/255-tiles_gfx-tilesets-johto_modern.png)
 
+You can also copy the modified tilesets from [here](https://github.com/Rangi42/pokecrystal/tree/255-tiles/gfx/tilesets).
+
 
 ## 7. Update the tilesets' palette maps to not skip $60–$7F
 

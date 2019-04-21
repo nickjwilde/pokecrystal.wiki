@@ -93,7 +93,7 @@ The core idea here is to use the `pokemart` script command, passing it a mart ty
 Edit [maps/GoldenrodDeptStore3F.asm](../blob/master/maps/GoldenrodDeptStore3F.asm):
 
 ```diff
- 	const_def 2 ; object constants
+ 	object_const_def ; object_event constants
  	const GOLDENRODDEPTSTORE3F_CLERK
 +	const GOLDENRODDEPTSTORE3F_CLERK2
  	const GOLDENRODDEPTSTORE3F_SUPER_NERD

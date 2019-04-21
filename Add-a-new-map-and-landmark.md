@@ -382,7 +382,7 @@ Note the use of "¯" in some landmark names. That character gets treated as a li
 Create **maps/GlobalTerminalOutside.asm**:
 
 ```diff
-+	const_def 2 ; object constants
++	object_const_def ; object_event constants
 +	const GLOBALTERMINALOUTSIDE_ROCKET
 +
 +GlobalTerminalOutside_MapScripts:
@@ -407,7 +407,7 @@ Create **maps/GlobalTerminalOutside.asm**:
 And create **maps/GlobalTerminal1F.asm**:
 
 ```diff
-+	const_def 2 ; object constants
++	object_const_def ; object_event constants
 +
 +GlobalTerminal1F_MapScripts:
 +	db 0 ; scene scripts

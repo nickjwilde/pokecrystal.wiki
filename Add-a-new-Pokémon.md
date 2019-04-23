@@ -454,7 +454,7 @@ And finally **gfx/pokemon/munchlax/anim_idle.asm**:
 
 anim.asm defines the main sprite animation sequence; anim_idle.asm defines an extra one that gets played in some contexts (notably *not* when a Pokémon is encountered in battle). A full description of the animation script commands is at [docs/pic_animations.md](../blob/master/docs/pic_animations.md).
 
-This Munchlax animation was designed by SCMidna. But you're more likely to have a single static front sprite than a whole animated sequence of frames. In that case, you can save the one sprite as front.png (so it will be a single square frame, not a vertical strip of them), and just put `endanim` as the full contents of anim.asm and anim_idle.asm.
+This Munchlax animation was designed by SCMidna. But you're more likely to have a single static front sprite than a whole animated sequence of frames. In that case, you can save the one sprite as front.png (so it will be a single square frame, not a vertical strip of them), and just put `endanim` as the full contents of anim.asm and anim_idle.asm. Or if none of your sprites will be animated, follow [this tutorial](Remove-Pokémon-sprite-animations) to remove the entire animation system, freeing up even more space for game content.
 
 When you `make` the ROM, a number of sprite-related files will be automatically generated for you:
 
@@ -464,7 +464,7 @@ When you `make` the ROM, a number of sprite-related files will be automatically 
 - **bitmask.asm:** A sequence of masks that define which spots in each frame are changed from the still sprite.
 - **frames.asm:** A sequence of lists that declare the tile IDs with which to fill in the changed spots in each frame.
 
-There are two main reasons to pay attention to these auto-generated files. One, you want to make sure that front.gbcpal got its colors in the right order, and have shiny.pal match it. Two, if your animation appears corrupt, you want to make sure that frames.asm isn't using too high tile IDs. A 40x40 sprite can use IDs $00 to $31; a 48x48 sprite can use up to $47; a 56x56 sprite can use up to $61. If you see IDs above those limits, edit your front.png frames so they use fewer unique tiles.
+There are two main reasons to pay attention to these auto-generated files. One, you want to make sure that front.gbcpal got its colors in the right order, and have shiny.pal match it. Two, if your animation appears corrupt, you want to make sure that frames.asm isn't using too high tile IDs. A 40x40 sprite can use IDs $00 to $31; a 48x48 sprite can use up to $47; a 56x56 sprite can use up to $61. If you see IDs above those limits, edit your front.png frames so they use fewer unique tiles, or follow [this tutorial](Increase-Pokémon-sprite-animation-size) to allow any animation to use 255 tiles ($00 to $FF but skipping $7F).
 
 (Older versions of pokecrystal generated normal.pal and normal.gbcpal files instead of front.gbcpal, but this was redundant work and could mislead users into editing normal.pal directly, so as of September 2018 they were removed.)
 
@@ -624,7 +624,7 @@ Edit [gfx/pokemon/bitmasks.asm](../blob/master/gfx/pokemon/bitmasks.asm):
 
 Edit [gfx/pokemon/frame_pointers.asm](../blob/master/gfx/pokemon/frame_pointers.asm):
 
- ```diff
+```diff
  FramesPointers:
  	dw BulbasaurFrames
  	...
@@ -634,7 +634,7 @@ Edit [gfx/pokemon/frame_pointers.asm](../blob/master/gfx/pokemon/frame_pointers.
 
 Finally, edit [gfx/pokemon/johto_frames.asm](../blob/master/gfx/pokemon/johto_frames.asm):
 
- ```diff
+```diff
  JohtoFrames:
  ChikoritaFrames:  INCLUDE "gfx/pokemon/chikorita/frames.asm"
  ...

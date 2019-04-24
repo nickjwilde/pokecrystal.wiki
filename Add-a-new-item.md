@@ -527,8 +527,8 @@ Anyway, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/ef
 +; hl := the species' entry from EvosAttacksPointers
 +	ld a, BANK(EvosAttacksPointers)
 +	call GetFarHalfword
-+; a := the first byte of the species' EvosAttacks data
-+	ld a, BANK(EvosAttacks)
++; a := the first byte of the species' *EvosAttacks data
++	ld a, BANK("Evolutions and Attacks")
 +	call GetFarByte
 +; if a == 0, there are no evolutions, so don't boost stats
 +	and a

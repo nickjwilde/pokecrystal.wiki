@@ -155,7 +155,7 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 +	db SPRITE_COOLTRAINER_F
 +	db SPRITE_SWIMMER_GIRL
 +	db SPRITE_SWIMMER_GUY
-+	; limit of 9 walking sprites
++	; max 9 of 9 walking sprites
 +	db SPRITE_POKE_BALL
 +	db SPRITE_FRUIT_TREE
 +	db 0 ; end
@@ -174,7 +174,7 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 +	db SPRITE_POKEFAN_M
 +	db SPRITE_ROCKET
 +	db SPRITE_MISTY
-+	; limit of 9 walking sprites
++	; max 9 of 9 walking sprites
 +	db SPRITE_POKE_BALL
 +	db SPRITE_SLOWPOKE
 +	db 0 ; end
@@ -243,7 +243,7 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 +	db SPRITE_GRAMPS
 +	db SPRITE_BUG_CATCHER
 +	db SPRITE_COOLTRAINER_F
-+	; limit of 9 walking sprites
++	; max 9 of 9 walking sprites
 +	db SPRITE_POKE_BALL
 +	db SPRITE_FRUIT_TREE
 +	db 0 ; end
@@ -261,8 +261,8 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 +	db SPRITE_COOLTRAINER_M
 +	db SPRITE_BUG_CATCHER
 +	db SPRITE_SUPER_NERD
-+	; 8 of max 9 walking sprites
 +	db SPRITE_WEIRD_TREE ; variable sprite: becomes SPRITE_SUDOWOODO and SPRITE_TWIN
++	; max 9 of 9 walking sprites
 +	db SPRITE_POKE_BALL
 +	db SPRITE_FRUIT_TREE
 +	db SPRITE_SUICUNE

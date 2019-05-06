@@ -80,7 +80,7 @@ Edit [engine/pokedex/pokedex.asm](../blob/master/engine/pokedex/pokedex.asm):
 
 That's it! Now we have two Pokédex modes, Old and New, each with their own custom order that doesn't depend on the internal index order.
 
-##3. Update the index numbers to reflect the Pokédex order
+## 3. Update the index numbers to reflect the Pokédex order
 
 Now you have the old mode Pokédex showing a custom order. However, when you look at the Pokémon's index number both on the dex list, and in their actual dex entry, it still shows the old number. We're going to change that now.
 

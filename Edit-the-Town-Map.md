@@ -142,7 +142,7 @@ This section will show you how to remove the border tiles from being placed in t
 
 The only file you'll need to edit is [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm).
 
-```
+```diff
 InitPokegearTilemap:
 
 ...
@@ -173,7 +173,7 @@ InitPokegearTilemap:
 	jp PokegearMap_UpdateLandmarkName
 ```
 and
-```
+```diff
 _TownMap:
 
 ...

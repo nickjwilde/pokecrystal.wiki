@@ -468,7 +468,7 @@ There are two main reasons to pay attention to these auto-generated files. One, 
 
 (Older versions of pokecrystal generated normal.pal and normal.gbcpal files instead of front.gbcpal, but this was redundant work and could mislead users into editing normal.pal directly, so as of September 2018 they were removed.)
 
-Anyway, all that's left is to `INCLUDE` and point to to the new data!
+Anyway, all that's left is to `INCLUDE` and point to the new data!
 
 
 ## 11. Include and point to the sprite and animation data

@@ -208,16 +208,22 @@ Edit [maps/GoldenrodGameCorner.asm](../blob/master/maps/GoldenrodGameCorner.asm)
  .Thunder:
 +	checkitem TM_THUNDER
 +	iftrue GoldenrodGameCornerPrizeVendor_AlreadyHaveTMScript
+ 	checkcoins GOLDENRODGAMECORNER_TM25_COINS
+ 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
  	...
 
  .Blizzard:
 +	checkitem TM_BLIZZARD
 +	iftrue GoldenrodGameCornerPrizeVendor_AlreadyHaveTMScript
+ 	checkcoins GOLDENRODGAMECORNER_TM14_COINS
+ 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
  	...
 
  .FireBlast:
 +	checkitem TM_FIRE_BLAST
 +	iftrue GoldenrodGameCornerPrizeVendor_AlreadyHaveTMScript
+ 	checkcoins GOLDENRODGAMECORNER_TM38_COINS
+ 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
  	...
 
  ...
@@ -249,19 +255,25 @@ Edit [maps/GoldenrodGameCorner.asm](../blob/master/maps/GoldenrodGameCorner.asm)
 And edit [maps/CeladonGameCornerPrizeRoom.asm](../blob/master/maps/CeladonGameCornerPrizeRoom.asm):
 
 ```diff
- .doubleteam
+ .DoubleTeam:
 +	checkitem TM_DOUBLE_TEAM
 +	iftrue CeladonPrizeRoom_alreadyhavetm
+ 	checkcoins CELADONGAMECORNERPRIZEROOM_TM32_COINS
+ 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
  	...
 
- .psychic
+ .Psychic:
 +	checkitem TM_PSYCHIC_M
 +	iftrue CeladonPrizeRoom_alreadyhavetm
+ 	checkcoins CELADONGAMECORNERPRIZEROOM_TM29_COINS
+ 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
  	...
 
- .hyperbeam
+ .HyperBeam:
 +	checkitem TM_HYPER_BEAM
 +	iftrue CeladonPrizeRoom_alreadyhavetm
+ 	checkcoins CELADONGAMECORNERPRIZEROOM_TM15_COINS
+ 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
  	...
 
  ...

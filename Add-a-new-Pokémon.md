@@ -235,9 +235,6 @@ Then edit [data/pokemon/egg_moves.asm](../blob/master/data/pokemon/egg_moves.asm
 -SnorlaxEggMoves:
 +MunchlaxEggMoves:
  	db LICK
--if !_CRYSTAL
--	db CHARM
--endc
  	db -1 ; end
 ```
 

@@ -388,7 +388,7 @@ Edit [engine/events/magnet_train.asm](../blob/master/engine/events/magnet_train.
 
 ```diff
  .InitPlayerSpriteAnim:
- 	ld d, 10 * 8 + 5
+ 	ld d, (8 + 2) * TILE_WIDTH + 5
  	ld a, [wMagnetTrainPlayerSpriteInitX]
  	ld e, a
 -	ld b, SPRITE_ANIM_INDEX_MAGNET_TRAIN_RED

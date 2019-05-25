@@ -200,12 +200,9 @@ Edit [data/pokemon/evos_attacks.asm](../blob/master/data/pokemon/evos_attacks.as
 
  MagnetonEvosAttacks:
  	...
--if _CRYSTAL
 -	db 35, TRI_ATTACK
 +	db 29, TRI_ATTACK
--else
- 	db 35, SWIFT
--endc
++	db 35, SWIFT ; from G/S
  	...
 
  DoduoEvosAttacks:

@@ -432,7 +432,7 @@ Now edit [maps/GoldenrodDeptStore5F.asm](../blob/master/maps/GoldenrodDeptStore5
 
  ...
 
- UnknownText_0x56202:
+ GoldenrodDeptStore5FReceptionistThereAreTMsPerfectForMonText:
  	text "There are sure to"
  	line "be TMs that are"
 

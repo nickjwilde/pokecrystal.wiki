@@ -17,7 +17,7 @@ Pokémon sprite animations are composed of frames; for example, Haunter's 5-fram
 
 ![gfx/pokemon/haunter/front.png](screenshots/gfx-pokemon-haunter-front.png)
 
-Sometimes you may try to redesign an animation; for example, this one by SoupPotato:
+Sometimes you may try to redesign an animation; for example, this one by [SoupPotato](https://github.com/toomanyluigis/pokecrystal_SpriteBase):
 
 ![gfx/pokemon/haunter/front.png](screenshots/gfx-pokemon-haunter-front-edit.png)
 

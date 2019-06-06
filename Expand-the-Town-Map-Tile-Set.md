@@ -207,8 +207,11 @@ Open up gfx/pokegear/phone.tilemap.rle in a hex editor and replace it with
 
 Replace gfx/pokegear/town_map.png with
 
+![](https://cdn.discordapp.com/attachments/400679873539997697/586185380676763648/town_map.png)
+
 Replace gfx/pokegear/pokegear.png with
 
+![](https://cdn.discordapp.com/attachments/400679873539997697/586184974865006592/pokegear.png)
 
 Then, edit [gfx/pokegear/johto.bin](https://github.com/pret/pokecrystal/blob/master/gfx/pokegear/johto.bin) and [gfx/pokegear/kanto.bin](https://github.com/pret/pokecrystal/blob/master/gfx/pokegear/kanto.bin) to use your new tiles where you want them. Done!
 

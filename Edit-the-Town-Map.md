@@ -261,7 +261,7 @@ You can minimize those elements by making them only take up two rows. Edit [engi
  	ld [hl], $34
  	ret
 ```
-
+TODO - Remove the border when looking at a Pokemon's area
 Now you'll have more regional real estate:
 
 ![Screenshot](screenshots/town-map-no-borders.png)

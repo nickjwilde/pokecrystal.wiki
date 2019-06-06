@@ -74,6 +74,7 @@ Tutorials may use diff syntax to show edits:
 - [Custom order for the Old Pokédex mode](Custom-order-for-the-Old-Pokédex-mode)
 - [Short beeping noise for low HP](Short-beeping-noise-for-low-HP)
 - [Remove the artificial save delay](Remove-the-artificial-save-delay)
+- [Expand the Town Map Tile Set](https://github.com/pret/pokecrystal/wiki/Expand-the-Town-Map-Tile-Set)
 
 
 ## Removing features

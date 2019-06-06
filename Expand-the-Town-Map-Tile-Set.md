@@ -38,7 +38,8 @@ TownMapPals:
 	push hl
 -; The palette map covers tiles $00 to $5f; $60 and above use palette 0
 +; The palette map covers tiles $00 to $7e, $7f is space graphics
-	cp $7f
+-	cp $60
++	cp $7f
 	jr nc, .pal0
 ...
 

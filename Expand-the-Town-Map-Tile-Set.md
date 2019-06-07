@@ -205,7 +205,7 @@ Open up gfx/pokegear/radio.tilemap.rle in a hex editor and replace it with
 Open up gfx/pokegear/phone.tilemap.rle in a hex editor and replace it with
 `6F 08 06 01 07 0A 17 01 6F 08 16 01 6F 0A 16 01 06 01 07 07 27 01 6F 0A 16 01 16 01 7F 12 16 01 16 01 7F 12 16 01 16 01 7F 12 16 01 16 01 7F 12 16 01 16 01 7F 12 16 01 16 01 7F 12 16 01 16 01 7F 12 16 01 16 01 7F 12 16 01 16 01 7F 12 16 01 FF`
 
-Replace gfx/pokegear/town_map.png with
+Replace gfx/pokegear/town_map.png with the file below, or a new image with new tiles. Keep it 128x40 with border tiles in the same place as the ones below.
 
 ![](https://cdn.discordapp.com/attachments/400679873539997697/586185380676763648/town_map.png)
 
@@ -213,5 +213,5 @@ Replace gfx/pokegear/pokegear.png with
 
 ![](https://cdn.discordapp.com/attachments/400679873539997697/586184974865006592/pokegear.png)
 
-Then, edit [gfx/pokegear/johto.bin](https://github.com/pret/pokecrystal/blob/master/gfx/pokegear/johto.bin) and [gfx/pokegear/kanto.bin](https://github.com/pret/pokecrystal/blob/master/gfx/pokegear/kanto.bin) to use your new tiles where you want them. Done!
+Then, edit [gfx/pokegear/johto.bin](https://github.com/pret/pokecrystal/blob/master/gfx/pokegear/johto.bin) and [gfx/pokegear/kanto.bin](https://github.com/pret/pokecrystal/blob/master/gfx/pokegear/kanto.bin) following the [Edit-the-Town-Map](https://github.com/pret/pokecrystal/wiki/Edit-the-Town-Map) tutorial.
 

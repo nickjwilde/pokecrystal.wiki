@@ -232,6 +232,7 @@ engine/pokedex/pokedex.asm
  .Area:
  ...
  	predef Pokedex_GetArea
+	call Pokedex_BlackOutBG
 +	call Pokedex_LoadGFX
 +	call Pokedex_LoadAnyFootprint
 

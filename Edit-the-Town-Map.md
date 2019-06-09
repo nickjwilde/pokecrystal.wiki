@@ -261,7 +261,33 @@ You can minimize those elements by making them only take up two rows. Edit [engi
  	ld [hl], $34
  	ret
 ```
-TODO - Remove the border when looking at a Pokemon's area
+
+```diff
+ Pokedex_GetArea:
+ 	...
+
+ .PlaceString_MonsNest:
+ 	hlcoord 0, 0
+ 	ld bc, SCREEN_WIDTH
+ 	ld a, " "
+ 	call ByteFill
+-	hlcoord 0, 1
+-	ld a, $06
+-	ld [hli], a
+-	ld bc, SCREEN_WIDTH - 2
+-	ld a, $07
+-	call ByteFill
+-	ld [hl], $17
+ 	call GetPokemonName
+ 	hlcoord 2, 0
+ 	call PlaceString
+ 	ld h, b
+ 	ld l, c
+ 	ld de, .String_SNest
+ 	call PlaceString
+ 	ret
+```
+
 Now you'll have more regional real estate:
 
 ![Screenshot](screenshots/town-map-no-borders.png)

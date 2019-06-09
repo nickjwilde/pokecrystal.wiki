@@ -3,7 +3,10 @@
 (Note that the GSC Town Map Editor doesn't support this improvement, so you'll have to manually edit the [gfx/pokegear/johto.bin](../blob/master/gfx/pokegear/johto.bin) and [gfx/pokegear/kanto.bin](../blob/master/gfx/pokegear/kanto.bin) files in a hex editor.)
 
 
-## TOC
+## Contents
+
+1. [Combine the Town Map and Pokégear graphics](#1-combine-the-town-map-and-pokégear-graphics)
+2. [Move the "extra" font graphics and use their space](#2-move-the-extra-font-graphics-and-use-their-space)
 
 
 ## 1. Combine the Town Map and Pokégear graphics

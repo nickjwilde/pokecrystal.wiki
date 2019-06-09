@@ -25,7 +25,7 @@ The initial script where you get the GS Ball is in [maps/GoldenrodPokecenter1F.a
 EnableGSBallScene:
 	ld a, BANK(sMobileEventIndex)
 	call GetSRAMBank
-	ld a, BATTLETOWERACTION_CHECKMOBILEEVENT
+	ld a, MOBILE_EVENT_OBJECT_GS_BALL
 	ld [sMobileEventIndex], a
 	jp CloseSRAM
 ```

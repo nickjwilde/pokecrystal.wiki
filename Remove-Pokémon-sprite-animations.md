@@ -1,7 +1,7 @@
 One of Pokémon Crystal's improvements to Gold and Silver was animating the Pokémon sprites. There are various reasons why you might want to remove this feature:
 
 - You're changing a lot of Pokémon and don't want to design animations for them all
-- You want the game to more closely resemble R/B/Y or G/S
+- You want the game to more closely resemble RBY or GS
 - You need the space for something else
 
 If you just want some of the Pokémon to not be animated, then as mentioned in the [new Pokémon tutorial](Add-a-new-Pokémon), you can just put `endanim` as the full contents of anim.asm and anim_idle.asm for those particular Pokémon. But if none if them will be animated, then you can save considerable ROM space by removing the entire animation system.

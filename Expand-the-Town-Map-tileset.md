@@ -23,7 +23,7 @@ Then edit [main.asm](../blob/master/main.asm):
 
 ```diff
  SECTION "bank77_2", ROMX
- 
+
  INCLUDE "engine/rtc/print_hours_mins.asm"
  INCLUDE "engine/events/diploma.asm"
  INCLUDE "engine/pokedex/pokedex_3.asm"
@@ -32,7 +32,7 @@ Then edit [main.asm](../blob/master/main.asm):
 -
 -PokegearGFX:
 -INCBIN "gfx/pokegear/pokegear.2bpp.lz"
-
+-
  INCLUDE "engine/pokemon/european_mail.asm"
 ```
 
@@ -90,7 +90,7 @@ Edit [engine/pokedex/pokedex.asm](../blob/master/engine/pokedex/pokedex.asm):
  	dw .Area
  	dw .Cry
  	dw .Print
- 
+
  .Area:
  	...
  	ld a, [wDexCurLocation]

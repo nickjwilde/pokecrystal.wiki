@@ -4,7 +4,7 @@ This is an alternative tutorial on how to expand the Town Map's Tileset. It has 
 
 ## Move text out of the way
 
-Follow steps 1 - 5 of [Expand-tilesets-from-192-to-255-tiles](Expand-tilesets-from-192-to-255-tiles) to move usable text from the bottom left part of VRAM. Skip if you've already done it.
+Follow steps 1 - 5 & 9 & 10 of [Expand-tilesets-from-192-to-255-tiles](Expand-tilesets-from-192-to-255-tiles) to move usable text from the bottom left part of VRAM. Skip if you've already done it.
 
 ## Replace tile IDs
 

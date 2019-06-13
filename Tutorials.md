@@ -49,7 +49,7 @@ Tutorials may use diff syntax to show edits:
 - [Unown puzzle chamber](Add-a-new-Unown-puzzle-chamber)
 - [Fishing rod](Add-a-new-fishing-rod)
 - [Battle transition](Add-a-new-battle-transition)
-- [Spawn point] (for Fly or Teleport)
+- [Spawn point (for Fly or Teleport)](https://github.com/pret/pokecrystal/wiki/Spawn-Point-(for-Fly-or-Teleport))
 
 
 ## How to edit the…

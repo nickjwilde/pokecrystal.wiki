@@ -28,6 +28,6 @@ Then edit data/maps/flypoints.asm
 ; Johto
         ...
         flypoint GOLDENROD, GOLDENROD_CITY
-        flypoint GLOBALTERMINAL, GLOBAL_TERMINAL`
++       flypoint GLOBALTERMINAL, GLOBAL_TERMINAL`
 
 Then compile your project and you're done

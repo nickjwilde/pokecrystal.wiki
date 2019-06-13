@@ -49,6 +49,7 @@ Tutorials may use diff syntax to show edits:
 - [Unown puzzle chamber](Add-a-new-Unown-puzzle-chamber)
 - [Fishing rod](Add-a-new-fishing-rod)
 - [Battle transition](Add-a-new-battle-transition)
+- [Spawn point] (for Fly or Teleport)
 
 
 ## How to edit the…
@@ -118,7 +119,6 @@ Feel free to contribute one of these!
 
 - Tutor move
 - Decoration for your room
-- Spawn point (for Fly or Teleport)
 - Wild data
 - Roaming Pokémon
 - Animated tiles

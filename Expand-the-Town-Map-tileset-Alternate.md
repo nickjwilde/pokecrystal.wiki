@@ -211,7 +211,7 @@ Open up [gfx/pokegear/phone.tilemap.rle](../blob/master/gfx/pokegear/phone.tilem
 
 Replace [gfx/pokegear/town_map.png](../blob/master/gfx/pokegear/town_map.png) with the file below, or a new image with new tiles. Keep it 128x40 with border tiles in the same place as the ones below.
 
-![gfx/pokegear/town_map.png](screenshots/expanded-town-map-tileset.png)
+![town_map.png](screenshots/expanded-town-map-tileset.png)
 
 ## Fix Pokedex
 

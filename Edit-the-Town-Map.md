@@ -160,7 +160,7 @@ You can minimize those elements by making them only take up two rows. Edit [engi
  .ok
  	farcall PokegearMap
 -	ld a, $07
--	ld bc, $12
+-	ld bc, SCREEN_WIDTH  - 2
 -	hlcoord 1, 2
 -	call ByteFill
 -	hlcoord 0, 2
@@ -232,7 +232,7 @@ You can minimize those elements by making them only take up two rows. Edit [engi
 -	hlcoord 1, 1
 -
 -; Middle row
--	ld bc, 18
+-	ld bc, SCREEN_WIDTH - 2
 -	ld a, " "
 -	call ByteFill
 -

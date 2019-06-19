@@ -790,7 +790,7 @@ These are tilemaps for the pocket name labels in pack_menu.png. Each one is thre
  .MenuData:
  	db STATICMENU_ENABLE_SELECT | STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
  	db 5, 8 ; rows, columns
- 	db 2 ; horizontal spacing
+ 	db SCROLLINGMENU_ITEMS_QUANTITY ; item format
  	dbw 0, wNumBalls
  	dba PlaceMenuItemName
  	dba PlaceMenuItemQuantity
@@ -805,7 +805,7 @@ These are tilemaps for the pocket name labels in pack_menu.png. Each one is thre
  .MenuData:
  	db STATICMENU_ENABLE_SELECT | STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP ; flags
  	db 5, 8 ; rows, columns
- 	db 2 ; horizontal spacing
+ 	db SCROLLINGMENU_ITEMS_QUANTITY ; item format
  	dbw 0, wNumBalls
  	dba PlaceMenuItemName
  	dba PlaceMenuItemQuantity
@@ -820,7 +820,7 @@ These are tilemaps for the pocket name labels in pack_menu.png. Each one is thre
 +.MenuData:
 +	db STATICMENU_ENABLE_SELECT | STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP | STATICMENU_CURSOR ; flags
 +	db 5, 8 ; rows, columns
-+	db 2 ; horizontal spacing
++	db SCROLLINGMENU_ITEMS_QUANTITY ; item format
 +	dbw 0, wNumBerries
 +	dba PlaceMenuItemName
 +	dba PlaceMenuItemQuantity
@@ -835,7 +835,7 @@ These are tilemaps for the pocket name labels in pack_menu.png. Each one is thre
 +.MenuData:
 +	db STATICMENU_ENABLE_SELECT | STATICMENU_ENABLE_LEFT_RIGHT | STATICMENU_ENABLE_START | STATICMENU_WRAP ; flags
 +	db 5, 8 ; rows, columns
-+	db 2 ; horizontal spacing
++	db SCROLLINGMENU_ITEMS_QUANTITY ; item format
 +	dbw 0, wNumBerries
 +	dba PlaceMenuItemName
 +	dba PlaceMenuItemQuantity

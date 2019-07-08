@@ -50,6 +50,7 @@ Tutorials may use diff syntax to show edits:
 - [Fishing rod](Add-a-new-fishing-rod)
 - [Battle transition](Add-a-new-battle-transition)
 - [Spawn point (for Fly or Teleport)](https://github.com/pret/pokecrystal/wiki/Spawn-Point-(for-Fly-or-Teleport))
+- [Level cap](Adding-level-caps)
 
 
 ## How to edit the…

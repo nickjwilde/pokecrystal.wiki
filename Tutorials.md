@@ -77,7 +77,7 @@ Tutorials may use diff syntax to show edits:
 - [Custom order for the Old Pokédex mode](Custom-order-for-the-Old-Pokédex-mode)
 - [Short beeping noise for low HP](Short-beeping-noise-for-low-HP)
 - [Remove the artificial save delay](Remove-the-artificial-save-delay)
-
+- [Option to show shiny colors in Pokédex](Option-to-show-shiny-colors-in-Pokédex)
 
 ## Removing features
 
@@ -134,7 +134,6 @@ Feel free to contribute one of these!
 - Third trainer card page for Kanto badges
 - Fourth stats page for caught data
 - Colored party menu icons (overworld or battle sprite colors)
-- Option to show shiny colors in Pokédex
 - Implement dynamic overhead+underfoot bridges
 - Gain experience from catching Pokémon
 - Trainer dialog and music change for their last Pokémon

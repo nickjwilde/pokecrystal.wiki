@@ -50,8 +50,8 @@ Tutorials may use diff syntax to show edits:
 - [Fishing rod](Add-a-new-fishing-rod)
 - [Battle transition](Add-a-new-battle-transition)
 - [Spawn point (for Fly or Teleport)](https://github.com/pret/pokecrystal/wiki/Spawn-Point-(for-Fly-or-Teleport))
-- [Level cap](Adding-level-caps)
-- [Instant text](adding-option-for-instant-text)
+- [Level cap](Add-a-new-level-cap)
+- [Text scrolling speed](Add-a-new-text-scrolling-speed)
 
 
 ## How to edit the…
@@ -79,6 +79,7 @@ Tutorials may use diff syntax to show edits:
 - [Short beeping noise for low HP](Short-beeping-noise-for-low-HP)
 - [Remove the artificial save delay](Remove-the-artificial-save-delay)
 - [Option to show shiny colors in Pokédex](Option-to-show-shiny-colors-in-Pokédex)
+
 
 ## Removing features
 

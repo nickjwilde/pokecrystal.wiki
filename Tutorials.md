@@ -51,6 +51,7 @@ Tutorials may use diff syntax to show edits:
 - [Battle transition](Add-a-new-battle-transition)
 - [Spawn point (for Fly or Teleport)](https://github.com/pret/pokecrystal/wiki/Spawn-Point-(for-Fly-or-Teleport))
 - [Level cap](Adding-level-caps)
+- [Instant text](adding-option-for-instant-text)
 
 
 ## How to edit the…

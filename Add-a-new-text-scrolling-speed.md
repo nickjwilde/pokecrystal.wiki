@@ -5,7 +5,7 @@ This tutorial details how to add an additional text speed option to the options 
 
 1. [Define wram constant](#1-define-wram-constant)
 2. [Add instant text to options](#2-add-instant-text-to-options)
-3. [Fix text speed while holding a or b](#3-fix-text-speed-while-holding-a-or-b)
+3. [Fix text speed while holding A or B](#3-fix-text-speed-while-holding-a-or-b)
 
 
 ## 1. Define wram constant

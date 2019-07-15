@@ -1,3 +1,5 @@
+**TODO**: Add context lines to the diffs, use diff syntax highlighting, and explain what this tutorial will accomplish.
+
 1. In engine/battle/experience.asm, go to line 9, `cp LOW(MAX_LEVEL + 1)`. This is what we first need to change. Before the `ld a, d` on the line before it, add
 ```
 +	ld a, [wLevelCap]

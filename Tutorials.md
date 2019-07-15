@@ -144,7 +144,6 @@ Feel free to contribute one of these!
 - Ghost and Silph Scope
 - Bill calls to switch boxes when one is full
 - Show quantity already in Pack in Marts
-- Instant text option
 - Items that act like HMs
 - Let Pokémon use HM moves just by being compatible with them (from [Coral](https://hax.iimarckus.org/post/45725/))
 - Nuzlocke mode (an in-game enforced [Nuzlocke Challenge](https://bulbapedia.bulbagarden.net/wiki/Nuzlocke_Challenge))

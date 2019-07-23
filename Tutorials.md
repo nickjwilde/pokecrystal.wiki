@@ -109,6 +109,7 @@ Tutorials may use diff syntax to show edits:
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 - [Use G/S SGB palettes for maps](Use-GS-SGB-palettes-for-maps)
 - [Add weather icons when selecting a move](Add-weather-icons-when-selecting-a-move)
+- [Gain experience from catching Pokémon](Gain-experience-from-catching-Pokémon)
 
 
 ## Assembly programming
@@ -140,7 +141,6 @@ Feel free to contribute one of these!
 - Fourth stats page for caught data
 - Colored party menu icons (overworld or battle sprite colors)
 - Implement dynamic overhead+underfoot bridges
-- Gain experience from catching Pokémon
 - Trainer dialog and music change for their last Pokémon
 - Change music instead of beeping SFX for low HP
 - Items that act like overworld moves

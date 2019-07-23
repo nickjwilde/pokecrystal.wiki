@@ -98,4 +98,4 @@ Here we placed the code right after the game determines that the foe is captured
 
 And just like that, you're ready to catch 'em all and raise your Pokémon in one fell swoop. 
 
-![Screenshot](screenshots/catch_exp.png)
+![Screenshot](screenshots/catch-exp.png)

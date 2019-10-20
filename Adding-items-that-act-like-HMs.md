@@ -1,5 +1,12 @@
 This tutorial will cover how to add items that act like HM Field moves, using CUT as an example.
 
+## Contents
+
+1. [Adding the item](#1-adding-the-item)
+2. [Fixing the success message](#2-fixing-the-success-message)
+3. [Fixing Oak's message](#3-fixing-oaks-message)
+4. [Including other HMs](#4-including-other-hms)
+
 ## 1. Adding the item
 
 Follow the guide on [adding new items](#Add-a-new-item) to create the item that will act like an HM. I changed ITEM_19 into CHAINSAW with the following:
@@ -53,7 +60,7 @@ TimeCapsule_CatchRateItems:
 
 ***
 
-I want my Chainsaw to act like the HM Cut, so I'll be using `CutFunction` in [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm). A list of HM Functions is at the end of this tutorial. Since these functions are in a different bank from the item effect functions, we just need to write a small function that can farcall our HM Function. [ engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm ):
+In this example, Chainsaw will act like the HM Cut, so we'll use `CutFunction` in [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm). A list of HM Functions is at the end of this tutorial. Since these functions are in a different bank from the item effect functions, we just need to write a small function that can farcall our HM Function. [ engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm ):
 
 ```Diff
 	dw EvoStoneEffect      ; WATER_STONE
@@ -68,9 +75,9 @@ I want my Chainsaw to act like the HM Cut, so I'll be using `CutFunction` in [en
 ```
 
 ## 2. Fixing the success message
-The above works, but it has a few flaws. Firstly, a message will pop up saying a Pokemon used the relevant HM Effect. There are several ways to change this, but the easiest is to edit the text that's displayed when your HM's effect script is run. The HM Effect scripts will be listed at the end.
+The above works, but it has a few flaws. Firstly, a message will pop up saying a Pokémon used the relevant HM Effect. There are several ways to change this, but the easiest is to edit the text that's displayed when your HM's effect script is run. The HM Effect scripts will be listed at the end.
 
-First, skip loading the Pokemon's name. At best this finds the first Pokemon that has cut, at worse it fails and the text is incorrect. [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
+First, skip loading the Pokémon's name. At best this finds the first Pokémon that has cut, at worse it fails and the text is incorrect. [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
 ```Diff
 Script_Cut:
@@ -90,7 +97,7 @@ UnknownText_0x1c05dd::
 	prompt
 ```
 
-### 3. Fixing Oak's message
+## 3. Fixing Oak's message
 
 As it stands, if you use your item and it fails, you'll be told the HM's error message AND be yelled at by Oak. To avoid this, we can introduce a new temporary var that can be used to skip Oak's message for HM-like-items.
 
@@ -170,6 +177,6 @@ All of these are in [engine/events/overworld.asm](../blob/master/engine/events/o
 * Fly does not show a message
 * `UsedSurfScript`
 * `Script_UsedStrength`
-* Flash does not show the Pokemon's name
+* Flash does not show the Pokémon's name
 * `Script_UsedWhirlpool`
 * `Script_UsedWaterfall`

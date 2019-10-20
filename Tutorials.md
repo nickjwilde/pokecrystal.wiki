@@ -79,6 +79,7 @@ Tutorials may use diff syntax to show edits:
 - [Short beeping noise for low HP](Short-beeping-noise-for-low-HP)
 - [Remove the artificial save delay](Remove-the-artificial-save-delay)
 - [Option to show shiny colors in Pokédex](Option-to-show-shiny-colors-in-Pokédex)
+- [Making items that act like HM Field Moves](Adding-items-that-act-like-HMs)
 
 
 ## Removing features
@@ -150,7 +151,6 @@ Feel free to contribute one of these!
 - Ghost and Silph Scope
 - Bill calls to switch boxes when one is full
 - Show quantity already in Pack in Marts
-- Items that act like HMs
 - Create an NPC or trainer which has a phone number with custom messages when called
 - E-mail system (receive mail from NPCs by accessing PC)
 - Implement a low health warning song similar to the one in Black and White versions

@@ -17,7 +17,7 @@ As of 0.3.7, we have these features that are little-used:
 
 ### Meaningless temporary labels
 
-Look for `UnknownText_*`, `UnknownScript_*`, `Unknown_*`, and `Function_*`.
+Look for `UnknownText_*`, `UnknownScript_*`, `Unknown_*`, `Function_*` and `MovementData_*`.
 
 
 ### Hard-coded "magic numbers"

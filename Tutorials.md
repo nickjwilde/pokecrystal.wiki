@@ -147,7 +147,7 @@ Feel free to contribute one of these!
 - Items that act like overworld moves
 - Show more than two Pokédex pages
 - Safari Game
-- Add a new playable character besides Kris and Ethan
+- Add a new playable character besides Kris and Gold
 - Ghost and Silph Scope
 - Bill calls to switch boxes when one is full
 - Show quantity already in Pack in Marts

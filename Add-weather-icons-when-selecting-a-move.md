@@ -150,4 +150,4 @@ That format can be continued to be used if whatever new weather effects equal on
 
 Here is a pre-made graphic for Hail made by Bronzeswagger if you decide to add Hail to your hack.
 
-![hail.png](screenshots/hail_icon.png
+![hail.png](screenshots/hail_icon.png)

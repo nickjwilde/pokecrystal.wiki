@@ -27,6 +27,11 @@ Edit [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm):
 ```diff
  _CGB_TrainerCard:
  	...
+.got_gender2
+	call FillBoxCGB
+	; top-right corner still uses the border's palette
+	hlcoord 18, 1, wAttrMap
+	ld [hl], $1
 -	hlcoord 2, 11, wAttrMap
 -	lb bc, 2, 4
 +	hlcoord 3, 10, wAttrMap

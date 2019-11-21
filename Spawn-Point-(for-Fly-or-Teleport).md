@@ -4,7 +4,7 @@ After successfully achieved the "[Add a new map and landmark](https://github.com
 
 Simply edit [constants/map_data_constants.asm]:
 
-```
+```diff
 ; johto
         const SPAWN_NEW_BARK
         ...
@@ -14,7 +14,7 @@ Simply edit [constants/map_data_constants.asm]:
 
 Then edit [data/maps/spawn_points.asm]:
 
-```
+```diff
 SpawnPoints:
    
         ...
@@ -24,7 +24,7 @@ SpawnPoints:
 
 Then edit [data/maps/flypoints.asm]
 
-```
+```diff
 Flypoints:
 
 ...
@@ -35,7 +35,8 @@ Flypoints:
 ```
 
 Then edit [constants/engine_flags.asm]
-```
+
+```diff
 ...
 ; wVisitedSpawns
                 const ENGINE_FLYPOINT_GOLDENROD
@@ -44,7 +45,7 @@ Then edit [constants/engine_flags.asm]
 
 Then edit [maps/GlobalTerminalOutSide.asm]
 
-```
+```diff
 ...
 GlobalTerminalOutside_MapScripts:
         db 0 ; scene scripts

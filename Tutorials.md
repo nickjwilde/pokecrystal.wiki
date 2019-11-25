@@ -52,7 +52,7 @@ Tutorials may use diff syntax to show edits:
 - [Spawn point (for Fly or Teleport)](https://github.com/pret/pokecrystal/wiki/Spawn-Point-(for-Fly-or-Teleport))
 - [Level cap](Add-a-new-level-cap)
 - [Text scrolling speed](Add-a-new-text-scrolling-speed)
-
+- [Scene script](https://github.com/pret/pokecrystal/wiki/Adding-a-Scene-Script)
 
 ## How to edit the…
 

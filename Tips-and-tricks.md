@@ -10,6 +10,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 - [Lowercasing Pokémon names cuts off their first letter](#lowercasing-pokémon-names-cuts-off-their-first-letter)
 - [Pan in cutscenes by making the player invisible](#pan-in-cutscenes-by-making-the-player-invisible)
 - [Prevent NPCs' heads from flipping when they walk down](#prevent-NPCs-heads-from-flipping-when-they-walk-down)
+- [Use HGSS behavior for fainting without saving on the S.S. Aqua](#use-hgss-behavior-for-fainting-without-saving-on-the-s.s.-aqua)
 
 
 ## Change the odds of encountering a shiny Pokémon
@@ -151,3 +152,49 @@ To disable this flipping for all overworld sprites, edit [data/sprites/facings.a
 ```
 
 Note that the player sprite in the naming screen and the Town Map are unaffected by this. Also, this prevents the bicycling player sprite from moving side to side.
+
+
+## Use HGSS behavior for fainting without saving on the S.S. Aqua
+
+You may have noticed how when you get on the S.S. Aqua or go to either port without saving, then white out, that you're taken to either your cabin or the Vermilion/Olivine Pokémon Center instead of the Pokémon Center you last used.
+To fix this (using the HGSS behavior), edit `.LeaveFastShipScript` in [maps/OlivinePort.asm](https://github.com/pret/pokecrystal/blob/master/maps/OlivinePort.asm) and [maps/VermilionPort.asm](https://github.com/pret/pokecrystal/blob/master/maps/VermilionPort.asm)
+
+```diff
+	applymovement PLAYER, MovementData_0x74a32
+	appear OLIVINEPORT_SAILOR1
+	setscene SCENE_DEFAULT
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+-	blackoutmod OLIVINE_CITY
+	end
+```
+
+```diff
+	applymovement PLAYER, MovementData_0x74ef3
+	appear VERMILIONPORT_SAILOR1
+	setscene SCENE_DEFAULT
+	setevent EVENT_FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN_TWIN_1
+	setevent EVENT_FAST_SHIP_CABINS_SE_SSE_GENTLEMAN
+	setevent EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP
+	clearevent EVENT_OLIVINE_PORT_PASSAGE_POKEFAN_M
+	setevent EVENT_FAST_SHIP_FIRST_TIME
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+-	blackoutmod VERMILION_CITY
+	end
+```
+
+Also edit `.EnterFastShipScript` in [maps/FastShip1F.asm](https://github.com/pret/pokecrystal/blob/master/maps/FastShip1F.asm)
+
+```diff
+	applymovement FASTSHIP1F_SAILOR1, MovementData_0x7520e
+	applymovement PLAYER, MovementData_0x75217
+	applymovement FASTSHIP1F_SAILOR1, MovementData_0x75211
+	pause 30
+	playsound SFX_BOAT
+	earthquake 30
+-	blackoutmod FAST_SHIP_CABINS_SW_SSW_NW
+	clearevent EVENT_FAST_SHIP_HAS_ARRIVED
+	checkevent EVENT_FAST_SHIP_FIRST_TIME
+	iftrue .SkipGrandpa
+	setscene SCENE_FASTSHIP1F_MEET_GRANDPA
+	end
+```

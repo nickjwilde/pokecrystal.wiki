@@ -40,6 +40,7 @@ Tutorials may use diff syntax to show edits:
 - [Party menu icon (up to 254)](Add-a-new-party-menu-icon)
 - [Overworld sprite](Add-a-new-overworld-sprite)
 - [Map object movement behavior](Add-a-new-map-object-movement-behavior)
+- [Player gender](Add-a-new-player-gender)
 - [Mart (with new dialog and more items)](Add-a-new-Mart)
 - [Music song](Add-a-new-music-song)
 - [Pack pocket](Add-a-new-Pack-pocket)
@@ -152,7 +153,6 @@ Feel free to contribute one of these!
 - Items that act like overworld moves
 - Show more than two Pokédex pages
 - Safari Game
-- Add a new playable character besides Kris and Gold
 - Ghost and Silph Scope
 - Bill calls to switch boxes when one is full
 - Show quantity already in Pack in Marts

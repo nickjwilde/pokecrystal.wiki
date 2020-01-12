@@ -117,7 +117,7 @@ Tutorials may use diff syntax to show edits:
 
 - [Items that act like HM field moves](Adding-items-that-act-like-HMs)
 - [Level cap](Level-cap)
-
+- [Customizable Pokédex Color](Customizable-Pokédex-Color)
 
 ## Assembly programming
 

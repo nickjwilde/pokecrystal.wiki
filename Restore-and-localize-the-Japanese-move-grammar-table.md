@@ -163,3 +163,5 @@ UsedMoveText_CheckObedience:
 	ld hl, .UsedInsteadText
 	ret
 ```
+
+Older versions of pokecrystal may use `db "@"` in place of `text_end`.

@@ -151,7 +151,8 @@ UsedMove2Text:
 +
 -UsedMove2Text:
 +UsedMove5Text:
-	text_far _UsedMove2Text
+-	text_far _UsedMove2Text
++	text_far _UsedMove5Text
 	text_asm
 UsedMoveText_CheckObedience:
 ; check obedience

@@ -60,6 +60,7 @@ Tutorials may use diff syntax to show edits:
 - [Town Map](Edit-the-Town-Map)
 - [Battle HUD](Edit-the-battle-HUD) (*TODO*)
 - [Male and female player colors](Edit-the-male-and-female-player-colors)
+- [Default Player and Rival names](Change-the-default-Player-and-Rival-names)
 
 
 ## Upgrades to existing features

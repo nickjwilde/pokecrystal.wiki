@@ -90,7 +90,7 @@ Add these graphics to gfx/battle/weather
 
 ![rain.png](screenshots/rain_icon.png)
 ![sun.png](screenshots/sun_icon.png)
-![sandstorm.png](screenshots/sandstorm_icon.png)
+![sandstorm.png](screenshots/sand_icon.png)
 
 Creat a new file called weather_images.asm in gfx/
 ```WeatherImages::

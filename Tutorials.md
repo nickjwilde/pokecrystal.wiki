@@ -43,6 +43,7 @@ Tutorials may use diff syntax to show edits:
 - [Player gender](Add-a-new-player-gender)
 - [Mart (with new dialog and more items)](Add-a-new-Mart)
 - [Music song](Add-a-new-music-song)
+- [Pokémon stats page](Add-a-fourth-stats-page)
 - [Pack pocket](Add-a-new-Pack-pocket)
 - [Radio channel](Add-a-new-radio-channel)
 - [Wild Pokémon slot](Add-a-new-wild-Pokémon-slot)
@@ -146,7 +147,6 @@ Feel free to contribute one of these!
 - More daily and weekly events
 - Third region
 - Third trainer card page for Kanto badges
-- Fourth stats page for caught data
 - Colored party menu icons (overworld or battle sprite colors)
 - Implement dynamic overhead+underfoot bridges
 - Trainer dialog and music change for their last Pokémon

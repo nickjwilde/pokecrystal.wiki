@@ -332,6 +332,7 @@ This is where we display the actual content of the orange page (as well as anoth
 +	; must be ORANGE_PAGE
 +	hlcoord 17, 5
 +.load_highlighted_square
++	ld a, $3a ; first of 4 large square tiles
  .load_square
  	push bc
  	ld [hli], a

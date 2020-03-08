@@ -82,6 +82,7 @@ Tutorials may use diff syntax to show edits:
 - [Short beeping noise for low HP](Short-beeping-noise-for-low-HP)
 - [Remove the artificial save delay](Remove-the-artificial-save-delay)
 - [Option to show shiny colors in Pokédex](Option-to-show-shiny-colors-in-Pokédex)
+- [Restore the GS Ball Celebi Event](Restore-the-GS-Ball-Celebi-Event)
 
 
 ## Removing features

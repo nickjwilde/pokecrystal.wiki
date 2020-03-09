@@ -255,7 +255,7 @@ Pokedex_DrawOptionScreenBG:
 	db "UNOWN MODE@"
 ```
 
-This is where we add the text displayed by the dex in the options menu. We had to change it from `.Mode` since it would force there to be a space between each line of the options, this way we guarantee that each line will be uniform.
+This is where we add the text displayed by the dex in the options menu. We had to change it from `.Modes` since it would force there to be a space between each line of the options, this way we guarantee that each line will be uniform.
 
 ```
 Pokedex_DrawColorScreenBG:
@@ -465,7 +465,7 @@ And finally this adds a desctription.
 
 ## 4. Making the Pokédex load the color
 
-Now that everything's set up on the Pokédex side, we it to actually load the correct color. Do some digging reveals that what we need is located in:
+Now that everything's set up on the Pokédex side, we need it to actually load the correct color. Doing some digging reveals that what we need is located in:
 
 [engine\gfx\cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm).
 
@@ -530,3 +530,5 @@ We replaced the inital load of `PREDEFPAL_POKEDEX` with a chain comparison that 
 ![Screenshot](https://i.imgur.com/dpYJ0QG.png)
 
 The palettes I used were the unused palettes of the original Pokémon sprites in Red/Blue, but you can use any palette you like. This also has freed up some space on the options screen to allow for other Pokédex modes in addition to what's already there!
+
+TODO: Cursor color

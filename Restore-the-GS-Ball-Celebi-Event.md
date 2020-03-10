@@ -57,7 +57,7 @@ GoldenrodPokecenter1F_GSBallSceneRight:
 
 And that's it. The GS Ball event has been successfully restored to its proper functionality, and you can now go onwards to Kurt (and Celebi!) with the GS Ball in tow.
 
-![Screenshot](screenshots/gs-ball.png)
+![Screenshot](https://i.imgur.com/agm7ate.png)
 
 ## 3. Other examples
 Now you know how the check works, it is possible to change the check into something else entirely.

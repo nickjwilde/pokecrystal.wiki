@@ -114,6 +114,7 @@ Tutorials may use diff syntax to show edits:
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 - [Use G/S SGB palettes for maps](Use-GS-SGB-palettes-for-maps)
 - [Gain experience from catching Pokémon](Gain-experience-from-catching-Pokémon)
+- [Smashing rocks has a chance to contain items](Smashing-rocks-has-a-chance-to-contain-items)
 
 
 ## Custom features

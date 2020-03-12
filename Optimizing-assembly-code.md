@@ -141,6 +141,15 @@ But do:
 ```asm
 	; 5 bytes, 5 cycles
 	sbc a         ; if carry, then $ff, else 0
+	and ONE - TWO ; $ff becomes ONE - TWO, 0 stays 0
+	add TWO       ; ONE - TWO becomes ONE, 0 becomes TWO
+```
+
+Or do:
+
+```asm
+	; 5 bytes, 5 cycles
+	sbc a         ; if carry, then $ff, else 0
 	and ONE ^ TWO ; $ff becomes ONE ^ TWO, 0 stays 0
 	xor TWO       ; ONE ^ TWO becomes ONE, 0 becomes TWO
 ```

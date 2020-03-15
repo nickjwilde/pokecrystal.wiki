@@ -310,9 +310,9 @@ But do:
 
 ```asm
 	; 7 bytes, 7 cycles
-	add a, LOW(Address)
+	add LOW(Address)
 	ld l, a
-	adc a, HIGH(Address)
+	adc HIGH(Address)
 	sub l
 	ld h, a
 ```

@@ -330,7 +330,7 @@ When possible, avoid doing:
 	dec hl ; 1 byte, 2 cycles
 ```
 
-If the low byte won't overflow, then do:
+If the low byte *definitely* won't overflow, then do:
 
 ```asm
 	inc l ; 1 byte, 1 cycle
@@ -339,6 +339,8 @@ If the low byte won't overflow, then do:
 ```asm
 	dec l ; 1 byte, 1 cycle
 ```
+
+This is applicable, for instance, if you're reading a data table via `hl` one byte at a time, it has no more than 256 entries, and it's in its own `SECTION` which has been `ALIGN`ed to 8 bits. It's unlikely to apply to pokecrystal's existing systems.
 
 
 ### Load from an address to `hl`

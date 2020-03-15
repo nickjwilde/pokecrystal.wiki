@@ -71,6 +71,7 @@ Tutorials may use diff syntax to show edits:
 - [Allow tiles to have different attributes in different blocks (including X and Y flip)](Allow-tiles-to-have-different-attributes-in-different-blocks-\(including-X-and-Y-flip\))
 - [Allow more than 15 `object_event`s per map](Allow-more-than-15-object_events-per-map)
 - [Improve the outdoor sprite system](Improve-the-outdoor-sprite-system)
+- [Improve the event initialization system](Improve-the-event-initialization-system)
 - [Expand the Town Map tileset](Expand-the-Town-Map-tileset)
 - [Increase Pokémon sprite animation size](Increase-Pokémon-sprite-animation-size)
 - [Allow more trainer parties, with individual DVs, stat experience, and nicknames](Allow-more-trainer-parties,-with-individual-DVs,-stat-experience,-and-nicknames)

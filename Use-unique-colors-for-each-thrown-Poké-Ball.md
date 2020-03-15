@@ -2,6 +2,8 @@ Gen 2 showed colored Poké Balls in battle, but the colors were picked from a li
 
 This tutorial will add unique colors for each type of Ball, although they'll all still use the same graphic.
 
+(The code for this feature was adapted from [Purified Crystal](https://github.com/SoupPotato/New-pokecrystal/).)
+
 
 ## Contents
 

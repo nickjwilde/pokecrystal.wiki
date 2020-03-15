@@ -231,8 +231,6 @@ But do:
 	add hl, hl ; 1 byte, 2 cycles
 ```
 
-(The `SpeciesItemBoost` routine in [engine/battle/effect_commands.asm](../../blob/master/engine/battle/effect_commands.asm#L2812-L2814) actually does this!)
-
 
 ### Add `a` to a 16-bit register
 

@@ -172,7 +172,7 @@ Edit [engine/battle_anims/helpers.asm](../blob/master/engine/battle_anims/helper
 +	ld [de], a
 +	; apply the updated colors to the palette RAM
 +	ld a, $1
-+	ld [hCGBPalUpdate], a
++	ldh [hCGBPalUpdate], a
 +	; restore the previous WRAM bank
 +	pop af
 +	ld [rSVBK], a

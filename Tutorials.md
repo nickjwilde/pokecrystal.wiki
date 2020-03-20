@@ -54,6 +54,7 @@ Tutorials may use diff syntax to show edits:
 - [Spawn point (for Fly or Teleport)](Add-a-new-spawn-point)
 - [Text scrolling speed](Add-a-new-text-scrolling-speed)
 - [Scene script](Add-a-new-scene-script)
+- [Move Tutor and new tutor moves](Move-Tutor-and-Tutor-Moves)
 
 
 ## How to edit the…

@@ -92,8 +92,10 @@ Add these graphics to gfx/battle/weather
 ![sun.png](screenshots/sun_icon.png)
 ![sandstorm.png](screenshots/sand_icon.png)
 
-Creat a new file called weather_images.asm in gfx/
-```WeatherImages::
+Create a new file called weather_images.asm in gfx/
+
+```
+WeatherImages::
 
 RainWeatherImage:
 INCBIN "gfx/battle/weather/rain.2bpp"

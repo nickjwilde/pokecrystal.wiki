@@ -631,6 +631,8 @@ But do:
 
 ### Call `hl`
 
+Don't do:
+
 ```asm
 	; 5 bytes, 8 cycles
 	(some code)

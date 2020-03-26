@@ -140,6 +140,16 @@ And don't do:
 .no_carry
 ```
 
+And if either is 0, don't do:
+
+```asm
+	; 5 bytes, 5 or 6 cycles
+	ld a, FOO    ; nor BAR
+	jr c, .carry ; nor jr nc
+	xor a
+.carry
+```
+
 But do:
 
 ```asm

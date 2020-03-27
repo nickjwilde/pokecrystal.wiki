@@ -247,6 +247,15 @@ Don't do:
 	adc 0
 ```
 
+And don't do:
+
+```asm
+	; 4 bytes, 4 cycles
+	ld b, a
+	ld a, 0
+	adc c
+```
+
 But do:
 
 ```asm
@@ -256,13 +265,22 @@ But do:
 	sub b
 ```
 
-And don't do:
+Also, don't do:
 
 ```asm
 	; 5 bytes, 5 cycles
 	ld b, a
 	ld a, N
 	adc 0
+```
+
+And don't do:
+
+```asm
+	; 5 bytes, 5 cycles
+	ld b, a
+	ld a, 0
+	adc N
 ```
 
 But do:

@@ -17,6 +17,7 @@ WikiTI's advice fully applies here:
 
 - [Registers](#registers)
   - [Set `a` to 0](#set-a-to-0)
+  - [Increment or decrement `a`](#increment-or-decrement-a)
   - [Invert the bits of `a`](#invert-the-bits-of-a)
   - [Set `a` to some constant minus `a`](#set-a-to-some-constant-minus-a)
   - [Set `a` to one constant or another depending on the carry flag](#set-a-to-one-constant-or-another-depending-on-the-carry-flag)
@@ -77,6 +78,29 @@ Don't use the optimized versions if you need to preserve flags. As such, `ld a, 
 	and a   ; sets flag Z if [wIsTrainerBattle] is 0
 	ld a, 0 ; sets a to 0 without affecting Z
 	jr nz, .is_trainer_battle
+```
+
+
+### Increment or decrement `a`
+
+When possible, avoid doing:
+
+```asm
+	add 1 ; 2 bytes, 2 cycles; sets carry for -1 to 0 overflow
+```
+
+```asm
+	sub 1 ; 2 bytes, 2 cycles; sets carry for 0 to -1 underflow
+```
+
+If you don't need to set the carry flag, then do:
+
+```asm
+	inc a ; 1 byte, 1 cycle
+```
+
+```asm
+	dec a ; 1 byte, 1 cycle
 ```
 
 
@@ -202,7 +226,7 @@ If `FOO` equals `BAR - 2`, then do:
 	sbc -BAR ; -1 becomes BAR - 2 aka FOO, 0 becomes BAR
 ```
 
-If `FOO` is 0 and `BAR` is 0 (i.e. set `a` to 0 if carry or 1 if not carry), then do:
+If `FOO` is 0 and `BAR` is 1 (i.e. set `a` to 0 if carry, or 1 if not carry), then do:
 
 ```asm
 	; 2 bytes, 2 cycles

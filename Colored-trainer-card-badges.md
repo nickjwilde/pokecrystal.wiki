@@ -115,10 +115,3 @@ This changes the Hive Badge, Plain Badge, Fog Badge, and Rising Badge to look be
 That's it!
 
 ![Screenshot](screenshots/badge-colors.png)
-
-Gives error when building the rom
-
-ERROR: main.asm(26) -> engine/gfx/color.asm(447) -> engine/gfx/cgb_layouts.asm(734) -> gfx/trainer_card/badges.pal(1):
-    'RGB' already defined in macros/gfx.asm(1)
-ERROR: main.asm(26) -> engine/gfx/color.asm(447) -> engine/gfx/cgb_layouts.asm(734) -> gfx/trainer_card/badges.pal(1):
-    syntax error

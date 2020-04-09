@@ -160,25 +160,25 @@ Edit [gfx/tilesets.asm](../blob/master/gfx/tilesets.asm):
 ```diff
  SECTION "Tileset Data 8", ROMX
 
- TilesetHoOhWordRoomMeta:
+ TilesetHoOhWordRoomMeta::
  INCBIN "data/tilesets/ho_oh_word_room_metatiles.bin"
 
- TilesetKabutoWordRoomMeta:
+ TilesetKabutoWordRoomMeta::
  INCBIN "data/tilesets/kabuto_word_room_metatiles.bin"
 
- TilesetOmanyteWordRoomMeta:
+ TilesetOmanyteWordRoomMeta::
  INCBIN "data/tilesets/omanyte_word_room_metatiles.bin"
 
- TilesetAerodactylWordRoomMeta:
+ TilesetAerodactylWordRoomMeta::
  INCBIN "data/tilesets/aerodactyl_word_room_metatiles.bin"
 +
-+TilesetMuseumGFX:
++TilesetMuseumGFX::
 +INCBIN "gfx/tilesets/museum.2bpp.lz"
 +
-+TilesetMuseumMeta:
++TilesetMuseumMeta::
 +INCBIN "data/tilesets/museum_metatiles.bin"
 +
-+TilesetMuseumColl:
++TilesetMuseumColl::
 +INCLUDE "data/tilesets/museum_collision.asm"
 ```
 

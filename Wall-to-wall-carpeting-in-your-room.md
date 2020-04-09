@@ -10,7 +10,7 @@ Let's say we want wall-to-wall carpeting, covering every square ~~inch~~ tile of
 
 ...Unless we can.
 
-(This feature was inspired by [Pokémon Crystal Clear](https://www.shockslayer.com/).)
+(This feature was inspired by [Crystal Clear](https://www.shockslayer.com/).)
 
 
 ## Contents

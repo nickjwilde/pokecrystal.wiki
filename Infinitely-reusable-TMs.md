@@ -18,7 +18,7 @@ All of those are relatively simple to do.
 5. [Do the same thing for Game Corner prize TMs](#5-do-the-same-thing-for-game-corner-prize-tms)
 6. [Don't have redundant ways of acquiring the same TM](#6-dont-have-redundant-ways-of-acquiring-the-same-tm)
 7. [Don't let Time Capsule traded Pokémon hold TMs](#7-dont-let-time-capsule-traded-pokémon-hold-tms)
-8. [Remove text references to TMs being single-use](8-remove-text-references-to-tms-being-single-use)
+8. [Remove text references to TMs being single-use](#8-remove-text-references-to-tms-being-single-use)
 
 ## 1. Don't consume TMs when they're used
 

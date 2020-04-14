@@ -556,6 +556,37 @@ Edit [data/items/catch_rate_items.asm](../blob/master/data/items/catch_rate_item
  	db 0 ; end
 ```
 
+## 8. Remove text references to TMs being single-use
+
+Edit [/maps/VioletGym.asm](../blob/master/maps/VioletGym.asm):
+
+```diff
+FalknerTMMudSlapText:
+	text "By using a TM, a"
+	line "#MON will"
+
+	para "instantly learn a"
+	line "new move."
+
+-	para "Think before you"
+-	line "act--a TM can be"
+-	cont "used only once."
+
+	para "TM31 contains"
+	line "MUD-SLAP."
+
+	para "It reduces the"
+	line "enemy's accuracy"
+
+	para "while it causes"
+	line "damage."
+
+	para "In other words, it"
+	line "is both defensive"
+	cont "and offensive."
+	done
+```
+
 That's everything!
 
 ![Screenshot](screenshots/infinite-tms.png)

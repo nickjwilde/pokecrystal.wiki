@@ -128,7 +128,7 @@ Edit [engine/events/misc_scripts.asm](../blob/master/engine/events/misc_scripts.
  	ret
 ```
 
-Edit [engine/events/misc_scripts_2.asm](../blob/master/engine/events/misc_scripts_2.asm):
+Edit [engine/events/hidden_item.asm](../blob/master/engine/events/hidden_item.asm):
 
 ```diff
  HiddenItemScript::

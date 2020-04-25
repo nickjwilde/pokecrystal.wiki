@@ -5,6 +5,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 
 - [Change the odds of encountering a shiny Pokémon](#change-the-odds-of-encountering-a-shiny-pokémon)
 - [Stop the blue palette from animating its white hue](#stop-the-blue-palette-from-animating-its-white-hue)
+- [Animate tiles even when textboxes are open](#animate-tiles-even-when-textboxes-are-open)
 - [Make overworld sprites darker at night](#make-overworld-sprites-darker-at-night)
 - [Enemy trainers have maximum happiness for a powerful Return](#enemy-trainers-have-maximum-happiness-for-a-powerful-return)
 - [Lowercasing Pokémon names cuts off their first letter](#lowercasing-pokémon-names-cuts-off-their-first-letter)
@@ -33,6 +34,29 @@ Also, the red Gyarados has hard-coded values for its DVs of 14/10/10/10; they're
 There are eight palettes used for tilesets: `GRAY`, `RED`, `GREEN`, `WATER`, `YELLOW`, `BROWN`, `ROOF`, and `TEXT`. It's called `WATER` instead of `BLUE` because its lightest hue gets animated for some tilesets, cycling between three colors. This makes water (and buoys, whirlpools, and waterfalls) look more dynamic, but it prevents you from making static blue tiles (like Mart roofs).
 
 To stop it, edit [engine/tilesets/tileset_anims.asm](../blob/master/engine/tilesets/tileset_anims.asm) and replace all the instances of `dw NULL, AnimateWaterPalette` with `dw NULL, WaitTileAnimation`.
+
+
+## Animate tiles even when textboxes are open
+
+Some tiles in tilesets are animated: water, flowers, whirpools, waterfalls, etc. In Gold and Silver they animated even when textboxes were open, but not in Crystal. To re-enable this, edit `AnimateTileset` in [home/video.asm](../blob/master/home/video.asm):
+
+```diff
+ AnimateTileset::
+ ; Only call during the first fifth of VBlank
+
+ 	ldh a, [hMapAnims]
+ 	and a
+ 	ret z
+
+-; Back out if we're too far into VBlank
+-	ldh a, [rLY]
+-	cp LY_VBLANK
+-	ret c
+-	cp LY_VBLANK + 7
+-	ret nc
+```
+
+(via [Crystal_](https://twitter.com/crystal_rby)'s [#OldGenFactOfTheDay](https://twitter.com/crystal_rby/status/1250089272725712904))
 
 
 ## Make overworld sprites darker at night

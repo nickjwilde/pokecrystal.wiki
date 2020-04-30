@@ -57,7 +57,7 @@ The actual color can be changed in [gfx/overworld/npc_sprites.pal](../blob/maste
 
 From [constants/map_data_constants.asm](../blob/master/constants/map_data_constants.asm):
 
-- `ENVIRONMENT_5`: An environment that seems neither outdoors nor indoors. You can't use Fly, Teleport, Dig, Escape Rope, or the Bicycle; and its colors change with the time of day, but unlike `TOWN` and `ROUTE` maps, they don't use the special outdoor water colors.
+- `ENVIRONMENT_5`: An environment that seems neither outdoors nor indoors. You can't use Fly, Teleport, Dig, Escape Rope, or the Bicycle; and its colors change with the time of day, but unlike `TOWN` and `ROUTE` maps, they don't use the special outdoor water colors. Gamefreak's source code calls it `pimg_SHIP`, suggesting it was intended for the deck of the S.S. Anne or Aqua.
 
 Use it in [data/maps/maps.asm](../blob/master/data/maps/maps.asm).
 

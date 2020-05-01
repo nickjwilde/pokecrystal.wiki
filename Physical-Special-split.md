@@ -53,7 +53,7 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
  	const WATER
  	const GRASS
  	const ELECTRIC
- 	const PSYCHIC
+ 	const PSYCHIC_TYPE
  	const ICE
  	const DRAGON
  	const DARK

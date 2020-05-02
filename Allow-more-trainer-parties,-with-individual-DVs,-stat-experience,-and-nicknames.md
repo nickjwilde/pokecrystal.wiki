@@ -351,7 +351,7 @@ Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_tr
 +
 +	ld a, [hli]
 +	cp "@"
-+	jr z, .not_nickname
++	jr z, .no_nickname
 +
 +	push de
 +
@@ -972,7 +972,7 @@ Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_tr
 -	ld a, [hli]
 +	call GetNextTrainerDataByte
  	cp "@"
- 	jr z, .not_nickname
+ 	jr z, .no_nickname
  
  	push de
  

@@ -85,7 +85,7 @@ Edit [main.asm](../blob/master/main.asm):
 -INCLUDE "gfx/pokemon/unown_frames.asm"
 ```
 
-And edit [pokecrystal.link](../blob/master/pokecrystal.link):
+And edit [layout.link](../blob/master/layout.link):
 
 ```diff
 -ROMX $34

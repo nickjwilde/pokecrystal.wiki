@@ -62,7 +62,8 @@ Edit [engine/menus/options_menu.asm](../blob/master/engine/menu/options_menu.asm
  	ld a, c
  	and a
  	jr nz, .Decrease
- 	ld c, OPT_TEXT_SPEED_NONE + 1
+-       ld c, OPT_TEXT_SPEED_SLOW + 1
++ 	ld c, OPT_TEXT_SPEED_NONE + 1
 ```
 
 This will make it cycleable in the options menu but it won't actually work quite yet. We still need to define its string and load the correct previous & next value into registers, otherwise it won't display the selected value correctly.

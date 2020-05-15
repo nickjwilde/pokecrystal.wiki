@@ -100,7 +100,7 @@ Moves:
 +	move BEAT_UP,      EFFECT_BEAT_UP,            10, DARK,     PHYSICAL, 100, 10,   0
 ```
 
-You'll have to assign the right category—`PHYSICAL`, `SPECIAL`, or `STATUS`—to all 251 moves, right after their types. There's a file which already does this with the default pokecrystal moves [here](https://gitgud.io/pfero/axyllagame/blob/b545f49f30cef9c0d567e715cd58a123c6ac31c8/data/moves/moves.asm). (Note: that file also changes Curse's type from `CURSE_T` to `GHOST`.)
+You'll have to assign the right category—`PHYSICAL`, `SPECIAL`, or `STATUS`—to all 251 moves, right after their types. There's a file which already does this with the default pokecrystal moves [here](https://github.com/futuresushi/tourmaline/blob/master/docs/assets/moves-pss.asm). (Note: that file also changes Curse's type from `CURSE_T` to `GHOST`.)
 
 
 ## 3. Mask out the category in `PrintMoveType`

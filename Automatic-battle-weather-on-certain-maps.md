@@ -110,13 +110,18 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 +	and a
 +	ret z ; end
 +	cp b
-+	ld a, [hli] ; map, ignored if taking jump
-+	jr nz, .wrong ; the jump after `.wrong` will be taken as well
++	jr nz, .wrong_group
++	ld a, [hli] ; map
 +	cp c
-+.wrong
-+	ld a, [hli] ; weather, ignored if taking jump
-+	jr nz, .loop
++	jr nz, .wrong_map
++	ld a, [hl] ; weather
 +	ret
++
++.wrong_group:
++	inc hl ; skip map
++.wrong_map
++	inc hl ; skip weather
++	jr .loop
 +
 +INCLUDE "data/battle/automatic_weather.asm"
 ```

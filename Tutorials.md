@@ -75,6 +75,7 @@ Tutorials may use diff syntax to show edits:
 - [Improve the event initialization system](Improve-the-event-initialization-system)
 - [Expand the Town Map tileset](Expand-the-Town-Map-tileset)
 - [Increase Pokémon sprite animation size](Increase-Pokémon-sprite-animation-size)
+- [Color party menu icons by species](Color-party-menu-icons-by-species)
 - [Allow more trainer parties, with individual DVs, stat experience, and nicknames](Allow-more-trainer-parties,-with-individual-DVs,-stat-experience,-and-nicknames)
 - [Colored trainer card badges](Colored-trainer-card-badges)
 - [Show the tops of leaders' heads on the trainer card](Show-the-tops-of-leaders-heads-on-the-trainer-card)
@@ -138,7 +139,6 @@ Tutorials may use diff syntax to show edits:
 
 Feel free to contribute one of these!
 
-- Tutor move
 - Decoration for your room
 - Mail item
 - Phone contact
@@ -154,7 +154,6 @@ Feel free to contribute one of these!
 - More daily and weekly events
 - Third region
 - Third trainer card page for Kanto badges
-- Colored party menu icons (overworld or battle sprite colors)
 - Implement dynamic overhead+underfoot bridges
 - Trainer dialog and music change for their last Pokémon
 - Change music instead of beeping SFX for low HP

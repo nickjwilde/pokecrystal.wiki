@@ -135,10 +135,10 @@ This is caused by `InitEnemyTrainer` in [engine/battle/core.asm](../blob/master/
 This is caused by `PlayBattleMusic` in [engine/battle/start_battle.asm](../blob/master/engine/battle/start_battle.asm). The routine's logic is:
 
 1. If `[wBattleType]` is `BATTLETYPE_SUICUNE` or `BATTLETYPE_ROAMING`, play `MUSIC_SUICUNE_BATTLE`.
-2. If it's a wild battle...
-   1. ...if we're in Kanto, play `MUSIC_KANTO_WILD_BATTLE`.
-   2. ...if it's night (and we must be in Johto), play `MUSIC_JOHTO_WILD_BATTLE_NIGHT`.
-   3. ...if we must be in Johto during morning or day, play `MUSIC_JOHTO_WILD_BATTLE`.
+2. If it's a wild battle, check the region and time.
+   1. If we're in Kanto, play `MUSIC_KANTO_WILD_BATTLE`.
+   2. If it's night (and we must be in Johto), play `MUSIC_JOHTO_WILD_BATTLE_NIGHT`.
+   3. We must be in Johto during morning or day; play `MUSIC_JOHTO_WILD_BATTLE`.
 3. It must be a trainer battle; check the values of `[wOtherTrainerClass]` and `[wOtherTrainerID]`:
    1. If `[wOtherTrainerClass]` is `CHAMPION` or `RED`, play `MUSIC_CHAMPION_BATTLE`.
    2. If `[wOtherTrainerClass]` is `GRUNTM` or `GRUNTF`, play `MUSIC_ROCKET_BATTLE`. (They should have included `EXECUTIVEM`, `EXECUTIVEF`, and `SCIENTIST` too…)

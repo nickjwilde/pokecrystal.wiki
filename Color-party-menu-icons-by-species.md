@@ -69,26 +69,26 @@ Create **data/pokemon/menu_icon_pals.asm**:
 +ENDM
 +
 +MonMenuIconPals:
-+	; normal, shiny
-+	icon_pals TEAL, GREEN    ; BULBASAUR
-+	icon_pals TEAL, GREEN    ; IVYSAUR
-+	icon_pals TEAL, GREEN    ; VENUSAUR
-+	icon_pals RED, BROWN     ; CHARMANDER
-+	icon_pals RED, BROWN     ; CHARMELEON
-+	icon_pals RED, PURPLE    ; CHARIZARD
-+	icon_pals BLUE, TEAL     ; SQUIRTLE
-+	icon_pals BLUE, TEAL     ; WARTORTLE
-+	icon_pals BLUE, TEAL     ; BLASTOISE
++	;         normal, shiny
++	icon_pals TEAL,   GREEN  ; BULBASAUR
++	icon_pals TEAL,   GREEN  ; IVYSAUR
++	icon_pals TEAL,   GREEN  ; VENUSAUR
++	icon_pals RED,    BROWN  ; CHARMANDER
++	icon_pals RED,    BROWN  ; CHARMELEON
++	icon_pals RED,    PURPLE ; CHARIZARD
++	icon_pals BLUE,   TEAL   ; SQUIRTLE
++	icon_pals BLUE,   TEAL   ; WARTORTLE
++	icon_pals BLUE,   TEAL   ; BLASTOISE
 +	...
-+	icon_pals GREEN, TEAL    ; LARVITAR
-+	icon_pals BLUE, PURPLE   ; PUPITAR
-+	icon_pals GREEN, BROWN   ; TYRANITAR
-+	icon_pals BLUE, TEAL     ; LUGIA
-+	icon_pals RED, BROWN     ; HO_OH
-+	icon_pals GREEN, PINK    ; CELEBI
-+	icon_pals RED, RED       ; 252
-+	icon_pals RED, BLUE      ; EGG
-+	icon_pals RED, RED       ; 254
++	icon_pals GREEN,  TEAL   ; LARVITAR
++	icon_pals BLUE,   PURPLE ; PUPITAR
++	icon_pals GREEN,  BROWN  ; TYRANITAR
++	icon_pals BLUE,   TEAL   ; LUGIA
++	icon_pals RED,    BROWN  ; HO_OH
++	icon_pals GREEN,  PINK   ; CELEBI
++	icon_pals RED,    RED    ; 252
++	icon_pals RED,    BLUE   ; EGG
++	icon_pals RED,    RED    ; 254
 ```
 
 Then edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm):

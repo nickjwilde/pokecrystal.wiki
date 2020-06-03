@@ -9,7 +9,7 @@ Simply edit [constants/map_data_constants.asm]:
         const SPAWN_NEW_BARK
         ...
         const SPAWN_GOLDENROD
-+       const SPAWN_GLOBALTERMINAL`
++       const SPAWN_GLOBALTERMINAL
 ```
 
 Then edit [data/maps/spawn_points.asm]:
@@ -31,7 +31,7 @@ Flypoints:
 ; Johto
         ...
         flypoint GOLDENROD, GOLDENROD_CITY
-+       flypoint GLOBALTERMINAL, GLOBAL_TERMINAL`
++       flypoint GLOBALTERMINAL, GLOBAL_TERMINAL
 ```
 
 Then edit [constants/engine_flags.asm]
@@ -40,7 +40,18 @@ Then edit [constants/engine_flags.asm]
 ...
 ; wVisitedSpawns
                 const ENGINE_FLYPOINT_GOLDENROD
-+               const ENGINE_FLYPOINT_GLOBALTERMINAL`
++               const ENGINE_FLYPOINT_GLOBALTERMINAL
+```
+
+Then edit [data/engine_flags.asm]
+
+```diff
+EngineFlags:
+        ...
+        ; fly
+        ...
+        engine_flag wVisitedSpawns, SPAWN_GOLDENROD
++       engine_flag wVisitedSpawns, SPAWN_GLOBALTERMINAL
 ```
 
 Then edit [maps/GlobalTerminalOutSide.asm]
@@ -54,7 +65,7 @@ GlobalTerminalOutside_MapScripts:
 
 + .Flypoint:
 +       setflag ENGINE_FLYPOINT_GLOBALTERMINAL
-+       return`
++       return
 ```
 
 Then compile your project and you're done

@@ -56,7 +56,7 @@ Finally, edit [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm):
 
 These will be the eight possible colors for all 251 Pokémon (and Eggs). You can choose any colors you want, but the first two will have to be red and blue respectively, since the Fly map uses those for the player sprite at the same time as it shows the Flying Pokémon. (`InitPartyMenuOBPals` used to *only* load those first two, since they're all that was needed: Chris and the Pokémon were red, Kris was blue.)
 
-(If you've followed [the tutorial to edit the player colors)[Edit-the-male-and-female-player-colors], and/or [the tutorial to add a third player choice](Add-a-new-player-gender), that's fine; just make sure that the possible player colors all correspond to identical Pokémon icon colors.)
+(If you've followed [the tutorial to edit the player colors](Edit-the-male-and-female-player-colors), and/or [the tutorial to add a third player choice](Add-a-new-player-gender), that's fine; just make sure that the possible player colors all correspond to identical Pokémon icon colors.)
 
 
 ## 2. Assign the palettes to Pokémon

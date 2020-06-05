@@ -220,7 +220,7 @@ TryCutOW::
 +	ld [wCurItem], a
 +	ld hl, wNumItems
 +	call CheckItem
-	jr c, .cant_cut
++	jr nc, .cant_cut
 ```
 
 This removes the checks for an eligible pokemon and badge, and just checks for the item in the bag.

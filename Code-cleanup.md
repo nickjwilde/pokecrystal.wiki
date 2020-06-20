@@ -68,7 +68,10 @@ The convention that should be used is as follows:
 Namely determining the purpose of them and when they should be defined.
 
 
-### Unused/Unreferenced
+### Unused/Unreferenced/Stubs
 
-- `unused` is a keyword that may be used to denote code or data that is referenced but never used, through branches that are never taken during normal gameplay
-- `unreferenced` is a keyword that's used to denote code or data that's never references, thus can never be used, even with glitches, short of ACE.
+Currently, a mixture of `UnusedFunction`, `Unreferenced_Function` and `StubbedFunction` is being used. This should be changed, where appropriate names can be given, to comments right after the label in question, meaning the following:
+
+- `unused` for code or data that is referenced but never used, through branches that are never taken during normal gameplay
+- `unreferenced` for code or data that's never referenced, thus can never be used, even with glitches, short of arbitrary code execution
+- `stub` for functions that were supposed to do something but don't, because their functionality was removed

@@ -651,10 +651,10 @@ But do:
 
 ```asm
 	; 6 bytes, 8 cycles
-	ld hl, Address + 1
-	ld a, [hld]
-	ld h, [hl]
-	ld l, a
+	ld hl, Address
+	ld a, [hli]
+	ld l, [hl]
+	ld h, a
 ```
 
 

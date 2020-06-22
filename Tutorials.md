@@ -23,6 +23,7 @@ Tutorials may use diff syntax to show edits:
 
 - [Tips and tricks](Tips-and-tricks)
 - [Useful unused data and routines](Useful-unused-data-and-routines)
+- [Discovering GameShark cheat codes](Discovering-GameShark-cheat-codes)
 
 
 ## How to add a new…

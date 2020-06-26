@@ -811,6 +811,18 @@ Don't do:
 	cp 0 ; 2 bytes, 2 cycles
 ```
 
+And don't do:
+
+```asm
+	or 0 ; 2 bytes, 2 cycles
+```
+
+And don't do:
+
+```asm
+	and $ff ; 2 bytes, 2 cycles
+```
+
 But do:
 
 ```asm

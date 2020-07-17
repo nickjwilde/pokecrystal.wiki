@@ -100,19 +100,19 @@ And edit [maps/PlayersHouse2F.asm](../blob/master/maps/PlayersHouse2F.asm):
  	checkevent EVENT_INITIALIZED_EVENTS
  	iftrue .SkipInitialization
  	jumpstd initializeevents
- 	return
+ 	endcallback
 
  .SkipInitialization:
- 	return
+ 	endcallback
 
  .SetSpawn:
  	special ToggleMaptileDecorations
- 	return
+ 	endcallback
 
 -	db 0, 0, 0 ; filler
 +.RenderCarpet:
 +	special CoverTilesWithCarpet
-+	return
++	endcallback
 ```
 
 Each type of callback is called at a specific point in the map setup process. If a map defines a `MAPCALLBACK_TILES` callback, it gets called after the blocks are all loaded, and has the opportunity to change them. Here, the `.SetSpawn` callback needs to run at that point in order to change blocks, like replacing the bed or adding a potted plant. It's also responsible for changing the carpet blocks, but of course we're about to edit that.

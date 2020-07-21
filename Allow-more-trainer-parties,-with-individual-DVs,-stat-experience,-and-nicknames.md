@@ -99,7 +99,7 @@ Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_tr
 
  .cal2
  	ld a, BANK(sMysteryGiftTrainer)
- 	call GetSRAMBank
+ 	call OpenSRAM
 +	ld a, TRAINERTYPE_MOVES
 +	ld [wOtherTrainerType], a
  	ld de, sMysteryGiftTrainer
@@ -930,7 +930,7 @@ Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_tr
 
  .cal2
  	ld a, BANK(sMysteryGiftTrainer)
- 	call GetSRAMBank
+ 	call OpenSRAM
  	ld a, TRAINERTYPE_MOVES
  	ld [wOtherTrainerType], a
  	ld de, sMysteryGiftTrainer

@@ -476,7 +476,7 @@ Edit [engine/pokedex/pokedex.asm](../blob/master/engine/pokedex/pokedex.asm):
 
  Pokedex_LoadUnownFont:
  	ld a, BANK(sScratch)
- 	call GetSRAMBank
+ 	call OpenSRAM
  	ld hl, UnownFont
  	ld de, sScratch + $188
  	ld bc, 39 tiles

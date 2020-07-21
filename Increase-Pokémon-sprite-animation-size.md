@@ -129,7 +129,7 @@ Edit [engine/gfx/load_pics.asm](../blob/master/engine/gfx/load_pics.asm):
 ```diff
  _GetFrontpic:
 +	ld a, BANK(sEnemyFrontpicTileCount)
-+	call GetSRAMBank
++	call OpenSRAM
  	push de
  	call GetBaseData
  	ld a, [wBasePicSize]

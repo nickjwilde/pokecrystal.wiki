@@ -7,6 +7,7 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [Maps that don't display a location sign](#maps-that-dont-display-a-location-sign)
 - [Outdoor maps within indoor maps don't confuse Dig or Escape Rope](#outdoor-maps-within-indoor-maps-dont-confuse-dig-or-escape-rope)
 - [Landmark limits when scrolling in the Town Map](#landmark-limits-when-scrolling-in-the-town-map)
+- [Spawn points when you start and finish the game](#spawn-points-when-you-start-and-finish-the-game)
 - [Trainer classes with different battle music](#trainer-classes-with-different-battle-music)
 - [`RIVAL1`'s first Pokémon has no held item](#rival1s-first-pokémon-has-no-held-item)
 - [`RIVAL1` and `RIVAL2` don't print their trainer class in battle](#rival1-and-rival2-dont-print-their-trainer-class-in-battle)
@@ -113,6 +114,33 @@ TownMap_GetKantoLandmarkLimits:
 ```
 
 If you access a map that's outside the limits, then scrolling through the Town Map can underflow and go past the defined landmark data, displaying garbage. ([Video](https://www.youtube.com/watch?v=r32agevxdw4))
+
+
+## Spawn points when you start and finish the game
+
+These are defined in [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm):
+
+```asm
+	ld a, LANDMARK_NEW_BARK_TOWN
+	ld [wPrevLandmark], a
+
+	ld a, SPAWN_HOME
+	ld [wDefaultSpawnpoint], a
+```
+
+```asm
+.SpawnAfterE4:
+	ld a, SPAWN_NEW_BARK
+	ld [wDefaultSpawnpoint], a
+	call PostCreditsSpawn
+	jp FinishContinueFunction
+
+SpawnAfterRed:
+	ld a, SPAWN_MT_SILVER
+	ld [wDefaultSpawnpoint], a
+```
+
+(The maps and coordinates that correspond to those spawn points are not hard-coded; they're in the `SpawnPoints` table in [data/maps/spawn_points.asm](../blob/master/data/maps/spawn_points.asm).)
 
 
 ## `RIVAL1`'s first Pokémon has no held item

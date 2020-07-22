@@ -131,7 +131,7 @@ Edit [engine/events/whiteout.asm](../blob/master/engine/events/whiteout.asm):
 +	special FadeOutPalettes
 +	pause 40
 +	special HealParty
- 	jumpstd bugcontestresultswarp
+ 	jumpstd BugContestResultsWarpScript
  
  .WhitedOutText:
  	; is out of useable #MON!  whited out!

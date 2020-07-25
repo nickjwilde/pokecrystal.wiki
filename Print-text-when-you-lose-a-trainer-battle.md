@@ -41,7 +41,7 @@ Anyway, it's quite simple to enable this feature. Edit [engine/battle/core.asm](
 +	ld hl, wLossTextPointer
 +	ld a, [hli]
 +	ld h, [hl]
-+	and h
++	or h
 +	jr z, .no_loss_text
  
  ; Remove the enemy from the screen.

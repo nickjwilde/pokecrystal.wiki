@@ -382,50 +382,50 @@ Note the use of "¯" in some landmark names. That character gets treated as a li
 Create **maps/GlobalTerminalOutside.asm**:
 
 ```diff
-+	object_const_def ; object_event constants
++	object_const_def
 +	const GLOBALTERMINALOUTSIDE_ROCKET
 +
 +GlobalTerminalOutside_MapScripts:
-+	db 0 ; scene scripts
++	def_scene_scripts
 +
-+	db 0 ; callbacks
++	def_callbacks
 +
 +GlobalTerminalOutside_MapEvents:
 +	db 0, 0 ; filler
 +
-+	db 1 ; warp events
++	def_warp_events
 +	warp_event  8, 13, GLOBAL_TERMINAL_1F, 1
 +
-+	db 0 ; coord events
++	def_coord_events
 +
-+	db 0 ; bg events
++	def_bg_events
 +
-+	db 1 ; object events
++	def_object_events
 +	object_event 24, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityRocketScoutScript, EVENT_GOLDENROD_CITY_ROCKET_SCOUT
 ```
 
 And create **maps/GlobalTerminal1F.asm**:
 
 ```diff
-+	object_const_def ; object_event constants
++	object_const_def
 +
 +GlobalTerminal1F_MapScripts:
-+	db 0 ; scene scripts
++	def_scene_scripts
 +
-+	db 0 ; callbacks
++	def_callbacks
 +
 +GlobalTerminal1F_MapEvents:
 +	db 0, 0 ; filler
 +
-+	db 2 ; warp events
++	def_warp_events
 +	warp_event  8, 11, GLOBAL_TERMINAL_OUTSIDE, 1
 +	warp_event  9, 11, GLOBAL_TERMINAL_OUTSIDE, 1
 +
-+	db 0 ; coord events
++	def_coord_events
 +
-+	db 0 ; bg events
++	def_bg_events
 +
-+	db 0 ; object events
++	def_object_events
 ```
 
 The only events defined so far are warps, so you can use the doors into and out of the Global Terminal building. (Their coordinates can be found with Polished Map's "Event Cursor" tool.)
@@ -435,6 +435,8 @@ The only events defined so far are warps, so you can use the doors into and out 
 Writing event scripts is beyond the scope of this tutorial, but you can refer to [docs/map_event_scripts.md](../blob/master/docs/map_event_scripts.md) and [docs/event_commands.md](../blob/master/docs/event_commands.md) for help, and of course use existing map scripts for reference.
 
 You'll probably want a variety of NPCs in the Global Terminal, some from regions beyond Johto and Kanto, maybe with unique items and Pokémon to trade. It's a tall building, with room for more floors than just the one in this example. Or, of course, design your own map. :P
+
+Note that before August 2020, maps did not have `def_*` macros, so they had to manually declare their quantities of `scene_script`s, `callback`s, `warp_event`s, etc. So instead of `def_warp_events`, you would have `db 1` or `db 2`, depending on how many `warp_event`s the map has. If any of those `db` values were wrong, the map could glitch or crash when you enter it.
 
 
 ## 9. Include the block and script data

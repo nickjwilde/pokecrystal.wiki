@@ -93,7 +93,7 @@ The core idea here is to use the `pokemart` script command, passing it a mart ty
 Edit [maps/GoldenrodDeptStore3F.asm](../blob/master/maps/GoldenrodDeptStore3F.asm):
 
 ```diff
- 	object_const_def ; object_event constants
+ 	object_const_def
  	const GOLDENRODDEPTSTORE3F_CLERK
 +	const GOLDENRODDEPTSTORE3F_CLERK2
  	const GOLDENRODDEPTSTORE3F_SUPER_NERD
@@ -117,8 +117,7 @@ Edit [maps/GoldenrodDeptStore3F.asm](../blob/master/maps/GoldenrodDeptStore3F.as
 
  ...
 
--	db 3 ; object events
-+	db 4 ; object events
+ 	def_object_events
  	object_event  6,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FClerkScript, -1
 +	object_event  7,  1, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FClerk2Script, -1
  	object_event 12,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStore3FSuperNerdScript, -1

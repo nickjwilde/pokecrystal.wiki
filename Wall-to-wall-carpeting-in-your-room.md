@@ -82,10 +82,9 @@ And edit [maps/PlayersHouse2F.asm](../blob/master/maps/PlayersHouse2F.asm):
 
 ```diff
  PlayersHouse2F_MapScripts:
- 	db 0 ; scene scripts
+ 	def_scene_scripts
 
--	db 2 ; callbacks
-+	db 3 ; callbacks
+ 	def_callbacks
  	callback MAPCALLBACK_NEWMAP, .InitializeRoom
  	callback MAPCALLBACK_TILES, .SetSpawn
 +	callback MAPCALLBACK_GRAPHICS, .RenderCarpet

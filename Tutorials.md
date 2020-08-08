@@ -128,6 +128,7 @@ Tutorials may use diff syntax to show edits:
 - [Level cap](Level-cap)
 - [Customizable Pokédex Color](Customizable-Pokédex-Color)
 - [Wall-to-wall carpeting in your room](Wall-to-wall-carpeting-in-your-room)
+- [Add more music that changes at night](Add-more-music-that-changes-at-night)
 
 
 ## Assembly programming

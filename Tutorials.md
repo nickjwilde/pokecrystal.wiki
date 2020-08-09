@@ -128,6 +128,7 @@ Tutorials may use diff syntax to show edits:
 - [Level cap](Level-cap)
 - [Customizable Pokédex Color](Customizable-Pokédex-Color)
 - [Wall-to-wall carpeting in your room](Wall-to-wall-carpeting-in-your-room)
+- [Disable jumping over ledges onto obstacle tiles or NPCs](Disable-jumping-over-ledges-onto-obstacle-tiles-or-NPCs)
 - [Add more music that changes at night](Add-more-music-that-changes-at-night)
 
 

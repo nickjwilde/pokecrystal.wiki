@@ -1429,3 +1429,5 @@ Unless I've missed something, that's all the RTC-related features and content, n
 ![Screenshot](screenshots/evening.png)
 
 There are some features limited to night that I left alone, so they aren't extended to happen in the evening. Two in particular: Officer trainers only battle you at night, and phone call trainers who give you items only change behavior at night. So in the evening, they act like it's morning or day.
+
+TODO: Polished Map support

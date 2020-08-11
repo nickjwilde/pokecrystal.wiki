@@ -121,6 +121,7 @@ Tutorials may use diff syntax to show edits:
 - [Gain experience from catching Pokémon](Gain-experience-from-catching-Pokémon)
 - [Use unique colors for each thrown Poké Ball](Use-unique-colors-for-each-thrown-Poké-Ball)
 - [Smashing rocks has a chance to contain items](Smashing-rocks-has-a-chance-to-contain-items)
+- [How To Add a Pocket PC](How-To-Add-a-Pocket-PC)
 
 
 ## Custom features

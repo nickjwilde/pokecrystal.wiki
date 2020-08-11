@@ -82,6 +82,7 @@ Tutorials may use diff syntax to show edits:
 - [Show the tops of leaders' heads on the trainer card](Show-the-tops-of-leaders-heads-on-the-trainer-card)
 - [Print text when you lose a trainer battle](Print-text-when-you-lose-a-trainer-battle)
 - [Correct grammar for plural trainers like Twins](Correct-grammar-for-plural-trainers-like-Twins)
+- [Make evening the fourth time of day](Make-evening-the-fourth-time-of-day)
 - [Custom order for the Old Pokédex mode](Custom-order-for-the-Old-Pokédex-mode)
 - [Short beeping noise for low HP](Short-beeping-noise-for-low-HP)
 - [Remove the artificial save delay](Remove-the-artificial-save-delay)

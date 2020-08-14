@@ -8,6 +8,8 @@ The whole feature is restricted to storing times of day in two bits. That's enou
 
 This tutorial will represent Flash darkness in a different way, and use the freed fourth time value for evening. (Gen 5 was the first to have evening as a fourth time of day; it also varied the time boundaries by season.)
 
+It depends on the `DARKNESS_PALSET` constant added to pokecrystal on August 11, 2020, so if your copy of pokecrystal is older than that, apply [commit `ed3e70b`](https://github.com/pret/pokecrystal/commit/ed3e70b97c41c950afd2824c267f220f4620a8a7) before following this tutorial.
+
 (The code for this feature was adapted from [Pokémon Polished Crystal](https://github.com/Rangi42/polishedcrystal/).)
 
 

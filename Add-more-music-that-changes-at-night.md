@@ -443,4 +443,4 @@ And edit **start_battle.asm**:
 	jr .done
 ```
 
-Here we are simply changing the checks for when to use the night music to include every time of day over `NITE_F`, which includes `EVE_F`
+Here we are simply changing the checks for when to use the night music to include every time of day over `NITE_F`, which includes `EVE_F`.

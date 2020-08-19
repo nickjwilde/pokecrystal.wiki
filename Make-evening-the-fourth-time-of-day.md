@@ -930,9 +930,9 @@ Edit [engine/pokemon/caught_data.asm](../blob/master/engine/pokemon/caught_data.
  SetBoxmonOrEggmonCaughtData:
  	ld a, [wTimeOfDay]
  	inc a
+ 	rrca
+ 	rrca
 +	and CAUGHT_TIME_MASK
- 	rrca
- 	rrca
  	ld b, a
  	ld a, [wCurPartyLevel]
  	or b

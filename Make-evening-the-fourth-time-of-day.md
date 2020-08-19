@@ -1006,7 +1006,7 @@ And edit [maps/RadioTower2F.asm](../blob/master/maps/RadioTower2F.asm):
  	done
 ```
 
-(Of course, you can use any time range here; it's doesn't have to line up with a time of day boundary.)
+(Of course, you can use any time range here; it doesn't have to line up with a time of day boundary.)
 
 
 ## 10. Eevee evolves into Umbreon in the evening

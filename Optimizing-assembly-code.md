@@ -24,6 +24,7 @@ WikiTI's advice fully applies here:
   - [Rotate the bits of `a`](#rotate-the-bits-of-a)
   - [Set `a` to some constant minus `a`](#set-a-to-some-constant-minus-a)
   - [Set `a` to one constant or another depending on the carry flag](#set-a-to-one-constant-or-another-depending-on-the-carry-flag)
+  - [Increment or decrement `a` depending on the carry flag](#increment-or-decrement-a-depending-on-the-carry-flag)
   - [Divide `a` by 8 (shift `a` right 3 bits)](#divide-a-by-8-shift-a-right-3-bits)
   - [Divide `a` by 16 (shift `a` right 4 bits)](#divide-a-by-16-shift-a-right-4-bits)
   - [Set `a` to some value plus carry](#set-a-to-some-value-plus-carry)
@@ -226,6 +227,16 @@ And if either is 0, don't do:
 .carry
 ```
 
+And if either is 1 more or less than the other, don't do:
+
+```asm
+	; 5 bytes, 5 or 6 cycles
+	ld a, CVAL   ; nor NCVAL
+	jr c, .carry ; nor jr nc
+	inc a        ; nor dec a
+.carry
+```
+
 Instead use `sbc a`, which copies the carry flag to all bits of `a`. Thus do:
 
 ```asm
@@ -300,6 +311,65 @@ If `CVAL` is 0 and `NCVAL` is 1 (i.e. set `a` to 0 if carry, or 1 if not carry),
 	; 2 bytes, 2 cycles
 	sbc a ; if carry, then $ff aka -1, else 0
 	inc a ; -1 becomes 0, 0 becomes 1
+```
+
+
+### Increment or decrement `a` depending on the carry flag
+
+Don't do:
+
+```asm
+	; 3 bytes, 3 or 4 cycles
+	jr nc, .ok
+	inc a
+.ok
+```
+
+```asm
+	; 3 bytes, 3 or 4 cycles
+	jr nc, .ok
+	dec a
+.ok
+```
+
+But do:
+
+```asm
+	adc 0 ; 2 bytes, 2 cycles
+```
+
+```asm
+	sbc 0 ; 2 bytes, 2 cycles
+```
+
+And don't do:
+
+```asm
+	; 3 bytes, 3 or 4 cycles
+	jr c, .ok
+	inc a
+.ok
+```
+
+```asm
+	; 3 bytes, 3 or 4 cycles
+	jr c, .ok
+	dec a
+.ok
+```
+
+But do:
+
+```asm
+	; 3 bytes, 3 cycles
+	ccf
+	adc 0
+```
+
+```asm
+	; 3 bytes, 3 cycles
+	ccf
+	sbc 0
 ```
 
 

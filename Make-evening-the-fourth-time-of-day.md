@@ -763,7 +763,7 @@ Then edit [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmo
 +	ld a, [wTimeOfDay]
 +	cp EVE_F
 +	ret nz
-+	dec a ; NITE_F
++	ld a, NITE_F ; ld a, DAY_F to make evening use day encounters
 +	ret
 ```
 

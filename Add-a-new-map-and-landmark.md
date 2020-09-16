@@ -15,7 +15,8 @@ This tutorial is for how to add a new map and a new landmark. As an example, we'
 7. [Define any new landmarks](#7-define-any-new-landmarks)
 8. [Write its event scripts](#8-write-its-event-scripts)
 9. [Include the block and script data](#9-include-the-block-and-script-data)
-
+10. [Common mistakes](#10-common-mistakes)
+   - [Cave entrance/exit warp doesn't work](#cave-entranceexit-warp-doesnt-work)
 
 
 ## 1. Plan the map's role in the game
@@ -471,3 +472,12 @@ It doesn't really matter which `SECTION` these files go in. You can make new one
 Anyway, we're done!
 
 ![Screenshot](screenshots/global-terminal.png)
+
+
+## 10. Common mistakes
+
+...Well, hopefully we're done. You may be having issues with some aspects of new maps. Here are some common ones and their fixes.
+
+### Cave entrance/exit warp doesn't work
+
+The glowing yellow cave mouth *looks* like what warps you in and out, but it's not. The actual `warp_event` is placed right above it, on block $24 of the `cave` or `dark_cave` tilesets. This block looks just like block $02, the regular floor block, but it has the `WARP_CARPET_DOWN` collision in the bottom-right corner above where the cave mouth would be.

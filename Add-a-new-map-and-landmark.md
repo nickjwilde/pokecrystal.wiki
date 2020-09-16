@@ -16,7 +16,7 @@ This tutorial is for how to add a new map and a new landmark. As an example, we'
 8. [Write its event scripts](#8-write-its-event-scripts)
 9. [Include the block and script data](#9-include-the-block-and-script-data)
 10. [Common mistakes](#10-common-mistakes)
-   - [Cave entrance/exit warp doesn't work](#cave-entranceexit-warp-doesnt-work)
+    - [Cave entrance/exit warp doesn't work](#cave-entranceexit-warp-doesnt-work)
 
 
 ## 1. Plan the map's role in the game

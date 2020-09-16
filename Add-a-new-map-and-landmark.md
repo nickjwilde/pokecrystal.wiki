@@ -481,3 +481,5 @@ Anyway, we're done!
 ### Cave entrance/exit warp doesn't work
 
 The glowing yellow cave mouth *looks* like what warps you in and out, but it's not. The actual `warp_event` is placed right above it, on block $24 of the `cave` or `dark_cave` tilesets. This block looks just like block $02, the regular floor block, but it has the `WARP_CARPET_DOWN` collision in the bottom-right corner above where the cave mouth would be.
+
+![Screenshot](screenshots/cave-warp.png)

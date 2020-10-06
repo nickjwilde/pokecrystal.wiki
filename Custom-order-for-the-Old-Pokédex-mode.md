@@ -115,7 +115,7 @@ Pokedex_PrintNumberIfOldMode:
 	ld de, -SCREEN_WIDTH
 	add hl, de
 	call Pokedex_GetDexNumber
-	ld de, wc296
+	ld de, wUnusedBCDNumber
 	
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
 	call PrintNum
@@ -141,12 +141,12 @@ Pokedex_GetDexNumber:
 	cp b
 	jr nz, .loop
 	ld a, c
-	ld [wc296], a
+	ld [wUnusedBCDNumber], a
 	pop hl
 	pop bc
 	ret
 ```
-Before we move on, please note "wc296". This is a point in wRAM where the correct Pokedex number is stored. This variable is read from in some unused code, but never written too or read from otherwise, so it is safe to use in Crystal vanilla.
+Before we move on, please note "wUnusedBCDNumber". This is a point in wRAM where the correct Pokedex number is stored. This variable is read from in some unused code, but never written too or read from otherwise, so it is safe to use in Crystal vanilla.
 
 Edit [pokedex_2.asm](../blob/master/engine/pokedex/pokedex_2.asm):
 ```diff
@@ -158,7 +158,7 @@ Edit [pokedex_2.asm](../blob/master/engine/pokedex/pokedex_2.asm):
 	ld [hli], a
 	;ld de, wTempSpecies
 	call Pokedex_GetDexNumber
-	ld de, wc296
+	ld de, wUnusedBCDNumber
 	
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
 	call PrintNum

@@ -1236,7 +1236,7 @@ RstVector38:
 And don't do:
 
 ```asm
-	; 3 bytes, 2 or 7 cycles
+	; 3 bytes, 3 or 6 cycles
 	jr nz, .no_rst_38
 	rst $38
 .no_rst_38

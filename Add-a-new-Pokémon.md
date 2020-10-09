@@ -52,9 +52,8 @@ Edit [constants/pokemon_constants.asm](../blob/master/constants/pokemon_constant
  	const CELEBI     ; fb
 +	const MUNCHLAX   ; fc
  NUM_POKEMON EQU const_value + -1
--	const MON_FC     ; fc
+-	const_skip       ; fc
  	const EGG        ; fd
- 	const MON_FE     ; fe
 ```
 
 Some things to notice here:
@@ -649,7 +648,7 @@ That's it—we're done! Munchlax works just like every other Pokémon.
 
 ## 12. Adding up to 253 Pokémon
 
-We just added Pokémon #252; adding #253 is basically the same. However, instead of just replacing `MON_FE` the way we replaced `MON_FC`, I would recommend swapping `MON_FE` and `EGG`. That way `MON_FE` is $FD and `EGG` is $FE.
+We just added Pokémon #252; adding #253 is basically the same. Note that by adding it before `EGG` (and of course before `NUM_POKEMON`), the constant for #253 is $FD and `EGG` shifts up to $FE.
 
 This has multiple benefits:
 

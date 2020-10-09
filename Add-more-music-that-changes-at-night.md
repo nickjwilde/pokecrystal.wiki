@@ -205,10 +205,10 @@ Drumkits:
 	dw Drumkit3
 	dw Drumkit4
 	dw Drumkit5
-	+dw Drumkit0S
-	+dw Drumkit1S 
-	+dw Drumkit_Empty
-	+dw Drumkit3S
++       dw Drumkit0S
++	dw Drumkit1S 
++	dw Drumkit_Empty
++	dw Drumkit3S
 ...
 +Drumkit0S: ;6
 +	dw Drum00   

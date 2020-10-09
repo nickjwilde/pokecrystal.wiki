@@ -255,7 +255,7 @@ Drumkits:
 +	dw Crash2_Soft
 ```
 
-And add the new "softer" drumkits at the end of the same **drumkits.asm** file:
+And add the new "softer" noise notes at the end of the same **drumkits.asm** file:
 
 ```diff
 +;Softer Noise Notes

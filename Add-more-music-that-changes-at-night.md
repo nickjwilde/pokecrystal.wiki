@@ -175,7 +175,7 @@ ENDM
 +   night_music MUSIC_GOLDENROD_CITY,   MUSIC_GOLDENROD_CITY_NIGHT
 +   night_music MUSIC_ECRUTEAK_CITY,    MUSIC_ECRUTEAK_CITY_NIGHT
 +   night_music MUSIC_ROUTE_38,         MUSIC_ROUTE_38_NIGHT
-+   night_music MUSIC_ROUTE_42,         MUSIC_ROUTE_42_NIGHT
++   night_music MUSIC_LAKE_OF_RAGE,     MUSIC_MUSIC_LAKE_OF_RAGE
 +   night_music MUSIC_ROUTE_26,         MUSIC_ROUTE_26_NIGHT
 +   night_music MUSIC_VIRIDIAN_CITY,    MUSIC_VIRIDIAN_CITY_NIGHT
 +   night_music MUSIC_ROUTE_3,          MUSIC_ROUTE_3_NIGHT
@@ -205,10 +205,10 @@ Drumkits:
 	dw Drumkit3
 	dw Drumkit4
 	dw Drumkit5
-	+dw Drumkit0S
-	+dw Drumkit1S 
-	+dw Drumkit_Empty
-	+dw Drumkit3S
++       dw Drumkit0S
++	dw Drumkit1S 
++	dw Drumkit_Empty
++	dw Drumkit3S
 ...
 +Drumkit0S: ;6
 +	dw Drum00   
@@ -255,7 +255,7 @@ Drumkits:
 +	dw Crash2_Soft
 ```
 
-And add the new "softer" drumkits at the end of the same **drumkits.asm** file:
+And add the new "softer" noise notes at the end of the same **drumkits.asm** file:
 
 ```diff
 +;Softer Noise Notes

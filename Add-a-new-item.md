@@ -510,10 +510,10 @@ Anyway, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/ef
 +	ldh a, [hBattleTurn]
 +	and a
 +	ld a, [hl]
-+	jr nz, .Unevolved
++	jr nz, .got_species
 +	ld a, [wTempEnemyMonSpecies]
 +
-+.Unevolved:
++.got_species
 +; check if the defender has any evolutions
 +; hl := EvosAttacksPointers + (species - 1) * 2
 +	dec a

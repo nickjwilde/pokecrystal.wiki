@@ -88,6 +88,7 @@ Tutorials may use diff syntax to show edits:
 - [Remove the artificial save delay](Remove-the-artificial-save-delay)
 - [Option to show shiny colors in Pokédex](Option-to-show-shiny-colors-in-Pokédex)
 - [Restore the GS Ball Celebi Event](Restore-the-GS-Ball-Celebi-Event)
+- [Improve the trainer rematch system](Improve-the-trainer-rematch-system)
 
 
 ## Removing features

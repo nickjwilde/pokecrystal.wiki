@@ -1,8 +1,8 @@
 In Japanese, there are five ways to say "*POKéMON* used *MOVE*!":
 
-- "*POKéMON*の　*MOVE*　つかった！" ("*POKéMON* used *MOVE*!")
-- "*POKéMON*の　*MOVE*した！" ("*POKéMON* did *MOVE*!")
-- "*POKéMON*の　*MOVE*　した！" ("*POKéMON* did *MOVE*!" for long move names)
+- "*POKéMON*が　*MOVE*を　つかった！" ("*POKéMON* used *MOVE*!")
+- "*POKéMON*が　*MOVE*した！" ("*POKéMON* did *MOVE*!")
+- "*POKéMON*が　*MOVE*　した！" ("*POKéMON* did *MOVE*!" for long move names)
 - "*POKéMON*の　*MOVE*　こうげき！" ("*POKéMON*'s *MOVE* attack!")
 - "*POKéMON*の　*MOVE*！" ("*POKéMON*'s *MOVE*!")
 

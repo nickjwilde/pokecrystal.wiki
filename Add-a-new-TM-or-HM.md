@@ -326,7 +326,7 @@ Then edit [wram.asm](../blob/master/wram.asm):
  wCurBaseDataEnd::
 ```
 
-Additionally, the label wBaseUnusedFrontpic is used once in [home/pokemon.asm], but this reference is safe to comment out or delete entirely as it is only used in the Spaceworld Demo for Pokemon Gold.
+Additionally, the label wBaseUnusedFrontpic is used once in [home/pokemon.asm](../blob/master/home/pokemon.asm), but this reference is safe to comment out or delete entirely as it is only used in the Spaceworld Demo for Pokemon Gold.
 ```diff
 -; Beta front and back sprites
 -; (see pokegold-spaceworld's data/pokemon/base_stats/*)

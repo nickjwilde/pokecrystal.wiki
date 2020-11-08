@@ -113,6 +113,7 @@ Notice how the `ItemNames` and `ItemAttributes` both already had the maximum 256
 
 ## 3. Update the TM/HM move table
 
+NOTE: This step is no longer required in current versions of pokecrystal.
 Edit [data/moves/tmhm_moves.asm](../blob/master/data/moves/tmhm_moves.asm):
 
 ```diff

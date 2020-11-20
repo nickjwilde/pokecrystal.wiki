@@ -171,6 +171,7 @@ Feel free to contribute one of these!
 - Show quantity already in Pack in Marts
 - Create an NPC or trainer which has a phone number with custom messages when called
 - E-mail system (receive mail from NPCs by accessing PC)
+- Replace command queues with just stone tables
 - Implement a low health warning song similar to the one in Black and White versions
 - Let Pokémon use HM moves just by being compatible with them (from [Coral](https://hax.iimarckus.org/post/45725/))
 - Nuzlocke mode (an in-game enforced [Nuzlocke Challenge](https://bulbapedia.bulbagarden.net/wiki/Nuzlocke_Challenge))

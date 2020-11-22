@@ -7,7 +7,7 @@ In this tutorial we will be expanding the existing move tutor code in pokecrysta
 2. [Edit Goldenrod Move Tutor to support the new changes](#2-edit-goldenrod-move-tutor-to-support-the-new-changes)
 3. [Create a new tutor move](#3-create-a-new-tutor-move)
 4. [Create a new Move Tutor script](#4-create-a-new-move-tutor-script)
-5. [Create a new Move Tutor similar to Goldenrod Move Tutor](#5-create-a-move-tutor-similar-to-goldenrod-move-tutor)
+5. [Create a new Move Tutor similar to Goldenrod Move Tutor](#5-create-a-new-move-tutor-similar-to-goldenrod-move-tutor)
 6. [Other examples](#6-other-examples)
 
 
@@ -413,7 +413,7 @@ MoveTutorScript:
 	writetext GoldenrodCityMoveTutorWhichMoveShouldITeachText
 	loadmenu .MoveMenuHeader
 	verticalmenu
-	closewindow+	
+	closewindow	
 -       ifequal MOVETUTOR_FLAMETHROWER, .Flamethrower
 -	ifequal MOVETUTOR_THUNDERBOLT, .Thunderbolt
 -	ifequal MOVETUTOR_ICE_BEAM, .IceBeam

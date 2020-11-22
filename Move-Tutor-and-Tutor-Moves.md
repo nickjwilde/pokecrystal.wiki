@@ -8,7 +8,7 @@ In this tutorial we will be expanding the existing move tutor code in pokecrysta
 3. [Create a new tutor move](#3-create-a-new-tutor-move)
 4. [Create a new Move Tutor script](#4-create-a-new-move-tutor-script)
 5. [Create a new Move Tutor similar to Goldenrod Move Tutor](#5-create-a-move-tutor-similar-to-goldenrod-move-tutor)
-6. [Other examples](#5-other-examples)
+6. [Other examples](#6-other-examples)
 
 
 ## 1. Edit existing move tutor code

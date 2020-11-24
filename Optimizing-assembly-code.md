@@ -635,7 +635,7 @@ and don't do:
 	ld h, a
 ```
 
-But do:
+and don't do:
 
 ```asm
 	; 5 bytes, 5 or 6 cycles
@@ -643,11 +643,10 @@ But do:
 	ld l, a
 	jr nc, .no_carry
 	inc h
-
-.no_carry:
+.no_carry
 ```
 
-Or better, do:
+But do:
 
 ```asm
 	; 5 bytes, 5 cycles
@@ -693,8 +692,7 @@ But do:
 	ld l, a
 	jr nc, .no_carry
 	dec h
-
-.no_carry:
+.no_carry
 ```
 
 Or if you can spare another 16-bit register, do:

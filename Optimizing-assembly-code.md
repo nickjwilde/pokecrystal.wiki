@@ -195,8 +195,7 @@ Don't do:
 And don't do:
 
 ```asm
-; 27 bytes, 27 cycles
-	ld b, 0
+; 26 bytes, 26 cycles
 rept 8
 	rra
 	rl b

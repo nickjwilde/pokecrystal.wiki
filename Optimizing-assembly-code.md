@@ -231,13 +231,12 @@ But do:
 Or if you really want to optimize for size over speed, then do:
 
 ```asm
-	; 10 bytes, 59 cycles
-	ld bc, 8  ; lb bc, 0, 8
+	; 8 bytes, 50 cycles
+	ld b, $01  ; loop finishes once this 1 shifts to carry
 .loop
 	rra
 	rl b
-	dec c
-	jr nz, .loop
+	jr nc, .loop
 	ld a, b
 ```
 

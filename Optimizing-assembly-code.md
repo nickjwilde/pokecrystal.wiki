@@ -175,7 +175,7 @@ The exception is if you need to set the zero flag when the operation results in 
 
 ### Reverse the bits of `a`
 
-(This optimization is from [Retro Programming](http://www.retroprogramming.com/2014/01/fast-z80-bit-reversal.html)).
+(This optimization is based on [Retro Programming](http://www.retroprogramming.com/2014/01/fast-z80-bit-reversal.html)).
 
 (The example uses `b` and `c`, but any of `d`, `e`, `h`, or `l` would also work.)
 

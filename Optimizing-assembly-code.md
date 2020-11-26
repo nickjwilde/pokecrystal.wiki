@@ -223,6 +223,23 @@ But do:
 	xor b
 ```
 
+A slightly faster version of the above code that takes advantage of the `swap` opcode that exists on the GB but is missing on the Z80. (Adapted by nitro2k01.)
+
+```
+	; 15 bytes, 15 cycles
+	ld b, a
+	rlca
+	rlca
+	xor b
+	and $aa
+	xor b
+	ld b, a
+	swap b
+	xor b
+	and $33
+	xor b
+	rrca
+```
 
 ### Set `a` to some constant minus `a`
 

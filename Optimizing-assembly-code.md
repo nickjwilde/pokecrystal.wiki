@@ -203,6 +203,26 @@ endr
 	ld a, b
 ```
 
+And don't do:
+
+```asm
+; 17 bytes, 17 cycles
+	ld b, a
+	rlca
+	rlca
+	xor b
+	and $aa
+	xor b
+	ld b, a
+	rlca
+	rlca
+	rlca
+	rrc b
+	xor b
+	and $66
+	xor b
+```
+
 But do:
 
 ```asm

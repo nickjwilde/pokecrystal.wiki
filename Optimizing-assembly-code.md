@@ -327,7 +327,7 @@ And don't do:
 And if either is 0, don't do:
 
 ```asm
-	; 5 bytes, 5 or 6 cycles
+	; 5 bytes, 5 cycles
 	ld a, CVAL   ; nor NCVAL
 	jr c, .carry ; nor jr nc
 	xor a
@@ -337,7 +337,7 @@ And if either is 0, don't do:
 And if either is 1 more or less than the other, don't do:
 
 ```asm
-	; 5 bytes, 5 or 6 cycles
+	; 5 bytes, 5 cycles
 	ld a, CVAL   ; nor NCVAL
 	jr c, .carry ; nor jr nc
 	inc a        ; nor dec a
@@ -744,7 +744,7 @@ and don't do:
 and don't do:
 
 ```asm
-	; 5 bytes, 5 or 6 cycles
+	; 5 bytes, 5 cycles
 	add l
 	ld l, a
 	jr nc, .no_carry

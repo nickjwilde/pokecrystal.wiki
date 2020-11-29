@@ -871,6 +871,14 @@ And if the constant is 8-bit and nonzero (i.e. 0 < `FooBar` < 256), then do:
 	ld h, a
 ```
 
+And if the constant is zero (i.e. `FooBar` == 0 and `a` + `FooBar` == `a`), then do:
+
+```asm
+	; 3 bytes, 3 cycles
+	ld l, a
+	ld h, 0
+```
+
 
 ### Set a 16-bit register to `a` \* 16
 

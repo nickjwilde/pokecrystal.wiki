@@ -840,7 +840,7 @@ And don't do:
 And don't do:
 
 ```asm
-	; 8 bytes, 7 or 8 cycles
+	; 8 bytes, 8 cycles
 	ld h, HIGH(FooBar)
 	add LOW(FooBar)
 	ld l, a

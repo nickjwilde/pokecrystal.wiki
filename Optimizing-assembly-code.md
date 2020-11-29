@@ -34,7 +34,7 @@ WikiTI's advice fully applies here:
   - [Multiply `hl` by 2](#multiply-hl-by-2)
   - [Add `a` to a 16-bit register](#add-a-to-a-16-bit-register)
   - [Subtract an 8-bit constant from a 16-bit register](#subtract-an-8-bit-constant-from-a-16-bit-register)
-  - [Set a 16-bit register to `a` plus a 16-bit constant](#set-a-16-bit-register-to-a-plus-a-16-bit-constant)
+  - [Set a 16-bit register to `a` plus a constant](#set-a-16-bit-register-to-a-plus-a-constant)
   - [Set a 16-bit register to `a` \* 16](#set-a-16-bit-register-to-a--16)
   - [Increment or decrement a 16-bit register](#increment-or-decrement-a-16-bit-register)
   - [Load from an address to `hl`](#load-from-an-address-to-hl)
@@ -811,7 +811,7 @@ Or if you can spare another 16-bit register, do:
 ```
 
 
-### Set a 16-bit register to `a` plus a 16-bit constant
+### Set a 16-bit register to `a` plus a constant
 
 (The example uses `hl`, but `bc` or `de` would also work.)
 

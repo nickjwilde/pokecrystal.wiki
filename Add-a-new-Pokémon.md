@@ -247,11 +247,11 @@ Edit [data/pokemon/cries.asm](../blob/master/data/pokemon/cries.asm):
 ```diff
  PokemonCries::
  ; entries correspond to constants/pokemon_constants.asm
- 	mon_cry CRY_BULBASAUR,   $080,  $081 ; BULBASAUR
+ 	mon_cry CRY_BULBASAUR,    128,   129 ; BULBASAUR
  	...
- 	mon_cry CRY_ENTEI,       $14a,  $111 ; CELEBI
+ 	mon_cry CRY_ENTEI,        330,   273 ; CELEBI
 -	mon_cry CRY_NIDORAN_M,      0,     0 ; 252
-+	mon_cry CRY_GRIMER,      $065,  $080 ; MUNCHLAX
++	mon_cry CRY_GRIMER,       101,   128 ; MUNCHLAX
  	mon_cry CRY_NIDORAN_M,      0,     0 ; 253
  	mon_cry CRY_NIDORAN_M,      0,     0 ; 254
  	mon_cry CRY_NIDORAN_M,      0,     0 ; 255

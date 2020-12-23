@@ -15,7 +15,7 @@ Edit [engine/overworld/scripting.asm](../blob/master/engine/overworld/scripting.
 ```diff
 +AppendTMHMMoveName::
 +; a = item ID
-+	ld a, [wNamedObjectIndexBuffer]
++	ld a, [wNamedObjectIndex]
 +	cp TM01
 +	ret c
 +; save item name buffer
@@ -29,7 +29,7 @@ Edit [engine/overworld/scripting.asm](../blob/master/engine/overworld/scripting.
 +	predef GetTMHMMove
 +	ld a, [wTempTMHM]
 +; wStringBuffer1 = move name
-+	ld [wNamedObjectIndexBuffer], a
++	ld [wNamedObjectIndex], a
 +	call GetMoveName
 +; hl = item name buffer
 +	pop hl
@@ -40,7 +40,7 @@ Edit [engine/overworld/scripting.asm](../blob/master/engine/overworld/scripting.
 +	jp CopyName2
 ```
 
-This routine assumes that you've loaded the item ID in `[wNamedObjectIndexBuffer]`, and the *end* of the item name buffer in `de`. Then it converts the item ID to the corresponding TM/HM number, then converts that to the corresponding move ID, gets the name of the move, and appends that to the item name buffer (which is why we started with the end of the buffer).
+This routine assumes that you've loaded the item ID in `[wNamedObjectIndex]`, and the *end* of the item name buffer in `de`. Then it converts the item ID to the corresponding TM/HM number, then converts that to the corresponding move ID, gets the name of the move, and appends that to the item name buffer (which is why we started with the end of the buffer).
 
 (The move name is written to `wStringBuffer1`, so you can't also use that for the TM/HM name. You'd end up with issues like TM01 being called "DYNADYNAMICPUNCH".)
 
@@ -80,7 +80,7 @@ Edit [engine/overworld/scripting.asm](../blob/master/engine/overworld/scripting.
  	call GetScriptByte
  	call GetVarAction
  	ld a, [de]
- 	ld [wItemQuantityChangeBuffer], a
+ 	ld [wItemQuantityChange], a
  	ld hl, wNumItems
  	call ReceiveItem
  	ld a, TRUE
@@ -110,7 +110,7 @@ Edit [engine/events/misc_scripts.asm](../blob/master/engine/events/misc_scripts.
  	xor a
  	ld [wScriptVar], a
  	ld a, [wItemBallItemID]
- 	ld [wNamedObjectIndexBuffer], a
+ 	ld [wNamedObjectIndex], a
  	call GetItemName
  	ld hl, wStringBuffer3
  	call CopyName2
@@ -119,7 +119,7 @@ Edit [engine/events/misc_scripts.asm](../blob/master/engine/events/misc_scripts.
  	ld a, [wItemBallItemID]
  	ld [wCurItem], a
  	ld a, [wItemBallQuantity]
- 	ld [wItemQuantityChangeBuffer], a
+ 	ld [wItemQuantityChange], a
  	ld hl, wNumItems
  	call ReceiveItem
  	ret nc

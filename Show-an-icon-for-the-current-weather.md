@@ -19,7 +19,7 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm)
  .battle_player_moves
 	call MoveInfoBox
 +	call GetWeatherImage
-	ld a, [wMoveSwapBuffer]
+	ld a, [wSwappedMove]
  ...
  .place_textbox_start_over
 +	push hl

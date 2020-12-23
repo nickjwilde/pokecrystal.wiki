@@ -454,7 +454,7 @@ Here's the first jumptable corresponding to those constants. It's the "core" jum
  	ld hl, BallsPocketMenuHeader
  	call CopyMenuHeader
  	ld a, [wBallsPocketCursor]
- 	ld [wMenuCursorBuffer], a
+ 	ld [wMenuCursorPosition], a
  	ld a, [wBallsPocketScrollPosition]
  	ld [wMenuScrollPosition], a
  	call ScrollingMenu
@@ -483,7 +483,7 @@ Here's the first jumptable corresponding to those constants. It's the "core" jum
 +	ld hl, BerryPocketMenuHeader
 +	call CopyMenuHeader
 +	ld a, [wBerryPocketCursor]
-+	ld [wMenuCursorBuffer], a
++	ld [wMenuCursorPosition], a
 +	ld a, [wBerryPocketScrollPosition]
 +	ld [wMenuScrollPosition], a
 +	call ScrollingMenu
@@ -554,7 +554,7 @@ This is another jumptable, but for using the Pack during battle. Again, we add p
  	ld hl, BallsPocketMenuHeader
  	call CopyMenuHeader
  	ld a, [wBallsPocketCursor]
- 	ld [wMenuCursorBuffer], a
+ 	ld [wMenuCursorPosition], a
  	ld a, [wBallsPocketScrollPosition]
  	ld [wMenuScrollPosition], a
  	call ScrollingMenu
@@ -583,7 +583,7 @@ This is another jumptable, but for using the Pack during battle. Again, we add p
 +	ld hl, BerryPocketMenuHeader
 +	call CopyMenuHeader
 +	ld a, [wBerryPocketCursor]
-+	ld [wMenuCursorBuffer], a
++	ld [wMenuCursorPosition], a
 +	ld a, [wBerryPocketScrollPosition]
 +	ld [wMenuScrollPosition], a
 +	call ScrollingMenu
@@ -621,7 +621,7 @@ Just like before, we insert the Berry pocket between the Ball and Key Item pocke
  	ld hl, PC_Mart_BallsPocketMenuHeader
  	call CopyMenuHeader
  	ld a, [wBallsPocketCursor]
- 	ld [wMenuCursorBuffer], a
+ 	ld [wMenuCursorPosition], a
  	ld a, [wBallsPocketScrollPosition]
  	ld [wMenuScrollPosition], a
  	call ScrollingMenu
@@ -637,7 +637,7 @@ Just like before, we insert the Berry pocket between the Ball and Key Item pocke
 +	ld hl, PC_Mart_BerryPocketMenuHeader
 +	call CopyMenuHeader
 +	ld a, [wBerryPocketCursor]
-+	ld [wMenuCursorBuffer], a
++	ld [wMenuCursorPosition], a
 +	ld a, [wBerryPocketScrollPosition]
 +	ld [wMenuScrollPosition], a
 +	call ScrollingMenu

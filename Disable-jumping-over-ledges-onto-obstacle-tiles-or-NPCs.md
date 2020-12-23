@@ -25,7 +25,7 @@ Edit `DoPlayerMovement` in [engine/overworld/player_movement.asm](../blob/master
 +	jr c, .DontJump
 +; make sure there's no NPC across the ledge
 +	xor a
-+	ldh [hMapObjectIndexBuffer], a
++	ldh [hMapObjectIndex], a
 +	farcall IsNPCAtCoord
 +	jr c, .DontJump
 

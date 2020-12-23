@@ -248,7 +248,7 @@ Then edit [engine/overworld/movement.asm](../blob/master/engine/overworld/moveme
 +	ld [hl], OBJECT_ACTION_STEP
 +
 +	ld hl, wCenteredObject
-+	ldh a, [hMapObjectIndexBuffer]
++	ldh a, [hMapObjectIndex]
 +	cp [hl]
 +	jr z, .player
 +

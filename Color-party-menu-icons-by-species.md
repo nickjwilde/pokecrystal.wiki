@@ -398,7 +398,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	call LoadPartyMenuMonIconColors
  	ld a, [wCurIconTile]
  	push af
- 	ldh a, [hObjectStructIndexBuffer]
+ 	ldh a, [hObjectStructIndex]
  	ld hl, wPartySpecies
  	ld e, a
  	ld d, 0

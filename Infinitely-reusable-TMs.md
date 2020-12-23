@@ -85,7 +85,7 @@ Edit [engine/items/tmhm.asm](../blob/master/engine/items/tmhm.asm) again:
 ```diff
  .okay
  	predef GetTMHMMove
- 	ld a, [wNamedObjectIndexBuffer]
+ 	ld a, [wNamedObjectIndex]
  	ld [wPutativeTMHMMove], a
  	call GetMoveName
  	pop hl
@@ -156,9 +156,9 @@ Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
 +	ld a, e
 +	ld [wBuffer2], a
 +	ld a, 1
-+	ld [wItemQuantityChangeBuffer], a
++	ld [wItemQuantityChange], a
 +	ld a, 99
-+	ld [wItemQuantityBuffer], a
++	ld [wItemQuantity], a
 +	farcall BuySell_MultiplyPrice
 +	push hl
 +	ld hl, hMoneyTemp

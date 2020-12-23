@@ -392,7 +392,7 @@ LoadEnemyMon:
 	...
 
  	ld a, [wTempEnemyMonSpecies]
- 	ld [wNamedObjectIndexBuffer], a
+ 	ld [wNamedObjectIndex], a
 -
 -	call GetPokemonName
 
@@ -1270,7 +1270,7 @@ Edit [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.as
 -	ld a, BANK(Trainers)
 +	ld a, [wTrainerGroupBank]
  	call GetFarByte
- 	ld [wNamedObjectIndexBuffer], a
+ 	ld [wNamedObjectIndex], a
  	call GetPokemonName
  	ld hl, wStringBuffer1
  	ld de, wStringBuffer4

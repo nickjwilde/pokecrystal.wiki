@@ -353,7 +353,7 @@ Edit [engine/pokemon/evolve.asm](../blob/master/engine/pokemon/evolve.asm):
 +
 +	ld a, d
 +	ld [wPutativeTMHMMove], a
-+	ld [wNamedObjectIndexBuffer], a
++	ld [wNamedObjectIndex], a
 +	call GetMoveName
 +	call CopyName1
 +	predef LearnMove

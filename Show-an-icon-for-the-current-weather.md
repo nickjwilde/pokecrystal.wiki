@@ -98,13 +98,13 @@ Create a new file called weather_images.asm in gfx/
 WeatherImages::
 
 RainWeatherImage:
-INCBIN "gfx/battle/weather/rain.2bpp"
+INCBIN "gfx/battle/weather/rain_icon.2bpp"
 
 SunWeatherImage:
-INCBIN "gfx/battle/weather/sun.2bpp"
+INCBIN "gfx/battle/weather/sun_icon.2bpp"
 
 SandstormWeatherImage:
-INCBIN "gfx/battle/weather/sand.2bpp"
+INCBIN "gfx/battle/weather/sand_icon.2bpp"
 ```
 
 Add this section to [main.asm](../blob/master/main.asm)

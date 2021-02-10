@@ -9,7 +9,7 @@ For hacks with increased difficulty, this may be a good feature to use
 
 ## 1. Delete `ld a, b`, `ld d, a` and replace it with `ld d, 0`
 
-Delete the little portion of code as follows
+Go to [/engine/pokemon/move_mon.asm](https://github.com/pret/pokecrystal/blob/master/engine/pokemon/move_mon.asm) and delete the little portion of code as follows
 
 ```diff
 CalcMonStatC:

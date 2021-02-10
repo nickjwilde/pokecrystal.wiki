@@ -4,7 +4,7 @@ For hacks with increased difficulty, this may be a good feature to use
 
 ## Contents
 
-1. Delete `ld a, b`, `ld d, a` and replace it with `ld d, 0
+1. Delete `ld a, b`, `ld d, a` and replace it with `ld d, 0`
 
 
 ## 1. Delete `ld a, b`, `ld d, a` and replace it with `ld d, 0`

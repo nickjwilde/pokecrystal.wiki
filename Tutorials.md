@@ -97,6 +97,7 @@ Tutorials may use diff syntax to show edits:
 - [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
 - [Remove the redundant move grammar table](Remove-the-redundant-move-grammar-table)
 - [Remove the opening intro](Removing-the-intro)
+- [Remove stat experience] (Remove-stat-experience)
 - [Reduce the command queue system to just stone tables](Reduce-the-command-queue-system-to-just-stone-tables)
 
 

@@ -526,7 +526,7 @@ Anyway, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/ef
 +	add hl, bc
 +; hl := the species' entry from EvosAttacksPointers
 +	ld a, BANK(EvosAttacksPointers)
-+	call GetFarHalfword
++	call GetFarWord
 +; a := the first byte of the species' *EvosAttacks data
 +	ld a, BANK("Evolutions and Attacks")
 +	call GetFarByte

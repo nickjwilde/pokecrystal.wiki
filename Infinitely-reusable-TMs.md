@@ -152,9 +152,9 @@ Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
 +	jp c, .AlreadyHaveTM
 +	farcall GetItemPrice
 +	ld a, d
-+	ld [wBuffer1], a
++	ld [wBuySellItemPrice + 0], a
 +	ld a, e
-+	ld [wBuffer2], a
++	ld [wBuySellItemPrice + 1], a
 +	ld a, 1
 +	ld [wItemQuantityChange], a
 +	ld a, 99

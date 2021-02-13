@@ -1377,22 +1377,27 @@ Don't do:
 
 ```asm
 	; 4 additional bytes, 10 additional cycles
-	call GetOffset
-	...
-
-GetOffset:
 	(some code)
+	call Function
+	(some more code)
+
+Function:
+	(function code)
 	ret
 ```
 
-if `GetOffset` is only called a handful of times. Instead, do:
+if `Function` is only called a handful of times. Instead, do:
 
 ```asm
-; GetOffset
 	(some code)
+
+	; Function
+	(function code)
+
+	(some more code)
 ```
 
-You can set `(some code)` apart with blank lines and put a comment on top to make its self-contained nature clear without the extra `call` and `ret`.
+You shouldn't do this if `Function` used any `ret`urns besides the one at the very end, or if inlining its code would make some `jr`s too distant from their targets.
 
 
 ### Fallthrough
@@ -1400,33 +1405,33 @@ You can set `(some code)` apart with blank lines and put a comment on top to mak
 Don't do:
 
 ```asm
-	...
+	(some code)
 	call Function
 	ret
 
 Function:
-	(some code)
+	(function code)
 	ret
 ```
 
 And don't do:
 
 ```asm
-	...
+	(some code)
 	jp Function
 
 Function:
-	(some code)
+	(function code)
 	ret
 ```
 
 But do:
 
 ```asm
-	...
+	(some code)
 	; fallthrough
 Function:
-	(some code)
+	(function code)
 	ret
 ```
 
@@ -1488,6 +1493,14 @@ And don't do:
 	jr nz, .no_rst_38
 	rst $38
 .no_rst_38
+	...
+```
+
+And don't do:
+
+```asm
+	; 3 bytes, 3 or 6 cycles
+	call z, $0038
 	...
 ```
 

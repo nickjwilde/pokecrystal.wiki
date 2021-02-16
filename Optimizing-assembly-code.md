@@ -756,7 +756,7 @@ and don't do:
 But do:
 
 ```asm
-	; 5 bytes, 5 cycles
+	; 5 bytes, 5 cycles, no labels
 	add l
 	ld l, a
 	adc h

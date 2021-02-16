@@ -992,6 +992,22 @@ Edit [engine/pokegear/radio.asm](../blob/master/engine/pokegear/radio.asm) again
 And edit [maps/RadioTower2F.asm](../blob/master/maps/RadioTower2F.asm):
 
 ```diff
+Buena:
+	faceplayer
+	opentext
+	checkflag ENGINE_ROCKETS_IN_RADIO_TOWER
+	iftrue .MidRocketTakeover
+	checkevent EVENT_MET_BUENA
+	iffalse .Introduction
+	checkflag ENGINE_BUENAS_PASSWORD_2
+	iftrue .PlayedAlready
+	readvar VAR_HOUR
+-	ifless NITE_HOUR, .TooEarly
++	ifless EVE_HOUR, .TooEarly
+	...
+```
+
+```diff
  RadioTower2FBuenaTuneInAfterSixText:
  	text "BUENA: Tune in to"
  	line "PASSWORD every"

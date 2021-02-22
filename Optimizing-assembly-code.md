@@ -1491,6 +1491,22 @@ But do:
 	call z, Foo
 ```
 
+And don't do:
+
+```asm
+	; 5 bytes, 3 or 9 cycles
+	jr nz, .skip
+	jp Foo
+.skip
+```
+
+But do:
+
+```asm
+	; 3 bytes, 6 or 3 cycles
+	jp z, Foo
+```
+
 
 ### Call `rst $38` depending on a flag
 

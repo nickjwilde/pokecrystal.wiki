@@ -311,7 +311,6 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	ld a, [wd265]
 +	ld [wCurPartySpecies], a
 +	call GetMenuMonIconPalette
-+	ld hl, wVirtualOAMSprite00Attributes
 +	jr _ApplyMenuMonIconColor
 +
 +SetMenuMonIconColor_NoShiny:
@@ -324,7 +323,6 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	ld [wCurPartySpecies], a
 +	and a
 +	call GetMenuMonIconPalette_PredeterminedShininess
-+	ld hl, wVirtualOAMSprite00Attributes
 +	jr _ApplyMenuMonIconColor
 +
 +LoadPartyMenuMonIconColors:
@@ -338,6 +336,12 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	ld [wCurPartyMon], a
 +	ld e, a
 +	ld d, 0
++
++	ld hl, wPartyMon1Item
++	call GetPartyLocation
++	ld a, [hl]
++	ld [wCurIconMonHasItemOrMail], a
++
 +	ld hl, wPartySpecies
 +	add hl, de
 +	ld a, [hl]
@@ -353,7 +357,25 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	ld e, a
 +	add hl, de
 +	pop af
-+	; fallthrough
++
++	ld de, 4
++	ld [hl], a ; top left
++	add hl, de
++	ld [hl], a ; top right
++	add hl, de
++	push hl
++	add hl, de
++	ld [hl], a ; bottom right
++	pop hl
++	ld d, a
++	ld a, [CurIconMonHasItemOrMail]
++	and a
++	ld a, PAL_OW_RED ; item or mail color
++	jr nz, .ok
++	ld a, d
++.ok
++	ld [hl], a ; bottom left
++	jr _FinishMenuMonIconColor
 +
 +_ApplyMenuMonIconColor:
 +	ld c, 4
@@ -363,7 +385,8 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	add hl, de
 +	dec c
 +	jr nz, .loop
-+
++	; fallthrough
++_FinishMenuMonIconColor:
 +	pop af
 +	pop bc
 +	pop de
@@ -477,6 +500,17 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
  	ld a, e
  	call GetIcon_a
  	ret
+```
+
+And edit [wram.asm](../blob/master/wram.asm):
+
+```diff
+ wHandlePlayerStep:: db
+
+-	ds 1
++wCurIconMonHasItemOrMail:: db
+
+ wPartyMenuActionText:: db
 ```
 
 That code will load the correct icon colors on certain screens: the party menu, nickname screen, move list, and Fly map. Notably, the trade animation and overworld Fly animation do *not* load the new palettes. That's because those screens use some of the sprite palettes for their own elements (the trade tube, and other overworld sprites), so not all the possible species would have their correct colors available. There are different possible ways to overcome this, such as redesigning the trade and Fly animations, or converting some icon palettes on those screens, but that's left as an exercise for the reader. ;)

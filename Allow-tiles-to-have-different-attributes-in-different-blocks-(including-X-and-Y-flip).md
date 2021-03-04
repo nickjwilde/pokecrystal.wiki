@@ -182,117 +182,117 @@ Edit [gfx/tilesets.asm](../blob/master/gfx/tilesets.asm):
 +
 +SECTION "Tileset Data 9", ROMX
 +
-+Tileset0Attr:
-+TilesetJohtoAttr:
++Tileset0Attr::
++TilesetJohtoAttr::
 +INCBIN "data/tilesets/johto_attributes.bin"
 +
-+TilesetJohtoModernAttr:
++TilesetJohtoModernAttr::
 +INCBIN "data/tilesets/johto_modern_attributes.bin"
 +
-+TilesetKantoAttr:
++TilesetKantoAttr::
 +INCBIN "data/tilesets/kanto_attributes.bin"
 +
-+TilesetBattleTowerOutsideAttr:
++TilesetBattleTowerOutsideAttr::
 +INCBIN "data/tilesets/battle_tower_outside_attributes.bin"
 +
-+TilesetHouseAttr:
++TilesetHouseAttr::
 +INCBIN "data/tilesets/house_attributes.bin"
 +
-+TilesetPlayersHouseAttr:
++TilesetPlayersHouseAttr::
 +INCBIN "data/tilesets/players_house_attributes.bin"
 +
-+TilesetPokecenterAttr:
++TilesetPokecenterAttr::
 +INCBIN "data/tilesets/pokecenter_attributes.bin"
 +
-+TilesetGateAttr:
++TilesetGateAttr::
 +INCBIN "data/tilesets/gate_attributes.bin"
 +
-+TilesetPortAttr:
++TilesetPortAttr::
 +INCBIN "data/tilesets/port_attributes.bin"
 +
-+TilesetLabAttr:
++TilesetLabAttr::
 +INCBIN "data/tilesets/lab_attributes.bin"
 +
 +
 +SECTION "Tileset Data 10", ROMX
 +
-+TilesetFacilityAttr:
++TilesetFacilityAttr::
 +INCBIN "data/tilesets/facility_attributes.bin"
 +
-+TilesetMartAttr:
++TilesetMartAttr::
 +INCBIN "data/tilesets/mart_attributes.bin"
 +
-+TilesetMansionAttr:
++TilesetMansionAttr::
 +INCBIN "data/tilesets/mansion_attributes.bin"
 +
-+TilesetGameCornerAttr:
++TilesetGameCornerAttr::
 +INCBIN "data/tilesets/game_corner_attributes.bin"
 +
-+TilesetEliteFourRoomAttr:
++TilesetEliteFourRoomAttr::
 +INCBIN "data/tilesets/elite_four_room_attributes.bin"
 +
-+TilesetTraditionalHouseAttr:
++TilesetTraditionalHouseAttr::
 +INCBIN "data/tilesets/traditional_house_attributes.bin"
 +
-+TilesetTrainStationAttr:
++TilesetTrainStationAttr::
 +INCBIN "data/tilesets/train_station_attributes.bin"
 +
-+TilesetChampionsRoomAttr:
++TilesetChampionsRoomAttr::
 +INCBIN "data/tilesets/champions_room_attributes.bin"
 +
-+TilesetLighthouseAttr:
++TilesetLighthouseAttr::
 +INCBIN "data/tilesets/lighthouse_attributes.bin"
 +
-+TilesetPlayersRoomAttr:
++TilesetPlayersRoomAttr::
 +INCBIN "data/tilesets/players_room_attributes.bin"
 +
-+TilesetPokeComCenterAttr:
++TilesetPokeComCenterAttr::
 +INCBIN "data/tilesets/pokecom_center_attributes.bin"
 +
-+TilesetBattleTowerAttr:
++TilesetBattleTowerAttr::
 +INCBIN "data/tilesets/battle_tower_attributes.bin"
 +
-+TilesetTowerAttr:
++TilesetTowerAttr::
 +INCBIN "data/tilesets/tower_attributes.bin"
 +
 +
 +SECTION "Tileset Data 11", ROMX
 +
-+TilesetCaveAttr:
-+TilesetDarkCaveAttr:
++TilesetCaveAttr::
++TilesetDarkCaveAttr::
 +INCBIN "data/tilesets/cave_attributes.bin"
 +
-+TilesetParkAttr:
++TilesetParkAttr::
 +INCBIN "data/tilesets/park_attributes.bin"
 +
-+TilesetRuinsOfAlphAttr:
++TilesetRuinsOfAlphAttr::
 +INCBIN "data/tilesets/ruins_of_alph_attributes.bin"
 +
-+TilesetRadioTowerAttr:
++TilesetRadioTowerAttr::
 +INCBIN "data/tilesets/radio_tower_attributes.bin"
 +
-+TilesetUndergroundAttr:
++TilesetUndergroundAttr::
 +INCBIN "data/tilesets/underground_attributes.bin"
 +
-+TilesetIcePathAttr:
++TilesetIcePathAttr::
 +INCBIN "data/tilesets/ice_path_attributes.bin"
 +
-+TilesetForestAttr:
++TilesetForestAttr::
 +INCBIN "data/tilesets/forest_attributes.bin"
 +
-+TilesetBetaWordRoomAttr:
++TilesetBetaWordRoomAttr::
 +INCBIN "data/tilesets/beta_word_room_attributes.bin"
 +
-+TilesetHoOhWordRoomAttr:
++TilesetHoOhWordRoomAttr::
 +INCBIN "data/tilesets/ho_oh_word_room_attributes.bin"
 +
-+TilesetKabutoWordRoomAttr:
++TilesetKabutoWordRoomAttr::
 +INCBIN "data/tilesets/kabuto_word_room_attributes.bin"
 +
-+TilesetOmanyteWordRoomAttr:
++TilesetOmanyteWordRoomAttr::
 +INCBIN "data/tilesets/omanyte_word_room_attributes.bin"
 +
-+TilesetAerodactylWordRoomAttr:
++TilesetAerodactylWordRoomAttr::
 +INCBIN "data/tilesets/aerodactyl_word_room_attributes.bin"
 ```
 

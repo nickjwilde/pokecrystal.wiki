@@ -1,4 +1,4 @@
-In older generations (up to the 4th gen) poisoned Pokémon used to lose 1 HP every four steps and even faint from it (except in the 4th gen, where they survive with 1 HP). In the 5th generation onwards this no longer happens, so the objective of this simple tutorial is to implement this change and make our poisoned Pokémon no longer lose HP in the overworld.
+In older generations (up to the 4th gen) poisoned Pokémon used to lose 1 HP every four steps taken and even faint from it (except in the 4th gen, where they survive with 1 HP). In the 5th generation onwards this no longer happens, so the objective of this simple tutorial is to implement this change and stop our poisoned Pokémon from losing HP in the overworld.
 
 ## Contents
 1. [Stop wPoisonStepCounter from counting our steps](#1-stop-wPoisonStepCounter-from-counting-our-steps)
@@ -47,4 +47,4 @@ In the same file:
 ```
 Since wPoisonStepCounter has stopped counting our steps, we no longer need to check how many steps we've taken to determine whether to take poison damage or not.
 
-And that's it! Our Pokémon will no longer lose HP damage while walking in the overworld. Optionally, you can safely delete [engine/events/poisonstep.asm](https://github.com/pret/pokecrystal/blob/master/engine/events/poisonstep.asm), since this is the only instance where DoPoisonStep was called.
+And that's it! Our Pokémon will no longer lose HP while walking in the overworld. Optionally, you can safely delete [engine/events/poisonstep.asm](https://github.com/pret/pokecrystal/blob/master/engine/events/poisonstep.asm), since this was the only instance where DoPoisonStep was called.

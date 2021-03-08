@@ -13,6 +13,7 @@ As of 0.3.7, we have these features that are little-used:
 - `HIGH()` and `LOW()` work for constants
 - `BANK(@)` gets the current bank; `BANK("Section Name")` is also valid (some labels can thus be removed)
 - `\` continues lines, like in C or Python, which could help clean up long macros (`trainer`, `npctrade`) and implement new ones (like for data/trainers/attributes.asm or data/pokemon/base_stats/\*.asm)
+- `assert` verifies implicit assumptions that are necessary for the code to work
 
 
 ### Meaningless temporary labels

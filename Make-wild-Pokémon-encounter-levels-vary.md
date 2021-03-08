@@ -166,7 +166,6 @@ Finally, we change the wild encounter algorithm in [engine/overworld/wildmons.as
 +; Min Level
 +	ld d, b
 +	ld b, a
-+	ld a, b
 +    cp 0
 +    jr nz, .RandomLevel	
 +; If min and max are the same.

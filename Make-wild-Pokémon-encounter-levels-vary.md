@@ -9,6 +9,8 @@ If you add [wild Pokémon slots](Add-a-new-wild-Pokémon-slot) to accommodate al
 1. [Understanding Bug Catching Contest Encounter Code](#1-understanding-bug-catching-contest-encounter-code)
 2. [Add max levels in probabilities](#2-add-max-levels-in-probabilities)
 3. [Change wild encounter algorithm](#3-change-wild-encounter-algorithm)
+4. [Other notes](#4-Other-notes)
+
 
 ## 1. Understanding Bug Catching Contest Encounter Code
 
@@ -185,3 +187,7 @@ Finally, we change the wild encounter algorithm in [engine/overworld/wildmons.as
 	ld a, b
 
 And there you have it! Wild encounters have been randomized. 
+
+## 4. Other notes
+
+Take note that the slots in `MaxLevelGrass` and `MaxLevelWater` in [data/wild/probabilities.asm](https://github.com/pret/pokecrystal/blob/master/data/wild/probabilities.asm) is the same as the probability slots in probabilities.asm. Also, each slot is tied to the wild Pokémon slots in [data/wild](https://github.com/pret/pokecrystal/blob/master/data/wild)/<johto_grass/johto_water/kanto_grass/kanto_water>.asm. Thus if you use the tutorial to [add a wild Pokémon slot](Add-a-new-wild-Pokémon-slot), you also need to add slots in `MaxLevelGrass` and/or `MaxLevelWater`.

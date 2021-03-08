@@ -162,15 +162,15 @@ Finally, we change the wild encounter algorithm in [engine/overworld/wildmons.as
 -	jr c, .ok
 -	inc b
 +; Max Level
-+    ld a, [de]
++       ld a, [de]
 +; Min Level
 +	ld d, b
 +	ld b, a
-+    cp 0
-+    jr nz, .RandomLevel	
++       cp 0
++       jr nz, .RandomLevel	
 +; If min and max are the same.
-+    ld a, d
-+    jr .ok
++       ld a, d
++       jr .ok
 +
 +.RandomLevel:
 +; Get a random level between the min and max.

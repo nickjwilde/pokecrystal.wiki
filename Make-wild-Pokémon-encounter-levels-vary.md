@@ -185,6 +185,7 @@ Finally, we change the wild encounter algorithm in [engine/overworld/wildmons.as
 ; Store the level
 .ok
 	ld a, b
+```
 
 And there you have it! Wild encounters have been randomized. 
 

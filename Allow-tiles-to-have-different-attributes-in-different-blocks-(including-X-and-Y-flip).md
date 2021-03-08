@@ -389,10 +389,9 @@ Edit [wram.asm](../blob/master/wram.asm) again:
 ```
 
 ```diff
--	ds 3
 +wTilesetDataAddress:: dw
 
- wLinkBattleRNs:: ds 10 ; d1fa
+wTempEnemyMonSpecies::  db
 
  ...
 ```

@@ -45,6 +45,6 @@ In the same file:
 -.skip_poison
 	farcall DoBikeStep
 ```
-Since wPoisonStepCounter has stopped counting our steps, we no longer need to check how many steps we've taken to determine whether to receive poison damage or not.
+Since wPoisonStepCounter has stopped counting our steps, we no longer need to check how many steps we've taken to determine whether to take poison damage or not.
 
-And that's it! Our Pokémon will no longer receive poison damage while walking in the overworld. Optionally, you can safely delete [engine/events/poisonstep.asm](https://github.com/pret/pokecrystal/blob/master/engine/events/poisonstep.asm), since this is the only instance where DoPoisonStep was called.
+And that's it! Our Pokémon will no longer lose HP damage while walking in the overworld. Optionally, you can safely delete [engine/events/poisonstep.asm](https://github.com/pret/pokecrystal/blob/master/engine/events/poisonstep.asm), since this is the only instance where DoPoisonStep was called.

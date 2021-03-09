@@ -409,7 +409,7 @@ wTempEnemyMonSpecies::  db
  ...
 ```
 
-And edit [pokecrystal.link](../blob/master/pokecrystal.link):
+And edit [layout.link or pokecrystal.link](../blob/master/layout.link):
 
 ```diff
 +WRAMX 4

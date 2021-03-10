@@ -389,11 +389,10 @@ Edit [wram.asm](../blob/master/wram.asm) again:
 ```
 
 ```diff
+ wCurDamage:: dw
+
+-	ds 2
 +wTilesetDataAddress:: dw
-
-wTempEnemyMonSpecies::  db
-
- ...
 ```
 
 ```diff
@@ -409,7 +408,7 @@ wTempEnemyMonSpecies::  db
  ...
 ```
 
-And edit [layout.link or pokecrystal.link](../blob/master/layout.link):
+And edit [layout.link](../blob/master/layout.link):
 
 ```diff
 +WRAMX 4

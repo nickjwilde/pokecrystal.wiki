@@ -349,14 +349,14 @@ Edit [gfx/tilesets/roofs.pal](../blob/master/gfx/tilesets/roofs.pal):
 +	RGB 25,10,20, 25,03,16 ; eve
 ```
 
-And finally edit [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm):
+And finally, edit [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm):
 
 ```diff
  RoofPals:
 -	table_width PAL_COLOR_SIZE * 2 * 2, RoofPals
 +	table_width PAL_COLOR_SIZE * 3 * 2, RoofPals
  INCLUDE "gfx/tilesets/roofs.pal"
-	assert_table_length NUM_MAP_GROUPS + 1
+ 	assert_table_length NUM_MAP_GROUPS + 1
 ```
 
 We'll write code to handle these new colors soon; but first let's fix Flash.

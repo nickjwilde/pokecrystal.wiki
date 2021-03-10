@@ -82,8 +82,8 @@ And edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon
 +MON_DEF_EV             rb
 +MON_SPD_EV             rb
 +MON_SAT_EV             rb
-+MON_SDF_EV	        rb
-+MON_PADDING	        rb 4
++MON_SDF_EV             rb
++                       rb_skip 4
  MON_DVS                rw
  ...
  PARTYMON_STRUCT_LENGTH EQU _RS
@@ -682,16 +682,16 @@ Then edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effec
  	dw .speed
  	dw .sp_atk
 +	dw .sp_def
- 
+
  .health  db "HEALTH@"
  .attack  db "ATTACK@"
  .defense db "DEFENSE@"
  .speed   db "SPEED@"
  .sp_atk  db "SPCL.ATK@"
 +.sp_def  db "SPCL.DEF@"
- 
+
  ...
- 
+
  Table_eeeb:
  	db HP_UP,    MON_HP_EV - MON_EVS
  	db PROTEIN, MON_ATK_EV - MON_EVS

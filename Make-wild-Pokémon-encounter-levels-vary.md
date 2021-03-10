@@ -1,4 +1,4 @@
-Sometimes, you might want to create custom encounter tables. For example: 
+Sometimes, you might want to create custom encounter tables. For example:
 
 ![Custom Encounter Rates](https://user-images.githubusercontent.com/38602758/110269446-b6c95280-7ffe-11eb-9ac0-1de06894094e.png)
 
@@ -106,7 +106,7 @@ Edit [data/wild/probabilities.asm](https://github.com/pret/pokecrystal/blob/mast
 +	db 1
 +	db 2
 +	db 3
-+	
++
 +MaxLevelWater:
 +	db 2
 +	db 3
@@ -162,15 +162,15 @@ Finally, we change the wild encounter algorithm in [engine/overworld/wildmons.as
 -	jr c, .ok
 -	inc b
 +; Max Level
-+       ld a, [de]
++	ld a, [de]
 +; Min Level
 +	ld d, b
 +	ld b, a
-+       cp 0
-+       jr nz, .RandomLevel	
++	and a
++	jr nz, .RandomLevel
 +; If min and max are the same.
-+       ld a, d
-+       jr .ok
++	ld b, d
++	jr .ok
 +
 +.RandomLevel:
 +; Get a random level between the min and max.
@@ -180,13 +180,14 @@ Finally, we change the wild encounter algorithm in [engine/overworld/wildmons.as
 +	ldh a, [hRandomAdd]
 +	call SimpleDivide
 +	add d
++	ld b, a
 +
 ; Store the level
 .ok
 	ld a, b
 ```
 
-And there you have it! Wild encounters have been randomized. 
+And there you have it! Wild encounters have been randomized.
 
 ## 4. Other notes
 

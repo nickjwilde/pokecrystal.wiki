@@ -488,12 +488,14 @@ Anyway, `LoadMapPart` calls `LoadMetatiles` to load certain data from the \*_met
  	ld a, [wOverworldMapAnchor + 1]
  	ld d, a
 -	ld hl, wSurroundingTiles
- 	ld b, SURROUNDING_HEIGHT / METATILE_WIDTH ; 5
+-       ld b, SCREEN_META_HEIGHT
++ 	ld b, SURROUNDING_HEIGHT / METATILE_WIDTH ; 5
 
  .row
  	push de
  	push hl
- 	ld c, SURROUNDING_WIDTH / METATILE_WIDTH ; 6
+-       ld c, SCREEN_META_WIDTH
++	ld c, SURROUNDING_WIDTH / METATILE_WIDTH ; 6
 
  .col
  	push de

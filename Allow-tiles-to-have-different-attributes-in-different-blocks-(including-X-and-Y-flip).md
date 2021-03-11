@@ -595,7 +595,7 @@ We also fixed [the bug that only allowed 128 blocks](../blob/master/docs/bugs_an
  	call BackupBGMapRow
 -	ld c, 2 * SCREEN_WIDTH
 -	call FarCallScrollBGMapPalettes
-+	hlcoord 0, 0, wAttrMap
++	hlcoord 0, 0, wAttrmap
 +	ld de, wBGMapPalBuffer
 +	call BackupBGMapRow
  	...
@@ -606,7 +606,7 @@ We also fixed [the bug that only allowed 128 blocks](../blob/master/docs/bugs_an
  	call BackupBGMapRow
 -	ld c, 2 * SCREEN_WIDTH
 -	call FarCallScrollBGMapPalettes
-+	hlcoord 0, SCREEN_HEIGHT - 2, wAttrMap
++	hlcoord 0, SCREEN_HEIGHT - 2, wAttrmap
 +	ld de, wBGMapPalBuffer
 +	call BackupBGMapRow
  	...
@@ -617,7 +617,7 @@ We also fixed [the bug that only allowed 128 blocks](../blob/master/docs/bugs_an
  	call BackupBGMapColumn
 -	ld c, 2 * SCREEN_HEIGHT
 -	call FarCallScrollBGMapPalettes
-+	hlcoord 0, 0, wAttrMap
++	hlcoord 0, 0, wAttrmap
 +	ld de, wBGMapPalBuffer
 +	call BackupBGMapColumn
  	...
@@ -628,7 +628,7 @@ We also fixed [the bug that only allowed 128 blocks](../blob/master/docs/bugs_an
  	call BackupBGMapColumn
 -	ld c, 2 * SCREEN_HEIGHT
 -	call FarCallScrollBGMapPalettes
-+	hlcoord SCREEN_WIDTH - 2, 0, wAttrMap
++	hlcoord SCREEN_WIDTH - 2, 0, wAttrmap
 +	ld de, wBGMapPalBuffer
 +	call BackupBGMapColumn
  	...
@@ -649,7 +649,7 @@ One more thing: edit [engine/overworld/load_map_part.asm](../blob/master/engine/
 +	decoord 0, 0
 +	call .copy
 +	ld hl, wSurroundingAttributes
-+	decoord 0, 0, wAttrMap
++	decoord 0, 0, wAttrmap
 +.copy:
  	ld a, [wMetatileStandingY]
  	and a

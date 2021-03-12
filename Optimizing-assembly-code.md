@@ -56,8 +56,9 @@ WikiTI's advice fully applies here:
   - [Inlining](#inlining)
   - [Fallthrough](#fallthrough)
   - [Conditional fallthrough](#conditional-fallthrough)
-  - [Call a function depending on a flag](#call-a-function-depending-on-a-flag)
-  - [Call `rst $38` depending on a flag](#call-rst-38-depending-on-a-flag)
+  - [Conditional return](#conditional-return)
+  - [Conditional call](#conditional-call)
+  - [Conditional `rst $38`](#conditional-rst-38)
 - [Jump and lookup tables](#jump-and-lookup-tables)
   - [Chain comparisons](#chain-comparisons)
 
@@ -1471,7 +1472,30 @@ But do:
 ```
 
 
-### Call a function depending on a flag
+## Conditional return
+
+(The example uses `z`, but `nz`, `c`, or `nc` would also work.)
+
+Don't do:
+
+```asm
+	; 3 bytes, 3 or 6 cycles
+	jr z, .skip
+	ret
+.skip
+	...
+```
+
+But do:
+
+```asm
+	; 1 byte, 5 or 2 cycles
+	ret nz
+	...
+```
+
+
+### Conditional call
 
 (The example uses `z`, but `nz`, `c`, or `nc` would also work.)
 
@@ -1508,7 +1532,7 @@ But do:
 ```
 
 
-### Call `rst $38` depending on a flag
+### Conditional `rst $38`
 
 (The example uses `z`, but `nz`, `c`, or `nc` would also work.)
 

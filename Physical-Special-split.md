@@ -36,16 +36,8 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
  	const STEEL
 
  UNUSED_TYPES EQU const_value
- 	const TYPE_10
- 	const TYPE_11
- 	const TYPE_12
- 	const TYPE_13
- 	const TYPE_14
- 	const TYPE_15
- 	const TYPE_16
- 	const TYPE_17
- 	const TYPE_18
- 	const CURSE_T
+	const_next 19
+	const CURSE_TYPE
  UNUSED_TYPES_END EQU const_value
 
 -SPECIAL EQU const_value
@@ -140,8 +132,8 @@ First, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/eff
 
 1. `BattleCommand_Stab` (actually, this usage calls `GetBattleVarAddr` instead of `GetBattleVar`)
 2. `BattleCommand_Stab` again (although this one calls `GetBattleVar`)
-3. `CheckTypeMatchup`
-4. `BattleCommand_DamageCalc`
+3. `BattleCheckTypeMatchup`
+4. `ConfusionDamageCalc`
 5. `CheckMoveTypeMatchesTarget`
 
 Just use your text editor to find all five occurrences of "`BATTLE_VARS_MOVE_TYPE`" in the file, and make that one-line change to all of them.

@@ -132,8 +132,8 @@ First, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/eff
 
 1. `BattleCommand_Stab` (actually, this usage calls `GetBattleVarAddr` instead of `GetBattleVar`)
 2. `BattleCommand_Stab` again (although this one calls `GetBattleVar`)
-3. `BattleCheckTypeMatchup`
-4. `ConfusionDamageCalc`
+3. `CheckTypeMatchup`
+4. `BattleCommand_DamageCalc`
 5. `CheckMoveTypeMatchesTarget`
 
 Just use your text editor to find all five occurrences of "`BATTLE_VARS_MOVE_TYPE`" in the file, and make that one-line change to all of them.

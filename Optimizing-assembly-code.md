@@ -1163,6 +1163,34 @@ But do:
 	ld [hld], a ; 1 bytes, 2 cycles
 ```
 
+And if you can use `a`, then don't do:
+
+```asm
+	; 3 bytes, 5 cycles
+	ld [hl], FOO
+	inc hl
+```
+
+```asm
+	; 3 bytes, 5 cycles
+	ld [hl], FOO
+	dec hl
+```
+
+But do:
+
+```asm
+	; 3 bytes, 4 cycles
+	ld a, FOO
+	ld [hli], a
+```
+
+```asm
+	; 3 bytes, 4 cycles
+	ld a, FOO
+	ld [hld], a
+```
+
 
 ## Branching (control flow)
 

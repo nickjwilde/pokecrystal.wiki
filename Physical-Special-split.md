@@ -36,8 +36,8 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
  	const STEEL
 
  UNUSED_TYPES EQU const_value
-	const_next 19
-	const CURSE_TYPE
+ 	const_next 19
+ 	const CURSE_TYPE
  UNUSED_TYPES_END EQU const_value
 
 -SPECIAL EQU const_value

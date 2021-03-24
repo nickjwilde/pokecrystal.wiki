@@ -1138,9 +1138,9 @@ And don't do:
 	ld a, e
 	adc 0
 	ld e, a
-	jr nc, .no_carry_3
+	jr nc, .no_carry
 	inc d
-.no_carry_3
+.no_carry
 ```
 
 ```asm
@@ -1148,9 +1148,9 @@ And don't do:
 	ld a, e
 	sbc 0
 	ld e, a
-	jr nc, .no_carry_3
+	jr nc, .no_carry
 	dec d
-.no_carry_3
+.no_carry
 ```
 
 (That would be applying the "[Add or subtract the carry flag from a register besides `a`](#add-or-subtract-the-carry-flag-from-a-register-besides-a)" optimization to part of the first way.)

@@ -886,6 +886,8 @@ But do:
 .no_carry
 ```
 
+(This is a case of "[Add or subtract the carry flag from a register besides `a`](#add-or-subtract-the-carry-flag-from-a-register-besides-a)", applied to the high part of a 16-bit register.)
+
 Or if you can spare another 16-bit register, do:
 
 ```asm

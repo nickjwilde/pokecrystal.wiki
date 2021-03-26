@@ -74,7 +74,7 @@ Anyway, it's quite simple to enable this feature. Edit [engine/battle/core.asm](
  	ld c, BATTLETOWERTEXT_WIN_TEXT
  	farcall BattleTowerText
  	call WaitPressAorB_BlinkCursor
- 	call ClearTileMap
+ 	call ClearTilemap
  	call ClearBGPalettes
  	ret
  

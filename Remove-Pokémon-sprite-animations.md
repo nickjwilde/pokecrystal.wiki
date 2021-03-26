@@ -399,7 +399,7 @@ Edit [mobile/mobile_42.asm](../blob/master/mobile/mobile_42.asm):
  .loop
  	farcall PlaySpriteAnimations
 -	farcall SetUpPokeAnim
--	farcall HDMATransferTileMapToWRAMBank3
+-	farcall HDMATransferTilemapToWRAMBank3
  	jr nc, .loop
  	ret
 ```
@@ -446,7 +446,7 @@ Edit [engine/pokemon/stats_screen.asm](../blob/master/engine/pokemon/stats_scree
  .finish
  	ld hl, wcf64
  	res 5, [hl]
- 	farcall HDMATransferTileMapToWRAMBank3
+ 	farcall HDMATransferTilemapToWRAMBank3
  	ret
  
  ...

@@ -172,7 +172,7 @@ Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm)
  TownMapPals:
  ; Assign palettes based on tile ids
  	hlcoord 0, 0
- 	decoord 0, 0, wAttrMap
+ 	decoord 0, 0, wAttrmap
  	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
  .loop
  ; Current tile

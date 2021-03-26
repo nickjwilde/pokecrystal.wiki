@@ -58,8 +58,8 @@ Edit [wram.asm](../blob/master/wram.asm):
  SECTION "Scratch RAM", WRAMX
  
  UNION ; d000
- wScratchTileMap:: ds BG_MAP_WIDTH * BG_MAP_HEIGHT
- wScratchAttrMap:: ds BG_MAP_WIDTH * BG_MAP_HEIGHT
+ wScratchTilemap:: ds BG_MAP_WIDTH * BG_MAP_HEIGHT
+ wScratchAttrmap:: ds BG_MAP_WIDTH * BG_MAP_HEIGHT
  
  NEXTU ; d000
 -wDecompressScratch:: ds $80 tiles

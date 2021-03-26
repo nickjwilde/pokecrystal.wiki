@@ -139,7 +139,7 @@ Edit [engine/tilesets/map_palettes.asm](../blob/master/engine/tilesets/map_palet
 ```diff
  SwapTextboxPalettes::
  	hlcoord 0, 0
- 	decoord 0, 0, wAttrMap
+ 	decoord 0, 0, wAttrmap
  	ld b, SCREEN_HEIGHT
  .loop
  	push bc

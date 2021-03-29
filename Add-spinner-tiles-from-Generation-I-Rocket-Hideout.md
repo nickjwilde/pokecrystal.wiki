@@ -4,7 +4,7 @@ This tutorial will cover adding new collision types for spinner tiles in all fou
 
 1. [Create Constants for the New Collision Types](#1-create-constants-for-the-new-collision-types)
 2. [Implement New Movement Functionality](#2-implement-new-movement-functionality)
-3. [Prevent Oddities When Losing Battles]()
+3. [Prevent Oddities When Losing Battles](#3-prevent-oddities-when-losing-battles)
 
 
 ## 1. Create Constants for the New Collision Types
@@ -243,3 +243,7 @@ Edit [engine/events/whiteout.asm](../blob/master/engine/events/whiteout.asm)
 ```
 
 This edit can still be made if you've adjusted the money reduction function, just add the two new lines before loading wMoney into hl.
+
+That's the hardest part! All that's left to do is edit blocksets as desired in Polished Map to include tiles with the types SPIN_LEFT, SPIN_UP, SPIN_DOWN, SPIN_RIGHT, and STOP_SPIN.
+
+![Example: Recreation of Rocket Hideout B2F maze](https://i.imgur.com/VLVkebt.png)

@@ -36,7 +36,7 @@ Edit [constants/map_object_constants.asm](../blob/master/constants/map_object_co
 +	const STEP_SPIN          ; 8
 ```
 
-Edit [data/collision_permissions.asm](../blob/master/data/collision_permissions.asm)
+Edit [data/collision/collision_permissions.asm](../blob/master/data/collision/collision_permissions.asm) (data/collision_permissions.asm on older versions of pokecrystal)
 
 ```diff
  	db LAND_TILE         ; COLL_DOOR_7D

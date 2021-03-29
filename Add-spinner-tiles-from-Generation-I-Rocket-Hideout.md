@@ -173,7 +173,7 @@ DoPlayerMovement::
 
  ...
 
- CheckStandingOnIce::
+.not_ice
  	and a
  	ret
  

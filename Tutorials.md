@@ -127,6 +127,7 @@ Tutorials may use diff syntax to show edits:
 - [Use unique colors for each thrown Poké Ball](Use-unique-colors-for-each-thrown-Poké-Ball)
 - [Smashing rocks has a chance to contain items](Smashing-rocks-has-a-chance-to-contain-items)
 - [How To Add a Pocket PC](How-To-Add-a-Pocket-PC)
+- [Add spinner tiles from Generation I Rocket Hideout](Add-spinner-tiles-from-Generation-I-Rocket-Hideout)
 
 
 ## Custom features

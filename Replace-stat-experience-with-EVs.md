@@ -708,9 +708,9 @@ That's all!
 ![Screenshot](screenshots/zinc.png)
 
 
-## 11. Limit total EVs to 512
+## 11. Limit total EVs to 510
 
-This section allows you to limit total EVs of each Pokémon to 512.
+This section allows you to limit total EVs of each Pokémon to 510.
 
 First, edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_data_constants.asm) again:
 

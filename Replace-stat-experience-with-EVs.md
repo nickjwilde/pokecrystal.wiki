@@ -722,7 +722,7 @@ MAX_EV EQU 252
 
 Next edit `GiveExperiencePoints` in [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
 
-```
+```diff
 	jr z, .no_pokerus_boost
 	add a
 .no_pokerus_boost 

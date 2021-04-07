@@ -149,7 +149,7 @@ The code uses 73 bytesâ€”67 to define `InitializeEvents` and 6 to `farcall` itâ€
 
 ## 3. Remove the scripts that initialized everything
 
-Edit [data/events/std_scripts.asm](../blob/master/data/events/std_scripts.asm):
+Edit [engine/events/std_scripts.asm](../blob/master/engine/events/std_scripts.asm):
 
 ```diff
  StdScripts::
@@ -157,8 +157,6 @@ Edit [data/events/std_scripts.asm](../blob/master/data/events/std_scripts.asm):
 -	add_stdscript InitializeEventsScript
  	...
 ```
-
-Edit [engine/events/std_scripts.asm](../blob/master/engine/events/std_scripts.asm):
 
 ```diff
 -InitializeEventsScript:

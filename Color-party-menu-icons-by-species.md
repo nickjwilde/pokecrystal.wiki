@@ -368,7 +368,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	ld [hl], a ; bottom right
 +	pop hl
 +	ld d, a
-+	ld a, [CurIconMonHasItemOrMail]
++	ld a, [wCurIconMonHasItemOrMail]
 +	and a
 +	ld a, PAL_OW_RED ; item or mail color
 +	jr nz, .ok

@@ -3,13 +3,13 @@ From generation 4 onwards, the Sandstorm weather raises the Special Defense of R
 
 ## Contents
 
-1. [Create the function SandstormSpDefBoost](#1-stop-wPoisonStepCounter-from-counting-our-steps)
+1. [Create the function SandstormSpDefBoost](#1-create-the-function-sandstormspdefboost)
 2. [Call the function while getting the damage stats](#2-call-the-function-during-damage-stats)
 
 
 ## 1. Create the function "SandstormSpDefBoost"
 
-In [engine/battle/effect_commands.asm](.../blob/master/engine/battle/effect_commands.asm), create the new function:
+In [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm), create the new function:
 
 ```diff
 +SandstormSpDefBoost: 

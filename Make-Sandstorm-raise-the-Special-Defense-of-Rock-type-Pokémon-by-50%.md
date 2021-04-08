@@ -4,7 +4,7 @@ From generation 4 onwards, the Sandstorm weather raises the Special Defense of R
 ## Contents
 
 1. [Create the function SandstormSpDefBoost](#1-create-the-function-sandstormspdefboost)
-2. [Call the function while getting the damage stats](#2-call-the-function-during-damage-stats)
+2. [Call the function while getting the damage stats](#2-call-the-function-while-getting-the-damage-stats)
 
 
 ## 1. Create the function "SandstormSpDefBoost"

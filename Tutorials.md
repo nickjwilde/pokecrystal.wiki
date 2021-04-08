@@ -120,6 +120,7 @@ Tutorials may use diff syntax to show edits:
 - [Dive](Dive)
 - [Sideways stairs with diagonal movement](Sideways-stairs-with-diagonal-movement)
 - [Automatic battle weather on certain maps](Automatic-battle-weather-on-certain-maps)
+- [Make Sandstorm raise the Special Defense of Rock type Pokémon by 50%](Make-Sandstorm raise-the-Special-Defense-of-Rock-type-Pokémon-by-50%)
 - [Show an icon for the current weather](Show-an-icon-for-the-current-weather)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 - [Use G/S SGB palettes for maps](Use-GS-SGB-palettes-for-maps)

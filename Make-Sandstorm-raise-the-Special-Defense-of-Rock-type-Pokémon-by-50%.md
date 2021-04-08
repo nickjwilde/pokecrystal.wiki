@@ -3,13 +3,13 @@ From generation 4 onwards, the Sandstorm weather raises the Special Defense of R
 
 ## Contents
 
-1. [Create the function SandstormSpDefBoost](#1-create-the-function-sandstormspdefboost)
+1. [Create the new function](#1-create-the-new-function)
 2. [Call the function while getting the damage stats](#2-call-the-function-while-getting-the-damage-stats)
 
 
-## 1. Create the function "SandstormSpDefBoost"
+## 1. Create the new function
 
-In [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm), create the new function:
+In [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm), create a new function called `SandstormSpDefBoost`:
 
 ```diff
 +SandstormSpDefBoost: 
@@ -42,7 +42,7 @@ In [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_comma
 +	ld c, l
 +	ret
 ```
-The 1st thing you might've noticed is that we're using the opponent's types instead of the user's to perform the boost. This is because we're gonna make the check while getting the damage stats, i.e. when _the user is attacking the opponent_.
+You might've noticed that we're using the opponent's types instead of the user's to apply the boost. This is because we're gonna make the check while the game is getting the damage stats, i.e., when _the **user** is attacking the opponent_.
 
 ## 2. Call the function while getting the damage stats
 
@@ -74,4 +74,4 @@ EnemyAttackDamage:
 	...
 ```
 
-And that's it! Now the game will try to perform the boost while getting the Sp. Def of the opponent by first checking the weather and then the opponent's types. If the check is successful, it'll get the 50% boost from the Sandstorm.
+And that's it! Now the game will try to apply the boost while getting the Special Defense of the opponent by first checking the weather and then its types. If the check is successful, the opponent will get the 50% boost from the Sandstorm.

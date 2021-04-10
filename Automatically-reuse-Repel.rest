@@ -102,7 +102,7 @@ Edit [engine/overworld/events.asm](../blob/master/engine/overworld/events.asm):
 Note that `UseAnotherRepelScript` hasn't been defined yet, so we'll do that next.
 
 
-## 4. Ask whether to use another Repel, and do so, if applicable
+## 4. Ask whether to use another Repel of the same type, and do so, if applicable
 
 Edit [engine/events/repel.asm](../blob/master/engine/events/repel.asm):
 
@@ -121,6 +121,8 @@ Edit [engine/events/repel.asm](../blob/master/engine/events/repel.asm):
 
 +UseAnotherRepelScript::
 +	opentext
++	readmem wRepelType
++	getitemname STRING_BUFFER_3, USE_SCRIPT_VAR
 +	writetext .text
 +	yesorno
 +	iffalse .done
@@ -148,7 +150,9 @@ Edit [data/text/common_1.asm](../blob/master/data/text/common_1.asm):
  	done
 
 +_UseAnotherRepelText::
-+	text "REPEL's effect"
++	text "@"
++	text_ram wStringBuffer3
++	text "'s"
 +	line "wore off."
 +
 +	para "Use another?"

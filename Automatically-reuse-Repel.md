@@ -161,4 +161,4 @@ Edit [data/text/common_1.asm](../blob/master/data/text/common_1.asm):
 
 Finally, the feature works!
 
-![Screenshot](screenshots/use-another-repel.png)
+![](https://github.com/pret/pokecrystal/wiki/screenshots/use-another-repel.png)

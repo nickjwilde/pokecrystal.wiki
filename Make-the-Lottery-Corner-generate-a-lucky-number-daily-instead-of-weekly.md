@@ -36,7 +36,7 @@ In [maps/RadioTower1F.asm](../blob/master/maps/RadioTower1F.asm), there are two 
 [engine/events/specials.asm](../blob/engine/events/specials.asm):
 
 ```diff
-ResetLuckyNumberShow:
+ResetLuckyNumberShowFlag:
 -	farcall RestartLuckyNumberCountdown
 -	ld hl, wLuckyNumberShowFlag
 -	res LUCKYNUMBERSHOW_GAME_OVER_F, [hl]

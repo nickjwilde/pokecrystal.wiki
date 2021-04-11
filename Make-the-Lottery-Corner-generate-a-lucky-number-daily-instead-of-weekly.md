@@ -69,7 +69,7 @@ RadioTower1FLuckyNumberManScript:
 -	iffalse .skip
 +	checkflag ENGINE_LUCKY_NUMBER_SHOW
 +	iftrue, .skip
-	special ResetLuckyNumberShow
+	special ResetLuckyNumberShowFlag
 .skip
 	...
 ```

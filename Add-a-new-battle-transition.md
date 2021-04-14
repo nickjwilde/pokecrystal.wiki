@@ -160,6 +160,8 @@ And that's it! Now the overlay colors for the pattern have been changed!
 
 ![Screenshot](https://user-images.githubusercontent.com/38602758/114738211-599d8b00-9d7a-11eb-86c9-92364378ebff.png)
 
+You can create more palettes to handle different trainer classes.
+
 Changing the transition animations (the ones that fade, wipe, distort, or otherwise erase the screen to begin a battle) is more complicated.
 
 TODO: new transition animation

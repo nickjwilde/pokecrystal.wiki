@@ -67,6 +67,8 @@ TrainerSchoolboyAlan1:
 
 Again, you will need remove this code from every rematch trainer script. And that's it!
 
+You can then remove the variables in [wram.asm](../blob/master/wram.asm), as it is the only place where those are used. Removing those variables can free up to 28 bytes. Be sure to replace them with something else, or padding with a `ds`, or you will end up shifting all variables stored after, therefore rendering your save file corrupted.
+
 ## 3. Tips
 The events that are checked in order to determine which party to load can be easily modified by swapping a `checkflag` ______ or `checkevent` ______ with any other listed in either [flypoints.asm](../blob/master/data/maps/flypoints.asm) or [event_flags.asm](../blob/master/constants/event_flags.asm). This is especially useful if you wish to add rematch parties or simply upgrade rematch parties more frequently, progression-wise. 
 

@@ -138,8 +138,8 @@ Now edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm):
  	ld d, [hl]
 -	ld b, BANK(Icons)
 -	ld c, 8
-+	call GetIconBank
- 	ret
+-	ret
++	jp GetIconBank
 
  ...
 

@@ -125,21 +125,21 @@ cgb
 	ld hl, .pals
 +	ld a, [wOtherTrainerClass]
 +	cp GRUNTM
-+	jp z, .load_rocket_pals
++	jr z, .load_rocket_pals
 +	cp GRUNTF
-+	jp z, .load_rocket_pals
++	jr z, .load_rocket_pals
 +	cp EXECUTIVEM
-+	jp z, .load_rocket_pals
++	jr z, .load_rocket_pals
 +	cp EXECUTIVEF
-+	jp z, .load_rocket_pals
++	jr z, .load_rocket_pals
 +	cp SCIENTIST
-+	jp z, .load_rocket_pals
++	jr z, .load_rocket_pals
 	ld a, [wTimeOfDayPal]
 	maskbits NUM_DAYTIMES
 	cp DARKNESS_F
 	jr nz, .not_dark
 	ld hl, .darkpals
-+	jp .not_dark
++	jr .not_dark
 +.load_rocket_pals
 +	ld hl, .rocketpals
 .not_dark

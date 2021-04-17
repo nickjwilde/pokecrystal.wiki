@@ -88,7 +88,7 @@ Edit [macros/scripts/battle_commands.asm](../blob/master/macros/scripts/battle_c
 
 ```diff
  ; BattleCommandPointers indexes (see data/battle/effect_command_pointers.asm)
- 	enum_start 1
+ 	const_def 1
  	command checkturn               ; 01
  	...
  	command curl                    ; af

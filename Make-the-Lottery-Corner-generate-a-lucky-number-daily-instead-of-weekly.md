@@ -29,8 +29,8 @@ CheckDailyResetTimer::
 
 With this change, the contents of `wLuckyNumberShowFlag` will get reset every day. So now, let's go to the next part.
 
-## 2. Change the behavior of both `CheckLuckyNumberShowFlag` and `ResetLuckyNumberShowFlag`
 
+## 2. Change the behavior of both `CheckLuckyNumberShowFlag` and `ResetLuckyNumberShowFlag`
 
 In [maps/RadioTower1F.asm](../blob/master/maps/RadioTower1F.asm), there are two special event commands that get called whenever we either talk to the recepcionist or listen to the Lucky Number Show: `CheckLuckyNumberShowFlag` and `ResetLuckyNumberShowFlag`. The first one checks if the flag is set or not and how many days are left until the next Friday; the second resets the flag when it's Friday again and also generates the random number. Since we managed to reset `wLuckyNumberShowFlag` daily, we need to modify `ResetLuckyNumberShowFlag` so that it only generates our desired random number. Go to 
 [engine/events/specials.asm](../blob/engine/events/specials.asm):
@@ -68,7 +68,7 @@ RadioTower1FLuckyNumberManScript:
 -	special CheckLuckyNumberShowFlag
 -	iffalse .skip
 +	checkflag ENGINE_LUCKY_NUMBER_SHOW
-+	iftrue, .skip
++	iftrue .skip
 	special ResetLuckyNumberShowFlag
 .skip
 	...

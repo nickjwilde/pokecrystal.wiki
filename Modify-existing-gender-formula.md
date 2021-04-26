@@ -119,3 +119,6 @@ Psyduck with 1:1 Gender Ratio
 Growlithe with 3:1 Gender Ratio
 
 ![Growlithe](https://user-images.githubusercontent.com/38602758/116049483-e6b0e000-a6a8-11eb-88ff-42e4320c32cd.png)
+
+
+Credits to Xavion for creating the gender formula and Idain and PikalaxALT for creating and optimizing the code.

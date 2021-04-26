@@ -91,6 +91,7 @@ Tutorials may use diff syntax to show edits:
 - [Improve the trainer rematch system](Improve-the-trainer-rematch-system)
 - [Make wild encounters vary](Make-wild-Pokémon-encounter-levels-vary)
 - [Make the Lottery Corner generate a lucky number daily instead of weekly](Make-the-Lottery-Corner-generate-a-lucky-number-daily-instead-of-weekly)
+- [Modify existing gender formula](Modify-existing-gender-formula)
 
 
 ## Removing features

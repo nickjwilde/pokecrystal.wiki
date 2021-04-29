@@ -117,6 +117,7 @@ Edit [data/wild/probabilities.asm](https://github.com/pret/pokecrystal/blob/mast
 
 ```diff
 	mon_prob 100, 2 ; 10% chance
+	assert_table_length NUM_WATERMON
 
 +MaxLevelGrass:
 +	db 2

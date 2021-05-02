@@ -131,7 +131,7 @@ Tutorials may use diff syntax to show edits:
 - [Smashing rocks has a chance to contain items](Smashing-rocks-has-a-chance-to-contain-items)
 - [How To Add a Pocket PC](How-To-Add-a-Pocket-PC)
 - [Add spinner tiles from Generation I Rocket Hideout](Add-spinner-tiles-from-Generation-I-Rocket-Hideout)
-- [Grant Grass type Pokémon immunity to Powder/Spore-based moves](Grant-Grass-type-Pokémon-immunity-to-Powder-Spore-based-moves)
+- [Grant Grass-type Pokémon immunity to Powder/Spore-based moves](Grant-Grass-type-Pokémon-immunity-to-Powder-Spore-based-moves)
 - [Make time- and weather-sensitive moves only weather-dependent](Make-time-and-weather-sensitive-moves-only-weather-dependent)
 - [Add Hail as a new weather condition](Add-Hail-as-a-new-weather-condition)
 

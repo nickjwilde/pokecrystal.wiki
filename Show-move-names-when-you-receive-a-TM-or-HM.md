@@ -185,7 +185,7 @@ Edit [maps/BlackthornGym1F.asm](../blob/master/maps/BlackthornGym1F.asm):
 And edit [maps/DragonsDenB1F.asm](../blob/master/maps/DragonsDenB1F.asm):
 
 ```diff
- NotifyReceiveDragonbreath:
+ Text_ReceivedTM24:
  	text "<PLAYER> received"
 -	line "TM24."
 +	line "TM24 DRAGONBREATH."

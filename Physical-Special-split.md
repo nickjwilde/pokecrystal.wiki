@@ -289,7 +289,7 @@ Just masking out the category again.
 
  	ld a, [wBattleMonType1]
  	cp GHOST
- 	jr z, .asm_38e92
+ 	jr z, .greatly_encourage
 -	cp SPECIAL
 -	ret nc
 -	ld a, [wBattleMonType2]

@@ -173,7 +173,6 @@ Feel free to contribute one of these!
 - Third trainer card page for Kanto badges
 - Implement dynamic overhead+underfoot bridges
 - Trainer dialog and music change for their last Pokémon
-- Change music instead of beeping SFX for low HP
 - Items that act like overworld moves
 - Show more than two Pokédex pages
 - Safari Game

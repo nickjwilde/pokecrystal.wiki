@@ -73,5 +73,6 @@ EnemyAttackDamage:
 +	call SandstormSpDefBoost
 	...
 ```
+**NOTE:** It's highly recommended that you also apply **[this bugfix](../blob/master/docs/bugs_and_glitches.md#reflect-and-light-screen-can-make-special-defense-wrap-around-above-1024)** where the (Special) Defense could overflow if it was 1024 or higher.
 
 And that's it! Now the game will try to apply the boost while getting the Special Defense of the opponent by first checking the weather and then its types. If the check is successful, the opponent will get the 50% boost from the Sandstorm.

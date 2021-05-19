@@ -752,10 +752,9 @@ Next edit `GiveExperiencePoints` in [engine/battle/core.asm](../blob/master/engi
 	add a
  .no_pokerus_boost 
 +; Make sure total EVs never surpass 510
-+	ld d, a
-+	push af
 +	push bc
 +	push hl
++	ld d, a
 +	ld a, c
 +.find_correct_ev_address  ; If address of first EV is changed, find the correct one.
 +	cp 6
@@ -791,7 +790,6 @@ Next edit `GiveExperiencePoints` in [engine/battle/core.asm](../blob/master/engi
 +.check_ev_overflow
 +	pop hl 
 +	pop bc 
-+	pop af
 +	ld a, e
 	add [hl]
 	cp MAX_EV
@@ -827,7 +825,6 @@ VitaminEffect:
 	call GetPartyParamLocation
 
 +	ld d, 10
-+	push af
 +	push bc
 +	push hl
 +	ld e, 6
@@ -857,7 +854,6 @@ VitaminEffect:
 +.check_ev_overflow
 +	pop hl 
 +	pop bc 
-+	pop af
 
 +	ld a, e
 +	and a

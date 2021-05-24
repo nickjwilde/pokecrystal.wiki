@@ -15,7 +15,7 @@ In RBY, GSC, and RSE, if you lost a battle you would simply lose half of your mo
 Edit [data/text/common_2.asm](../blob/master/data/text/common_2.asm):
 
 ```diff
- UnknownText_0x1c0a4e::
+ _WhitedOutText::
  	text "<PLAYER> is out of"
  	line "useable #MON!"
 

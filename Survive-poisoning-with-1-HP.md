@@ -14,7 +14,7 @@ Poisoned Pokémon lose 1 HP every four steps you take in the overworld. In Gen 1
 Edit [data/text/common_2.asm](../blob/master/data/text/common_2.asm):
 
 ```diff
- UnknownText_0x1c0acc::
+ _PoisonFaintText::
  	text_ram wStringBuffer3
  	text_start
 -	line "fainted!"

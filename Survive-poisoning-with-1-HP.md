@@ -22,7 +22,7 @@ Edit [data/text/common_2.asm](../blob/master/data/text/common_2.asm):
 +	cont "poisoning!"
  	prompt
 -
--UnknownText_0x1c0ada::
+-_PoisonWhiteoutText::
 -	text "<PLAYER> is out of"
 -	line "useable #MON!"
 -

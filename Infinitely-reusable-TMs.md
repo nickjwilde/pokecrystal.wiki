@@ -186,7 +186,7 @@ Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
 And edit [data/text/common_3.asm](../blob/master/data/text/common_3.asm):
 
 ```diff
-UnknownText_0x1c4bfd::
+_MartHowManyText::
 	text "How many?"
 	done
 +

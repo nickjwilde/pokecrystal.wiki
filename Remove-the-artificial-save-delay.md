@@ -336,12 +336,8 @@ Making a final edit to `SavedTheGame` achieves this goal:
 +	pop hl
 +	res NO_TEXT_SCROLL, [hl]
  	call SaveGameData
- 	; <PLAYER> saved the game!
- 	ld hl, Text_PlayerSavedTheGame
- 	call PrintText
- 	ld de, SFX_SAVE
- 	call WaitPlaySFX
- 	jp WaitSFX
+	...
+	jp WaitSFX
 
 +.saving_text
 +	text "SAVING…"

@@ -235,7 +235,7 @@ Fortunately, since the game already contains separate texts for each situation, 
 The corresponding text from [data/text/common_3.asm](../blob/master/data/text/common_3.asm) can be removed as well:
 
 ```diff
--_AlreadyASaveFileTex::
+-_AlreadyASaveFileText::
 -	text "There is already a"
 -	line "save file. Is it"
 -	cont "OK to overwrite?"

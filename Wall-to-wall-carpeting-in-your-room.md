@@ -86,11 +86,10 @@ And edit [maps/PlayersHouse2F.asm](../blob/master/maps/PlayersHouse2F.asm):
 
  	def_callbacks
  	callback MAPCALLBACK_NEWMAP, .InitializeRoom
- 	callback MAPCALLBACK_TILES, .SetSpawn
+ 	callback MAPCALLBACK_TILES, .SetUpTileDecorations
 +	callback MAPCALLBACK_GRAPHICS, .RenderCarpet
 
- ; unused
- .Null:
+ .DummyScene: ;unreferenced
  	end
 
  .InitializeRoom:
@@ -104,7 +103,7 @@ And edit [maps/PlayersHouse2F.asm](../blob/master/maps/PlayersHouse2F.asm):
  .SkipInitialization:
  	endcallback
 
- .SetSpawn:
+ .SetUpTileDecorations:
  	special ToggleMaptileDecorations
  	endcallback
 

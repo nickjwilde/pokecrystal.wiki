@@ -417,6 +417,7 @@ Then edit [engine/tilesets/timeofday_pals.asm](../blob/master/engine/tilesets/ti
 +
 +.not_dark:
 +	ld hl, .BrightnessLevels
++	ld a, [wMapTimeOfDay]
  	maskbits NUM_MAP_PALETTES
  	add l
  	ld l, a

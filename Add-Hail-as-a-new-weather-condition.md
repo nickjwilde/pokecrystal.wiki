@@ -165,7 +165,7 @@ HandleWeather:
 +	cp ICE
 +	ret z
 +
-+	call GetEighthMaxHP
++	call GetSixteenthMaxHP
 +	call SubtractHPFromUser
 +
 +	ld hl, PeltedByHailText

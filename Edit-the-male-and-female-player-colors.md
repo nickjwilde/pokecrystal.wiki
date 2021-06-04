@@ -571,7 +571,6 @@ Edit [constants/trainer_constants.asm](../blob/master/constants/trainer_constant
  ; - BTTrainerClassSprites (see data/trainers/sprites.asm)
  ; - BTTrainerClassGenders (see data/trainers/genders.asm)
  ; trainer constants are Trainers indexes, for the sub-tables of TrainerGroups (see data/trainers/parties.asm)
- 	enum_start
  CHRIS EQU __trainer_class__
  	trainerclass TRAINER_NONE ; 0
  	const PHONECONTACT_MOM

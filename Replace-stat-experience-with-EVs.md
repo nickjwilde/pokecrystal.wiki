@@ -162,7 +162,7 @@ Edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_dat
  BASE_SPD         rb
  BASE_SAT         rb
  BASE_SDF         rb
-+BASE_MON_EVS     rw
++BASE_EVS         rw
 +rsset BASE_EVS
 +BASE_HP_ATK_DEF_SPD_EVS  rb
 +BASE_SAT_SDF_EVS         rb

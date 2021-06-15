@@ -272,6 +272,7 @@ Edit [engine/pokemon/move_mon.asm](../blob/master/engine/pokemon/move_mon.asm):
  ; Sends the mon into one of Bills Boxes
  ; the data comes mainly from 'wEnemyMon:'
 
+	...
 -	; Set all 5 Experience Values to 0
 +	; Set all 6 EVs to 0
 	xor a

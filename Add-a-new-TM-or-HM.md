@@ -18,16 +18,7 @@ This tutorial is for how to add a new TM or HM. As an example, we'll add TM51 Ae
 Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm):
 
 ```diff
- add_tm: MACRO
- ; Defines three constants:
- ; - TM_\1: the item id, starting at $bf
- ; - \1_TMNUM: the learnable TM/HM flag, starting at 1
- ; - TM##_MOVE: alias for the move id, equal to the value of \1
-	const TM_\1
- TM{02d:__tmhm_value__}_MOVE = \1
-	add_tmnum \1
- ENDM
-
+ ...
  ; see data/moves/tmhm_moves.asm for moves
  TM01 EQU const_value
  	add_tm DYNAMICPUNCH ; bf
@@ -36,18 +27,8 @@ Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm)
 +	add_tm AEROBLAST
  NUM_TMS EQU __tmhm_value__ - 1
 
- add_hm: MACRO
- ; Defines three constants:
- ; - HM_\1: the item id, starting at $f3
- ; - \1_TMNUM: the learnable TM/HM flag, starting at 51
- ; - HM##_MOVE: alias for the move id, equal to the value of \1
-	const HM_\1
- HM_VALUE = __tmhm_value__ - NUM_TMS
- HM{02d:HM_VALUE}_MOVE = \1
-	add_tmnum \1
- ENDM
+ ...
 
- HM01 EQU const_value
  	add_hm CUT          ; f3
  	...
  	add_hm WATERFALL    ; f9

@@ -19,36 +19,40 @@ Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm)
 
 ```diff
  add_tm: MACRO
- if !DEF(TM01)
- TM01 EQU const_value
- 	enum_start 1
- endc
- 	define _\@_1, "TM_\1"
- 	const _\@_1
- 	enum \1_TMNUM
+ ; Defines three constants:
+ ; - TM_\1: the item id, starting at $bf
+ ; - \1_TMNUM: the learnable TM/HM flag, starting at 1
+ ; - TM##_MOVE: alias for the move id, equal to the value of \1
+	const TM_\1
+ TM{02d:__tmhm_value__}_MOVE = \1
+	add_tmnum \1
  ENDM
- 
+
  ; see data/moves/tmhm_moves.asm for moves
+ TM01 EQU const_value
  	add_tm DYNAMICPUNCH ; bf
  	...
  	add_tm NIGHTMARE    ; f2
 +	add_tm AEROBLAST
- NUM_TMS EQU const_value - TM01 - 2 ; discount ITEM_C3 and ITEM_DC
+ NUM_TMS EQU __tmhm_value__ - 1
 
  add_hm: MACRO
- if !DEF(HM01)
- HM01 EQU const_value
- endc
- 	define _\@_1, "HM_\1"
- 	const _\@_1
- 	enum \1_TMNUM
+ ; Defines three constants:
+ ; - HM_\1: the item id, starting at $f3
+ ; - \1_TMNUM: the learnable TM/HM flag, starting at 51
+ ; - HM##_MOVE: alias for the move id, equal to the value of \1
+	const HM_\1
+ HM_VALUE = __tmhm_value__ - NUM_TMS
+ HM{02d:HM_VALUE}_MOVE = \1
+	add_tmnum \1
  ENDM
- 
+
+ HM01 EQU const_value
  	add_hm CUT          ; f3
  	...
  	add_hm WATERFALL    ; f9
 +	add_hm SOFTBOILED
- NUM_HMS EQU const_value - HM01
+ NUM_HMS EQU __tmhm_value__ - NUM_TMS - 1
 ```
 
 The `add_tm` and `add_hm` macros simultaneously define the next item constant (`TM_AEROBLAST` and `HM_SOFTBOILED` respectively) and the next `TMNUM` constant (`AEROBLAST_TMNUM` and `SOFTBOILED_TMNUM`). The item constants are used for `giveitem` scripts, in Mart inventories, etc. The `TMNUM` constants are not used directly, but get referred to by the `tmhm` learnsets in Pokémon base data. (We'll see how that works later.)
@@ -63,19 +67,25 @@ First of all, unlike [regular items](Add-a-new-item), we don't need to edit [dat
 Edit [data/items/names.asm](../blob/master/data/items/names.asm):
 
 ```diff
- 	db "TM50@"
-+	db "TM51@"
- 	db "HM01@"
- 	...
- 	db "HM07@"
-+	db "HM08@"
- 	db "TERU-SAMA@"
--	db "TERU-SAMA@"
--	db "TERU-SAMA@"
- 	db "TERU-SAMA@"
- 	db "TERU-SAMA@"
- 	db "TERU-SAMA@"
- 	db "?@"
+ItemNames::
+	list_start ItemNames
+	li "MASTER BALL"
+	...
+	li "TM50"
++	li "TM51"
+	assert_list_length NUM_ITEMS + NUM_TMS + 2 ; count ITEM_C3 and ITEM_DC
+	li "HM01"
+	...
+	li "HM07"
++	li "HM08"
+	assert_list_length NUM_ITEMS + NUM_TMS + 2 + NUM_HMS ; count ITEM_C3 and ITEM_DC
+	li "TERU-SAMA"
+-	li "TERU-SAMA"
+-	li "TERU-SAMA"
+	li "TERU-SAMA"
+	li "TERU-SAMA"
+	li "TERU-SAMA"
+	li "?"
 ```
 
 And edit [data/items/attributes.asm](../blob/master/data/items/attributes.asm):
@@ -85,6 +95,7 @@ And edit [data/items/attributes.asm](../blob/master/data/items/attributes.asm):
  	item_attribute 2000, HELD_NONE, 0, CANT_SELECT, TM_HM, ITEMMENU_PARTY, ITEMMENU_NOUSE
 +; TM51
 +	item_attribute 3000, HELD_NONE, 0, CANT_SELECT, TM_HM, ITEMMENU_PARTY, ITEMMENU_NOUSE
+	assert_table_length NUM_ITEMS + NUM_TMS + 2 ; count ITEM_C3 and ITEM_DC
  ; HM01
  	item_attribute 0, HELD_NONE, 0, CANT_SELECT | CANT_TOSS, TM_HM, ITEMMENU_PARTY, ITEMMENU_NOUSE
  ...
@@ -92,6 +103,7 @@ And edit [data/items/attributes.asm](../blob/master/data/items/attributes.asm):
  	item_attribute 0, HELD_NONE, 0, CANT_SELECT | CANT_TOSS, TM_HM, ITEMMENU_PARTY, ITEMMENU_NOUSE
 +; HM08
 +	item_attribute 0, HELD_NONE, 0, CANT_SELECT | CANT_TOSS, TM_HM, ITEMMENU_PARTY, ITEMMENU_NOUSE
+	assert_table_length NUM_ITEMS + NUM_TMS + 2 + NUM_HMS ; count ITEM_C3 and ITEM_DC
  ; ITEM_FA
  	item_attribute $9999, HELD_NONE, 0, NO_LIMITS, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
 -; $fb
@@ -106,6 +118,7 @@ And edit [data/items/attributes.asm](../blob/master/data/items/attributes.asm):
  	item_attribute $9999, HELD_NONE, 0, NO_LIMITS, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
  ; $00
  	item_attribute $9999, HELD_NONE, 0, NO_LIMITS, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+	assert_table_length $100
 ```
 
 Notice how the `ItemNames` and `ItemAttributes` both already had the maximum 256 entries, so we had to remove dummy entries to fit TM51 and HM08. And there aren't many dummy entries; 251 items are defined, from $00 to $FA. If you want a lot of new TMs or HMs, you'll have to remove some unused items. There are 26 unused <code>ITEM_<i>XX</i></code> constants, counting `ITEM_C3` and `ITEM_DC`, which interrupt the sequence of TMs and need [a bit of special handling](../blob/master/docs/design_flaws.md#item_c3-and-item_dc-break-up-the-continuous-sequence-of-tm-items) to remove.
@@ -172,114 +185,7 @@ Anyway, that's all:
 
 ## 6. Adding up to 120 new TMs or HMs
 
-There are 50 TMs, 7 HMs, and 3 tutor moves; they each have an associated `*_TMNUM` constant, from 1 to 60. Adding TM51 Aeroblast and HM08 Softboiled brings the total to 62. If you end up with more than 64 learnable moves, you'll have to start updating the `tmhm` macro in [data/pokemon/base_stats.asm](../blob/master/data/pokemon/base_stats.asm).
-
-Here's the macro as-is:
-
-```
-tmhm: MACRO
-; used in data/pokemon/base_stats/*.asm
-tms1 = 0 ; TM01-TM24 (24)
-tms2 = 0 ; TM25-TM48 (24)
-tms3 = 0 ; TM49-TM50 + HM01-HM07 + MT01-MT03 (12/24)
-rept _NARG
-	if DEF(\1_TMNUM)
-	if \1_TMNUM < 24 + 1
-tms1 = tms1 | (1 << ((\1_TMNUM) - 1))
-	elif \1_TMNUM < 48 + 1
-tms2 = tms2 | (1 << ((\1_TMNUM) - 1 - 24))
-	else
-tms3 = tms3 | (1 << ((\1_TMNUM) - 1 - 48))
-	endc
-	else
-		fail "\1 is not a TM, HM, or move tutor move"
-	endc
-	shift
-endr
-rept 3 ; TM01-TM24 (24/24)
-	db tms1 & $ff
-tms1 = tms1 >> 8
-endr
-rept 3 ; TM25-TM48 (24/24)
-	db tms2 & $ff
-tms2 = tms2 >> 8
-endr
-rept 2 ; TM49-TM50 + HM01-HM07 + MT01-MT03 (12/16)
-	db tms3 & $ff
-tms3 = tms3 >> 8
-endr
-ENDM
-```
-
-Basically it defines three variables `tms1`, `tms2`, and `tms3`, each of which can hold up to three bytes (that's 24 bits), and sets their bits according to which moves were listed; then it outputs those variables one byte at a time with `db` statements. Three variables with 24 bits each are sufficient for 72 learnable moves, but only eight `db`s are output, so beyond 64 moves we already have to update `tmhm`.
-
-Here's how to output a ninth byte, allowing up to 72 learnable moves (62 TMs, 7 HMs, and 3 Move Tutor moves):
-
-```diff
- rept 3 ; TM01-TM24 (24/24)
- 	db tms1 & $ff
- tms1 = tms1 >> 8
- endr
- rept 3 ; TM25-TM48 (24/24)
- 	db tms2 & $ff
- tms2 = tms2 >> 8
- endr
--rept 2 ; TM49-TM50 + HM01-HM07 + MT01-MT03 (12/16)
-+rept 3 ; TM49-TM62 + HM01-HM07 + MT01-MT03 (24/24)
- 	db tms3 & $ff
- tms3 = tms3 >> 8
- endr
-```
-
-Here's how to add a tenth byte (which also needs a fourth variable), allowing up to 80 learnable moves (70 TMs, 7 HMs, and 3 Move Tutor moves):
-
-```diff
- tmhm: MACRO
- ; used in data/pokemon/base_stats/*.asm
- _tms1 = 0 ; TM01-TM24 (24)
- _tms2 = 0 ; TM25-TM48 (24)
- _tms3 = 0 ; TM49-TM70 + HM01-HM02 (12/24)
-+_tms4 = 0 ; HM03-HM07 + MT01-MT03 (8/8)
- rept _NARG
- 	if DEF(\1_TMNUM)
- 	if \1_TMNUM < 24 + 1
- _tms1 = _tms1 | (1 << ((\1_TMNUM) - 1))
- 	elif \1_TMNUM < 48 + 1
- _tms2 = _tms2 | (1 << ((\1_TMNUM) - 1 - 24))
--	else
-+	elif \1_TMNUM < 72 + 1
- _tms3 = _tms3 | (1 << ((\1_TMNUM) - 1 - 48))
-+	else
-+_tms4 = _tms3 | (1 << ((\1_TMNUM) - 1 - 72))
- 	endc
- 	else
- 		fail "\1 is not a TM, HM, or move tutor move"
- 	endc
- 	shift
- endr
- rept 3 ; TM01-TM24 (24/24)
- 	db _tms1 & $ff
- _tms1 = _tms1 >> 8
- endr
- rept 3 ; TM25-TM48 (24/24)
- 	db _tms2 & $ff
- _tms2 = _tms2 >> 8
- endr
--rept 2 ; TM49-TM50 + HM01-HM07 + MT01-MT03 (12/16)
-+rept 3 ; TM49-TM70 + HM01-HM02 (24/24)
- 	db _tms3 & $ff
- _tms3 = _tms3 >> 8
- endr
-+rept 1 ; HM03-HM07 + MT01-MT03 (8/8)
-+	db _tms4 & $ff
-+_tms4 = _tms4 >> 8
-+endr
- ENDM
-```
-
-You can probably continue the pattern from here. The fourth variable `tms4` will let you output 10, 11, or 12 bytes; then if you need more than 96 learnable moves, you can add a fifth variable and output 13, 14, or 15 bytes for up to 120 learnable moves; and so on.
-
-Actually, as soon as you add that tenth byte, the base data will become too large to fit in a ROM bank. You'll get an error when you run `make`:
+As you keep adding new TMs or HMs, at one point the base data will become too large to fit in a ROM bank and you'll get an error when you run `make`:
 
 ```
 error: Section 'bank14' is too big (max size = 0x4000 bytes).

@@ -36,7 +36,7 @@ WikiTI's advice fully applies here:
   - [Add `a` to a 16-bit register](#add-a-to-a-16-bit-register)
   - [Subtract an 8-bit constant from a 16-bit register](#subtract-an-8-bit-constant-from-a-16-bit-register)
   - [Set a 16-bit register to `a` plus a constant](#set-a-16-bit-register-to-a-plus-a-constant)
-  - [Set a 16-bit register to `a` \* 16](#set-a-16-bit-register-to-a--16)
+  - [Set a 16-bit register to `a` multiplied by 16](#set-a-16-bit-register-to-a-multiplied-by-16)
   - [Increment or decrement a 16-bit register](#increment-or-decrement-a-16-bit-register)
   - [Add or subtract the carry flag from a 16-bit register](#add-or-subtract-the-carry-flag-from-a-16-bit-register)
   - [Load from an address to `hl`](#load-from-an-address-to-hl)
@@ -985,7 +985,7 @@ Or if the constant is zero (i.e. `FooBar` == 0 and `a` + `FooBar` == `a`), then 
 ```
 
 
-### Set a 16-bit register to `a` \* 16
+### Set a 16-bit register to `a` multiplied by 16
 
 (The example uses `hl`, but `bc` or `de` would also work.)
 

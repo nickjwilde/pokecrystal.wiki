@@ -134,7 +134,7 @@ Tutorials may use diff syntax to show edits:
 - [Grant Grass-type Pokémon immunity to Powder/Spore-based moves](Grant-Grass-type-Pokémon-immunity-to-Powder-Spore-based-moves)
 - [Make time- and weather-sensitive moves only weather-dependent](Make-time-and-weather-sensitive-moves-only-weather-dependent)
 - [Add Hail as a new weather condition](Add-Hail-as-a-new-weather-condition)
-- [Battle Autoprompts](Battle-Autoprompt)
+- [Battle Autoprompts](Battle-Autoprompts)
 
 
 ## Custom features

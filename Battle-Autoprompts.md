@@ -190,4 +190,4 @@ Also, edit [data/text/battle.asm](../blob/master/data/text/battle.asm). Since th
 2. `para` to `autopara`
 3. `done` to `autodone`.
 
-That's it! You've made most battle texts have autoprompts! If you want to have an idea how it'd look like in action, you can watch [this video](https://youtu.be/gtN0N0DVAjs).
+That's it! You've made most battle texts have autoprompts! If you want to have an idea how it'd look like in action, you can watch [this video](https://www.youtube.com/watch?v=tfD33KcVu2M) or [this video](https://www.youtube.com/watch?v=Vl_1iRCSYUw).

@@ -2,10 +2,10 @@ In Generation 3 onwards, most battle text don't require the player to click A. T
 
 ## Contents
 
-1. [Add new charmap constants](add-new-charmap-constants)
-2. [Define new macros for autoprompts](define-new-macros-for-autoprompts)
-3. [Make functions for the new macros](make-functions-for-the-new-macros)
-4. [Edit battle text to not require prompts](edit-battle-text-to-not-require-prompts)
+1. [Add new charmap constants](#1-add-new-charmap-constants)
+2. [Define new macros for autoprompts](#2-define-new-macros-for-autoprompts)
+3. [Make functions for the new macros](#3-make-functions-for-the-new-macros)
+4. [Edit battle text to not require prompts](#4-edit-battle-text-to-not-require-prompts)
 
 
 ## 1. Add new charmap constants

@@ -182,6 +182,18 @@ _EnemyWithdrewText::
 -	prompt
 +       autodone
 
+_EnemyUsedOnText::
+	text "<ENEMY>"
+	line "used @"
+	text_ram wMonOrItemNameBuffer
+	text_start
+-       cont "on @"
++	scroll "on @"
+	text_ram wEnemyMonNick
+	text "!"
+-       prompt
++	autodone
+
 ```
 
 Also, edit [data/text/battle.asm](../blob/master/data/text/battle.asm). Since the text is disorganized, just remember to edit the text related to type effectiveness, residual damage, item use, weather status, and more. Make sure to avoid editing fainting and EXP prompts. Feel free to edit the file by replacing the following macros:

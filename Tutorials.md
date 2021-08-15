@@ -92,7 +92,7 @@ Tutorials may use diff syntax to show edits:
 - [Make wild encounters vary](Make-wild-Pokémon-encounter-levels-vary)
 - [Make the Lottery Corner generate a lucky number daily instead of weekly](Make-the-Lottery-Corner-generate-a-lucky-number-daily-instead-of-weekly)
 - [Modify existing gender formula](Modify-existing-gender-formula)
-- [Force Set battle style or forbid item usage](Force-Set-battle-style-or-forbid-item-usage)
+- [Force Set battle style or forbid item usage in battle](Force-Set-battle-style-or-forbid-item-usage-in-battle)
 
 
 ## Removing features

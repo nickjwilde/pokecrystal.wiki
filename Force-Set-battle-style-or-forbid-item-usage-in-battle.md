@@ -152,7 +152,7 @@ Voilà! With that battle type set, the player won't be asked whether they would 
 
 ## 4. Optional: Fix the item prohibition text
 
-You may want to take this opportunity to change the text used when you are unable to use items in battle. The original text states that "Items can't be used here." While this is appropriate in the Battle Tower, it sounds odd when used in proximity of other trainers that don't force Set, since the item prohibition is not proximity-based in that instance. 
+You may want to take this opportunity to change the text used when you are unable to use items in battle. The original text states that "Items can't be used here." While this is appropriate in the Battle Tower, it sounds odd when used in proximity of other trainers that don't force Set, since the item prohibition is not location-based in that instance. 
 
 Edit [data/text/battle.asm](../blob/master/data/text/battle.asm):
 

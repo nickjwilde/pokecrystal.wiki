@@ -3,9 +3,9 @@ This tutorial explains how to force a battle style and forbid the use of items i
 
 ## Contents
 
-1. Force a battle style
-2. Forbid item usage
-3. Implement the new battle types in a trainer battle
+1. [Force a battle style](#1-force-a-battle-style)
+2. [Forbid item usage](#2-forbid-item-usage)
+3. [Implement the new battle types in a trainer battle](#3-implement-the-new-battle-types-in-a-trainer-battle)
 
 
 ## 1. Force a battle style

@@ -1374,7 +1374,7 @@ ReadTrainerPartyPieces:
 	ld l, e
 
 +; Variable?
-+	bit TRAINERNTYPE_VARIABLE_F, a
++	bit TRAINERTYPE_VARIABLE_F, a
 +	jr z, .not_variable
 +	; get badge count in c
 +	push hl

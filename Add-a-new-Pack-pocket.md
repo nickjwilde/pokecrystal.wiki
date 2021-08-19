@@ -368,7 +368,7 @@ And edit `GetPocketCapacity`:
 +	cp LOW(wBerries)
 +	jr nz, .not_berries
 +	ld a, d
-+	cp HIGH(wBerries)
++	cp HIGH(wNumBerries)
 +	ret z
 +
 +.not_berries

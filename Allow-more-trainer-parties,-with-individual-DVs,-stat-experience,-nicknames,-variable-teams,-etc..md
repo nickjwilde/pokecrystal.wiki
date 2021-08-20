@@ -1378,7 +1378,7 @@ ReadTrainerPartyPieces:
 +	jr z, .not_variable
 +	; get badge count in c
 +	push hl
-+	ld hl, Badges
++	ld hl, wBadges
 +	ld b, 2
 +	call CountSetBits
 +	pop hl
@@ -1397,7 +1397,7 @@ ReadTrainerPartyPieces:
 +.continue
 +	; Get trainer type of variable stage
 +	call GetNextTrainerDataByte
-+	ld [OtherTrainerType], a
++	ld [wOtherTrainerType], a
 +	; fallthrough
 +.not_variable
  .loop

@@ -298,6 +298,7 @@ First, go and edit [engine/overworld/wildmons.asm](../blob/master/engine/overwor
 -	; ld a, b
 +	inc hl
 +	ld a, [hli]
++	ld b, a
 
 	call ValidateTempWildMonSpecies
 	jr c, .nowildbattle
@@ -310,6 +311,8 @@ First, go and edit [engine/overworld/wildmons.asm](../blob/master/engine/overwor
 	ld a, [wUnlockedUnowns]
 	and a
 	jr z, .nowildbattle
+
++	ld a, b
 
 +.load_species
 +	ld [wTempWildMonSpecies], a

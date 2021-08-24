@@ -266,8 +266,8 @@ Edit [data/sprite_anims/framesets.asm](../blob/master/data/sprite_anims/frameset
 +	dw .Frameset_MagnetTrainBrown
  	...
 -	dw .Frameset_BlueWalk
--	dw .Frameset_GreenWalk
-+	dw .Frameset_MagnetTrainBlue
+-	dw .Frameset_MagnetTrainBlue
++	dw .Frameset_GreenWalk
 +	dw .Frameset_MagnetTrainGreen
  	...
  	dw .Frameset_CelebiRight

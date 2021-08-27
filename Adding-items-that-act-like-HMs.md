@@ -88,7 +88,7 @@ Script_Cut:
 Then, we can change the text to be a bit more neutral. `Text_UsedCut` points to `UnknownText_0x1c05dd` in [data/text/common_2.asm](../blob/master/data/text/common_2.asm):
 
 ```Diff
-UnknownText_0x1c05dd::
+_UseCutText::
 -	text_ram wStringBuffer2
 -	text " used"
 -	line "CUT!"

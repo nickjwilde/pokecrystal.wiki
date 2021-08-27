@@ -81,7 +81,7 @@ First, skip loading the Pokémon's name. At best this finds the first Pokémon t
 
 ```Diff
 Script_Cut:
--	callasm GetPartyNick
+-	callasm GetPartyNickname
 	writetext Text_UsedCut
 ```
 

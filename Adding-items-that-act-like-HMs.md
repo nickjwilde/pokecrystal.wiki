@@ -85,7 +85,7 @@ Script_Cut:
 	writetext UseCutText
 ```
 
-Then, we can change the text to be a bit more neutral. `Text_UsedCut` points to `UnknownText_0x1c05dd` in [data/text/common_2.asm](../blob/master/data/text/common_2.asm):
+Then, we can change the text to be a bit more neutral. `UseCutText` points to `_UseCutText` in [data/text/common_2.asm](../blob/master/data/text/common_2.asm):
 
 ```Diff
 _UseCutText::

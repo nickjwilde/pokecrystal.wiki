@@ -82,7 +82,7 @@ First, skip loading the Pokémon's name. At best this finds the first Pokémon t
 ```Diff
 Script_Cut:
 -	callasm GetPartyNickname
-	writetext Text_UsedCut
+	writetext UseCutText
 ```
 
 Then, we can change the text to be a bit more neutral. `Text_UsedCut` points to `UnknownText_0x1c05dd` in [data/text/common_2.asm](../blob/master/data/text/common_2.asm):

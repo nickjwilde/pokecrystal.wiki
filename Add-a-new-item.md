@@ -561,6 +561,9 @@ Anyway, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/ef
 +	rr c
 +	ret
 
+ BattleCommand_DamageStats:
+	...
+
  PlayerAttackDamage:
  ; Return move power d, player level e, enemy defense c and player attack b.
 

@@ -1,6 +1,6 @@
 The Pokemon Crystal intro is fairly complex to modify and requires quite a deal of assembly knowledge to modify. Thankfully, if you're planning on giving your hack a new story, it's not hard at all to just remove the intro. This change will skip straight to the title screen directly after the game freak intro with ditto plays.
 
-Go to [/engine/movie/crystal_intro.asm](https://github.com/pret/pokecrystal/blob/master/engine/movie/crystal_intro.asm) and search for "IntroScenes" in your text editor. You should see something like so:
+Go to [/engine/movie/intro.asm](https://github.com/pret/pokecrystal/blob/master/engine/movie/intro.asm) and search for "IntroScenes" in your text editor. You should see something like so:
 
 ```
 IntroScenes:

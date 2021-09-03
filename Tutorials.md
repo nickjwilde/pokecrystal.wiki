@@ -41,7 +41,7 @@ Tutorials may use diff syntax to show edits:
 - [Party menu icon (up to 254)](Add-a-new-party-menu-icon)
 - [Overworld sprite](Add-a-new-overworld-sprite)
 - [Map object movement behavior](Add-a-new-map-object-movement-behavior)
-- [Player gender](Add-a-new-player-gender)
+- [Player gender (TODO)](Add-a-new-player-gender)
 - [Mart (with new dialog and more items)](Add-a-new-Mart)
 - [Music song](Add-a-new-music-song)
 - [Pokémon stats page](Add-a-fourth-stats-page)

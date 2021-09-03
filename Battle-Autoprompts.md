@@ -70,8 +70,6 @@ We then edit [home/text.asm](../blob/master/home/text.asm) and make functions fo
 	dict "<NEXT>",    NextLineChar
 	dict "<CR>",      CarriageReturnChar
 	dict "<NULL>",    NullChar
-+       ; You may not apply this step for "<SCROLL>". See Step 1 for details.
-+       ; You may also not write this comment when editing text.asm.
 -	dict "<SCROLL>",  _ContTextNoPause
 +	dict "<SCROLL>",  _ContTextPauseShort
 	dict "<_CONT>",   _ContText

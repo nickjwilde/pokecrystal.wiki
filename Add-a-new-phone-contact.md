@@ -159,7 +159,7 @@ This makes it so that the `DELETE` option when you select the number is absent.
 
 ## 5. Create the files for when you call them
 
-Now, let's make a file for `RivalPhoneCalleeScript` and the text it uses. You can use another file as a guide, like Buena's ([buena.asm](../blob/master/engine/phone/scripts/buena.asm)) or Bill's ([bill.asm](../blob/master/engine/phone/scripts/bill.asm))!
+Now, let's make a file for `RivalPhoneCalleeScript` and the text it uses. You can use another file as a guide, like Buena's ([engine/phone/scripts/buena.asm](../blob/master/engine/phone/scripts/buena.asm)) or Bill's ([engine/phone/scripts/bill.asm](../blob/master/engine/phone/scripts/bill.asm))!
 
 Create **engine/phone/scripts/rival_callee.asm**.
 
@@ -414,6 +414,23 @@ And that's all! You now have a new, custom phone contact in your game!
 
 ![Screenshot](https://raw.githubusercontent.com/mimi-m/pokecrystal/master/docs/images/screenshot.png)
 
-Don't forget to add a script in the game that gives the player the new phone number!
+Don't forget to add a script in the game that gives the player the new phone number! Here's an example from Elm's Lab ([maps/ElmsLab.asm](../blob/master/maps/ElmsLab.asm#L250)):
 
+```diff
+ElmDirectionsScript:
+...
+	addcellnum PHONE_ELM
+	opentext
+	writetext GotElmsNumberText
+	playsound SFX_REGISTER_PHONE_NUMBER
+	waitsfx
+	waitbutton
+	closetext
+...
+
+GotElmsNumberText:
+	text "<PLAYER> got ELM's"
+	line "phone number."
+	done
+```
 Special/Scripted calls (TODO)

@@ -412,4 +412,6 @@ Edit [main.asm](../blob/master/main.asm):
 
 And that's all! You now have a new, custom phone contact in your game!
 
+![Screenshot](https://raw.githubusercontent.com/mimi-m/pokecrystal/master/docs/images/screenshot.png)
+
 Special/Scripted calls (TODO)

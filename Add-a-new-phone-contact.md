@@ -354,7 +354,6 @@ Create **data/phone/text/rival_caller.asm**.
 +	para "Once I'm ready,"
 +	line "I'll beat you to"
 +	cont "a pulp!"
-+	done
 +
 +	para "…Well, keep at"
 +	line "it, then."

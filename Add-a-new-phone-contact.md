@@ -414,4 +414,6 @@ And that's all! You now have a new, custom phone contact in your game!
 
 ![Screenshot](https://raw.githubusercontent.com/mimi-m/pokecrystal/master/docs/images/screenshot.png)
 
+Don't forget to add a script in the game that gives the player the new phone number!
+
 Special/Scripted calls (TODO)

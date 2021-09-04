@@ -56,6 +56,7 @@ Tutorials may use diff syntax to show edits:
 - [Text scrolling speed](Add-a-new-text-scrolling-speed)
 - [Scene script](Add-a-new-scene-script)
 - [Move Tutor and new tutor moves](Move-Tutor-and-Tutor-Moves)
+- [Phone contact](Add-a-new-phone-contact)
 
 
 ## How to edit the…
@@ -161,7 +162,6 @@ Feel free to contribute one of these!
 - Add new...
     - Decoration for your room
     - Mail item
-    - Phone contact
     - Wild data
     - Roaming Pokémon
     - Animated tiles

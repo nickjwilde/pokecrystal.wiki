@@ -165,3 +165,29 @@ Edit [pokedex_2.asm](../blob/master/engine/pokedex/pokedex_2.asm):
 ```
 
 Build and test! All Pokemon will now show a correct Pokedex number corresponding to dex_order_old.asm!
+
+If you want the number to also be reflected on the Pokémon's stats page, make the following changes to [engine/pokemon/stats_screen.asm](../blob/master/engine/pokemon/stats_screen.asm):
+
+```diff
+…
+StatsScreen_InitUpperHalf:
+	call .PlaceHPBar
+	xor a
+	ldh [hBGMapMode], a
+	ld a, [wBaseDexNo]
+	ld [wTextDecimalByte], a
+	ld [wCurSpecies], a
+	hlcoord 8, 0
+	ld [hl], "№"
+	inc hl
+	ld [hl], "."
+	inc hl
+-	hlcoord 10, 0 
++	farcall Pokedex_GetDexNumber
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
+-	ld de, wTextDecimalByte
++	ld de, wUnusedBCDNumber
++	hlcoord 10, 0
+	call PrintNum
+…
+```

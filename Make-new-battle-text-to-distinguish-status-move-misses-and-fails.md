@@ -1,4 +1,4 @@
-In Generation 2, it is hard to know if the status move missed or can't affect the opponent (either due to being statused already or status immunity) due to the ambiguity of the move failure text. With this tutorial, we can fix this.
+In Generation 2, it is hard to know if a status move missed or didn't affect the opponent (either due to being statused already or status immunity) due to the ambiguity of the move failure text. With this tutorial, we can fix this.
 
 ## Contents
 
@@ -27,11 +27,11 @@ AttackMissed2Text:
 ...
 ```
 
-You may not add this separate text for missing status moves. Just remember to use either `AttackMissedText` or `AttackMissed2Text` when `AvoidStatusText` is used in this tutorial. They are identical anyway.
+You must not add this separate text for missing status moves. Just remember to use either `AttackMissedText` or `AttackMissed2Text` when `AvoidStatusText` is used in this tutorial. They are identical anyway.
 
 Next, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm):
 
-```
+```diff
 ...
 
 BattleCommand_Poison:
@@ -187,7 +187,6 @@ BattleCommand_Paralyze:
 
 ...
 
-
 .dont_sample_failure
 -	ld a, BATTLE_VARS_STATUS_OPP
 -	call GetBattleVarAddr
@@ -203,6 +202,6 @@ BattleCommand_Paralyze:
 	jp StdBattleTextbox
 ```
 
-That's it! Now we can know if the status move missed or can't affect the opponent (either due to being statused already or status immunity)!
+That's it! Now we can know if the status move either missed or doesn't affect the opponent (either due to being statused already or status immunity)!
 
 ![Status move fail display](https://user-images.githubusercontent.com/38602758/133059918-6b29fd48-44bf-49e9-98fd-b8e3245a9fd3.png)

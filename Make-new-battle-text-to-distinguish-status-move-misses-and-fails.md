@@ -75,7 +75,7 @@ First, edit [data/text/battle.asm](../blob/master/data/text/battle.asm) again:
 
 Next, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm):
 
-```
+```diff
 ...
 
 UpdateMoveData:

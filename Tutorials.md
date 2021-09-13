@@ -94,6 +94,7 @@ Tutorials may use diff syntax to show edits:
 - [Make the Lottery Corner generate a lucky number daily instead of weekly](Make-the-Lottery-Corner-generate-a-lucky-number-daily-instead-of-weekly)
 - [Modify existing gender formula](Modify-existing-gender-formula)
 - [Force Set battle style or forbid item usage in battle](Force-Set-battle-style-or-forbid-item-usage-in-battle)
+- [Make new battle text to distinguish status move misses and fails](Make-new-battle-text-to-distinguish-status-move-misses-and-fails)
 
 
 ## Removing features

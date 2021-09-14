@@ -48,9 +48,9 @@ BattleCommand_Poison:
 PrintDidntAffect2:
 	call AnimateFailedMove
 -	ld hl, DidntAffect1Text ; 'it didn't affect'
-+	ld hl, AvoidStatusText ; 'it didn't affect'
 -	ld de, DidntAffect2Text ; 'it didn't affect'
-+	ld de, ProtectingItselfText ; Protect Text
++	ld hl, AvoidStatusText ; 'it didn't affect'
++	ld de, ProtectingItselfText ; 'protecting itself'
 	jp FailText_CheckOpponentProtect
 ```
 
@@ -65,15 +65,16 @@ First, edit [data/text/battle.asm](../blob/master/data/text/battle.asm) again:
 +AlreadyBurnedText:
 +	text "<TARGET>'s"
 +	line "already burned!"
-+	done
++	prompt
 +
 +AlreadyFrozenText:
 +	text "<TARGET>'s"
 +	line "already frozen!"
-+	done
++	prompt
 ```
 
-The frozen and burn status are added to prompt the player that the enemy has a status so they won't try inflicting status conditions again.
+**NOTE**: The frozen and burn status are added to prompt the player that the enemy already has a status so they won't try inflicting another one again.
+
 
 Next, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm):
 
@@ -98,9 +99,9 @@ UpdateMoveData:
 
 +CheckForStatusIfAlreadyHasAny:
 +	ld a, BATTLE_VARS_STATUS_OPP
-+       call GetBattleVarAddr
-+       ld d, h
-+       ld e, l
++	call GetBattleVarAddr
++	ld d, h
++	ld e, l
 +	and SLP
 +	ld hl, AlreadyAsleepText
 +	ret nz
@@ -130,10 +131,10 @@ BattleCommand_SleepTarget:
 +	call CheckForStatusIfAlreadyHasAny
 +	jr nz, .fail
 
-        ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVarAddr
-	ld d, h
-	ld e, l
+-	ld a, BATTLE_VARS_STATUS_OPP
+-	call GetBattleVarAddr
+-	ld d, h
+-	ld e, l
 -	ld a, [de]
 -	and SLP
 -	ld hl, AlreadyAsleepText
@@ -186,7 +187,7 @@ BattleCommand_Paralyze:
 -	bit PAR, a
 -	jr nz, .paralyzed
 +	call CheckForStatusIfAlreadyHasAny
-	jr nz, .hasstatus
++	jr nz, .hasstatus
 
 ...
 

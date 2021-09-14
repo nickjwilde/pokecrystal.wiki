@@ -184,6 +184,7 @@ Feel free to contribute one of these!
     - Show quantity already in Pack in Marts
     - E-mail system (receive mail from NPCs by accessing PC)
     - Implement a low health warning song similar to the one in Black and White versions
+    - Move reminder
 - Gameplay tweaks
     - Bill calls to switch boxes when one is full
     - Let Pokémon use HM moves just by being compatible with them (from [Coral](https://hax.iimarckus.org/post/45725/))

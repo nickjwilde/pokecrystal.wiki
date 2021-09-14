@@ -27,7 +27,7 @@ AttackMissed2Text:
 ...
 ```
 
-You must not add this separate text for missing status moves. Just remember to use either `AttackMissedText` or `AttackMissed2Text` when `AvoidStatusText` is used in this tutorial. They are identical anyway.
+You may not add this separate text for missing status moves. Just remember to use either `AttackMissedText` or `AttackMissed2Text` when `AvoidStatusText` is used in this tutorial. They are identical anyway.
 
 Next, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm):
 

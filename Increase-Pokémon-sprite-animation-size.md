@@ -73,13 +73,13 @@ Edit [sram.asm](../blob/master/sram.asm):
 ```diff
  SECTION "Scratch", SRAM
 
-+UNION ; a000
- sScratch:: ds $600 ; a000
++UNION
+ sScratch:: ds $60 tiles
 +
-+NEXTU ; a000
++NEXTU
 +sEnemyFrontpicTileCount:: db
 +sPaddedEnemyFrontpic:: ds 7 * 7 tiles
-+ENDU ; a600
++ENDU
 ```
 
 TODO: Explain changes.

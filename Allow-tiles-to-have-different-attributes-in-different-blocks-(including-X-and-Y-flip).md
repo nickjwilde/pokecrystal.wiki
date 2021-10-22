@@ -250,7 +250,7 @@ Edit [gfx/tilesets.asm](../blob/master/gfx/tilesets.asm):
 +INCBIN "data/tilesets/pokecom_center_attributes.bin"
 +
 +TilesetBattleTowerInsideAttr::
-+INCBIN "data/tilesets/battle_tower_attributes.bin"
++INCBIN "data/tilesets/battle_tower_inside_attributes.bin"
 +
 +TilesetTowerAttr::
 +INCBIN "data/tilesets/tower_attributes.bin"

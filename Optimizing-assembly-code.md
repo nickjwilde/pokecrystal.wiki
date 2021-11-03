@@ -67,6 +67,7 @@ WikiTI's advice fully applies here:
   - [Enable interrupts and return](#enable-interrupts-and-return)
 - [Jump and lookup tables](#jump-and-lookup-tables)
   - [Chain comparisons](#chain-comparisons)
+  - [Off-by-one `AddNTimes`](#off-by-one-addntimes)
 
 
 ## 8-bit registers
@@ -2068,4 +2069,24 @@ JumpTable::
 	ld l, a
 	pop de
 	jp hl
+```
+
+
+### Off-by-one `AddNTimes`
+
+Don't do this:
+
+```asm
+	ld hl, Foo
+	ld bc, BAR
+	dec a
+	call AddNTimes
+```
+
+Instead, as long as you don't need to add 255 times when a is 0, then do this:
+
+```asm
+	ld hl, Foo - BAR
+	ld bc, BAR
+	call AddNTimes
 ```

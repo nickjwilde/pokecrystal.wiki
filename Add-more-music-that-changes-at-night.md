@@ -213,7 +213,7 @@ The rest of the asm files for all overworld music of Gen 2 are in the files belo
 * [Lavender Town](https://pastebin.com/2eKU2GBr)
 * [Route 1](https://pastebin.com/HWSA7ANT)
 * [Route 3](https://pastebin.com/DFMV24yh)
-* [Route 12](https://pastebin.com/QJrRXYgw)
+* [Route 12](https://pastebin.com/prD56yYV)
 * [Route 26](https://pastebin.com/BqSZhHme)
 * [Route 29](https://pastebin.com/SkHuzUcr)
 * [Route 30](https://pastebin.com/cQJVpiwr)

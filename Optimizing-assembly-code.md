@@ -1881,6 +1881,17 @@ Don't do this:
 	...
 ```
 
+And don't do this:
+
+```asm
+	; 3 bytes, 7 or 2 cycles
+	jr nz, .return
+	...
+
+.return
+	ret
+```
+
 Instead, do this:
 
 ```asm

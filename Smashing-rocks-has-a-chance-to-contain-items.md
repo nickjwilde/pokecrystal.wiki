@@ -31,7 +31,7 @@ First, we must edit the `RockSmashScript` within [engine/events/overworld.asm](.
 +	verbosegiveitem ITEM_FROM_MEM
 +	closetext
 +.no_item
-+	end	
++	end
 ```
 
 These changes stop the `RockSmashScript` from ending if it doesn't find a Pokemon, jumping to `.no_battle` if the game does not startle a Pokemon hiding within the rock, and then calling `RockItemEncounter` to determine whether or not an item will be rolled. If no item is rolled, the script will jump to `.no_item`, ending the script and giving the player nothing. 

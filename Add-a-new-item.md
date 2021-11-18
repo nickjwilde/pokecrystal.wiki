@@ -321,8 +321,11 @@ Then it's time to implement the specific Pokémon-catching effect. Edit [engine/
 +	jr c, .max
 +
 +	add b
-+	ret nc
-+; fallthrough
++	jr c, .max
++
++	ld b, a
++	ret
++
 +.max
 +	ld b, $ff
 +	ret

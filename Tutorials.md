@@ -138,6 +138,7 @@ Tutorials may use diff syntax to show edits:
 - [Make time- and weather-sensitive moves only weather-dependent](Make-time-and-weather-sensitive-moves-only-weather-dependent)
 - [Add Hail as a new weather condition](Add-Hail-as-a-new-weather-condition)
 - [Battle Autoprompts](Battle-Autoprompts)
+- [SWSH Friendship Endure](SWSH-Friendship-Endure)
 
 
 ## Custom features

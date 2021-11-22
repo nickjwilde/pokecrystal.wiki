@@ -1,7 +1,6 @@
 Pokémon Sword and Shield merged friendship and affection, and as a result, merged the affection effects as well.
 This tutorial implements the chance to endure an attack that would otherwise cause the Pokémon to faint. This effect does not occur for enemy trainers or during link battles.
 
-![swsh-friendship-endure](https://user-images.githubusercontent.com/12400598/142800859-c13561f6-6858-4607-96b1-d8c394daed17.png)
 
 ## Contents
 
@@ -106,3 +105,5 @@ Next, in [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect
 ```
 
 And that's it! Now our Pokémon can be anime protagonists and have a chance to endure hits thanks to the power of friendship!
+
+![swsh-friendship-endure](https://user-images.githubusercontent.com/12400598/142800859-c13561f6-6858-4607-96b1-d8c394daed17.png)

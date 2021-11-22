@@ -48,20 +48,19 @@ BattleCommand_ApplyDamage:
 +
 +    ld a, [hl]
 +    cp 255
-+    jr z, .endure_64
-+    cp 220-1
-+    jr nc, .endure_48
-+    cp 180-1
++    jr z, .endure_high
++    cp 220
++    jr nc, .endure_mid
++    cp 180
 +    jr c, .focus_band
-+; 12.5% of 256
-+    ld b, 32
++; fallthrough
++    ld b, 12 percent
 +    jp .friendship_endure_checks
-+.endure_64 ; 25% of 256
-+    ld b, 64
-+    jp .friendship_endure_checks
-+.endure_48 ; 18.75% of 256
-+    ld b, 48
-+    jp .friendship_endure_checks
++.endure_mid
++    ld b, 18 percent
++    jr .friendship_endure_checks
++.endure_high
++    ld b, 25 percent
 +
 +.friendship_endure_checks
 +    call BattleRandom

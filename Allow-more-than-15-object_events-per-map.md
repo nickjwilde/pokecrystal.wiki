@@ -76,7 +76,7 @@ This is all the same data that gets declared by the `object_event` macro, define
 	dw \<12>, \<13>
  ; the dummy PlayerObjectTemplate object_event has no def_object_events
  if DEF(_NUM_OBJECT_EVENTS)
- {_NUM_OBJECT_EVENTS} = {_NUM_OBJECT_EVENTS} + 1
+ {_NUM_OBJECT_EVENTS} += 1
  endc
  ENDM
 ```

@@ -335,7 +335,7 @@ Create **engine/pokemon/categories.asm**:
 +	call GetFarByte
 +
 +; Mask out the type
-+	and $ff ^ TYPE_MASK
++	and ~TYPE_MASK
 +; Shift the category bits into the range 0-2
 +	rlc a
 +	rlc a

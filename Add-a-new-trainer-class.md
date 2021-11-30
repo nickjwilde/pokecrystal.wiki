@@ -372,7 +372,7 @@ error: Unable to place 'Pics 3' (ROMX section) at $40CC in bank $4A
 
 But we didn't change anything in "Pics 3", so why is this happening?
 
-As defined in [pokecrystal.link](../blob/master/pokecrystal.link), the "Trainer Pic Pointers" and "Pics 3" sections are both in bank $4A:
+As defined in [layout.link](../blob/master/layout.link), the "Trainer Pic Pointers" and "Pics 3" sections are both in bank $4A:
 
 ```
 ROMX $4a

@@ -112,8 +112,8 @@ And also [maps/RadioTower1F.asm](../blob/master/maps/RadioTower1F.asm):
 ```diff
  RadioTower1FLuckyNumberManThisWeeksIdIsText:
 -	text "This week's ID"
-+	text "Today's ID"
-	line "number is @"
++	text "Today's ID number"
+	line "is @"
 	text_ram wStringBuffer3
 	text "."
 	done

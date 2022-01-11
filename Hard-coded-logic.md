@@ -9,6 +9,7 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [Landmark limits when scrolling in the Town Map](#landmark-limits-when-scrolling-in-the-town-map)
 - [Spawn points when you start and finish the game](#spawn-points-when-you-start-and-finish-the-game)
 - [Trainer classes with different battle music](#trainer-classes-with-different-battle-music)
+- [Trainer classes with different victory music](#trainer-classes-with-different-victory-music)
 - [`RIVAL1`'s first Pokémon has no held item](#rival1s-first-pokémon-has-no-held-item)
 - [`RIVAL1` and `RIVAL2` don't print their trainer class in battle](#rival1-and-rival2-dont-print-their-trainer-class-in-battle)
 - [Vital Throw always goes last](#vital-throw-always-goes-last)
@@ -177,6 +178,18 @@ This is caused by `PlayBattleMusic` in [engine/battle/start_battle.asm](../blob/
 4. If it's a link battle, play `MUSIC_JOHTO_TRAINER_BATTLE`.
 5. If we're in Kanto, play `MUSIC_KANTO_TRAINER_BATTLE`.
 6. We must be in Johto; play `MUSIC_JOHTO_TRAINER_BATTLE`.
+
+
+## Trainer classes with different victory music
+
+This is caused by `PlayVictoryMusic` in [engine/battle/core.asm](../blob/master/engine/battle/core.asm). The routine's logic is:
+
+1. Play `MUSIC_NONE`, silencing the battle music.
+2. If `[wBattleMode]` is not `WILD_BATTLE` (and so must be `TRAINER_BATTLE`):
+   1. If `[wOtherTrainerClass]` is listed under `GymLeaders` in [data/trainers/leaders.asm](../blob/master/data/trainers/leaders.asm), play `MUSIC_GYM_VICTORY`.
+   2. It must be a regular trainer battle; play `MUSIC_TRAINER_VICTORY`.
+3. It must a wild battle. If any mon is holding an Exp. Share, or we collect money from Pay Day, or we have not lost the battle, play `MUSIC_WILD_VICTORY`.
+4. Do not play any victory music.
 
 
 ## `RIVAL1` and `RIVAL2` don't print their trainer class in battle

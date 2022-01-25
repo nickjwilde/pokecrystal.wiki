@@ -1568,4 +1568,4 @@ We're technically done here, but it's also good to edit [data/trainers/parties.a
 
 Some important notes:
 - We created `MAX_HAPPINESS` since we can't directly use $ff (end-of-party marker). It's highly doubtful you're gonna use $42, but you can change it to $00 and use `and a` instead of `cp MAX_HAPPINESS` to slightly optimize your code.
-- If you're gonna give Return to a Pokémon, setting its happiness to 0 will give the move 0 power, dealing no damage. The same goes for Frustration with 255 happiness, so if you want to change this behavior you should edit the move effects for these moves.
+- If you're gonna give Return to a Pokémon, setting its happiness to 0–2 will give the move 0 power, dealing no damage. The same goes for Frustration with 253–255 happiness, so if you want to change this behavior you should [apply this bugfix](../blob/master/docs/bugs_and_glitches.md#return-and-frustration-deal-no-damage-when-the-users-happiness-is-low-or-high-respectively).

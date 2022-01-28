@@ -490,36 +490,36 @@ This is the most tedious part. You'll now have to edit _each encounter table_ to
 -	db 6, GASTLY
 -	db 5, RATTATA
 -	db 5, RATTATA
-
 +	; morn
 +	;  %, species,		min, max
-+	db 30, RATTATA, 	 3,  6
-+	db 30, RATTATA, 	 3,  6
-+	db 20, RATTATA, 	 3,  6
-+	db 10, RATTATA, 	 3,  6
-+	db  5, RATTATA, 	 3,  6
-+	db  4, RATTATA, 	 3,  6
-+	db  1, RATTATA, 	 3,  6
++	db 30, RATTATA, 	  3,   6
++	db 30, RATTATA, 	  3,   6
++	db 20, RATTATA, 	  3,   6
++	db 10, RATTATA, 	  3,   6
++	db  5, RATTATA, 	  3,   6
++	db  4, RATTATA, 	  3,   6
++	db  1, RATTATA, 	  3,   6
 +
 +	; day
 +	;  %, species,		min, max
-+	db 30, RATTATA, 	 3,  6
-+	db 30, RATTATA, 	 3,  6
-+	db 20, RATTATA, 	 3,  6
-+	db 10, RATTATA, 	 3,  6
-+	db  5, RATTATA, 	 3,  6
-+	db  4, RATTATA, 	 3,  6
-+	db  1, RATTATA, 	 3,  6
++	db 30, RATTATA, 	  3,   6
++	db 30, RATTATA, 	  3,   6
++	db 20, RATTATA, 	  3,   6
++	db 10, RATTATA, 	  3,   6
++	db  5, RATTATA, 	  3,   6
++	db  4, RATTATA, 	  3,   6
++	db  1, RATTATA, 	  3,   6
 +
 +	; nite
 +	;  %, species,		min, max
-+	db 30, GASTLY, 		 3,  6
-+	db 30, GASTLY, 		 3,  6
-+	db 20, GASTLY, 		 3,  6
-+	db 10, RATTATA, 	 3,  5
-+	db  5, GASTLY, 		 3,  6
-+	db  4, RATTATA, 	 3,  5
-+	db  1, RATTATA, 	 3,  5
++	db 30, GASTLY, 		  3,   6
++	db 30, GASTLY, 		  3,   6
++	db 20, GASTLY, 		  3,   6
++	db 10, RATTATA, 	  3,   5
++	db  5, GASTLY, 		  3,   6
++	db  4, RATTATA, 	  3,   5
++	db  1, RATTATA, 	  3,   5
+	end_grass_wildmons
 ```
 
 **Note:** You can change the percentages freely, as long as they add 100.

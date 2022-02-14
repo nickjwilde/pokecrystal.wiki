@@ -448,10 +448,10 @@ Also in [engine/pokegear/radio.asm](../blob/master/engine/pokegear/radio.asm):
 Finally, edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_data_constants.asm):
 
 ```diff
--GRASS_WILDDATA_LENGTH EQU 2 + (1 + NUM_GRASSMON * 2) * 3
--WATER_WILDDATA_LENGTH EQU 2 + (1 + NUM_WATERMON * 2) * 1
-+GRASS_WILDDATA_LENGTH EQU 2 + 3 + (NUM_GRASSMON * 4) * 3
-+WATER_WILDDATA_LENGTH EQU 2 + 1 + (NUM_WATERMON * 4) * 1
+-GRASS_WILDDATA_LENGTH EQU 2 + 3 + NUM_GRASSMON * 2 * 3
+-WATER_WILDDATA_LENGTH EQU 2 + 1 + NUM_WATERMON * 2
++GRASS_WILDDATA_LENGTH EQU 2 + 3 + NUM_GRASSMON * 4 * 3
++WATER_WILDDATA_LENGTH EQU 2 + 1 + NUM_WATERMON * 4
 ```
 
 About this last edit, since the encounter tables now have more bytes the data length of each one is bigger, so we needed to adjust the related constants.
